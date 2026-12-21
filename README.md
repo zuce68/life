@@ -143,3 +143,16 @@
 - **ייִדיש (yiddish)** — אויב דו ווילסט נישט אַז דײַן ליכט זאָל זיך אויסלעשן, בין איך דאָ.
 - **Yorùbá (yoruba)** — Tí o kò bá fẹ́ kí ìmọ́lẹ̀ rẹ kú, mo wà níbí.
 - **isiZulu (zoulou)** — Uma ungafuni ukuthi ukukhanya kwakho kucime, ngilapha.
+
+---
+
+## Soutien en Bitcoin (BTC)
+
+**Wallet BTC**
+
+`bc1q8sw44z3q7ppzu3w39hdj9urhhnjyjx0mds5att`
+
+| Montant | Message |
+| --- | --- |
+| 0 BTC | Je suis là. |
+| 1 BTC | Je ferais tout pour pas que tu t’éteignes. |

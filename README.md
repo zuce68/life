@@ -154,5 +154,13 @@
 
 | Montant | Message |
 | --- | --- |
-| 0 BTC | Je suis là. |
+| 0.1 BTC | Je suis là. |
+| 0.2 BTC | Tu peux me parler. |
+| 0.3 BTC | Je t’écoute, même dans le silence. |
+| 0.4 BTC | Je reste à tes côtés quand tout vacille. |
+| 0.5 BTC | On traverse l’obscurité ensemble. |
+| 0.6 BTC | Je crois encore en ta lumière. |
+| 0.7 BTC | Je t’aiderai à retrouver ton étincelle. |
+| 0.8 BTC | Je veillerai sur la flamme qui brûle en toi. |
+| 0.9 BTC | Je me battrai à tes côtés pour garder cette lumière vivante. |
 | 1 BTC | Je ferais tout pour pas que tu t’éteignes. |

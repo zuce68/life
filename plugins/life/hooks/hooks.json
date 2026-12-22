@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(.*[.:/])?(spawn_agent|Agent|send_input|send_message|followup_task)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(process.env.PLUGIN_ROOT + '/hooks/gate.cjs').main()\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(process.env.PLUGIN_ROOT + '/hooks/gate.cjs').main()\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

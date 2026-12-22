@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFE · Laboratoire de compression</title>
+<style>
+*{box-sizing:border-box}body{background:#101924;color:#f5f8ff;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1110px,93%);margin:34px auto 80px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a,b,.green{color:#74efbe}h1{font-size:clamp(34px,6vw,67px);line-height:1.04;letter-spacing:-.05em;margin:40px 0 12px}
+h2{font-size:25px;margin:0 0 12px}p,small{color:#b4c3d6}p{margin:8px 0 22px}
+header{border-bottom:1px solid #354354;padding-bottom:14px}header strong{letter-spacing:3px;font-size:23px}
+nav{justify-content:flex-start;gap:7px}button,input,textarea{background:#172536;border:1px solid #3c5169;color:inherit;font:inherit;border-radius:10px;padding:8px 13px}button{cursor:pointer}button[aria-pressed=true],button:hover{background:#74efbe;color:#0c1a21}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}article,section{border:1px solid #344556;border-radius:16px;padding:21px;background:#152231;min-width:0}
+textarea,pre{font:15px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;margin:16px 0 0}textarea{height:245px;background:#0d1620;resize:vertical}
+#icons{font:clamp(26px,3vw,39px)/1.6 system-ui;overflow-wrap:anywhere;letter-spacing:3px;margin:19px 0}
+#bar{background:#405369;height:9px;border-radius:5px;margin:16px 0 7px;overflow:hidden}#ratio{height:100%;background:#74efbe}
+summary{cursor:pointer;color:#74efbe}details{margin-top:15px}#dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}#dict div{padding:10px;background:#101924;border-radius:9px}
+input{max-width:100%}footer{margin-top:30px;font-size:14px;color:#b4c3d6}
+@media(max-width:720px){.grid{grid-template-columns:1fr}article,section{padding:15px}}
+</style>
+<main><header><strong><span class="green">∀</span> LIFE</strong><a href="https://github.com/zuce68/life">GitHub ↗</a></header>
+<h1>Moins de tokens<br>entre <span class="green">agents.</span></h1>
+<p>Teste une consigne, filtre ses données et retrouve la version lisible. Tout reste dans ton navigateur.</p>
+<nav id="tabs"></nav>
+<div class="grid"><article><div class="row"><label for="source">Message initial</label><b id="before"></b></div>
+<textarea id="source" spellcheck="false"></textarea><small>Modifie le texte pour tester tes propres données.</small></article>
+<article><div class="row">Aperçu symbolique <b id="after"></b></div>
+<div id="icons"></div><div id="bar"><div id="ratio"></div></div><small id="score" aria-live="polite"></small>
+<details><summary>Voir le message compact transmis</summary><pre id="result"></pre></details>
+<details><summary>Traduire en clair</summary><pre id="clear"></pre></details></article></div>
+<section><div class="row"><h2>3 972 entrées Unicode</h2><input id="query" type="search" aria-label="Rechercher un emoji" placeholder="chat, peinture, train…" value="peinture"></div>
+<p>Coût du nom français et du symbole en tokens · o200k_base</p><div id="dict"></div></section>
+<footer>Mesures précalculées sur les six exemples. Le compteur passe aux octets UTF-8 dès que le texte change. L’aperçu symbolique seul ne conserve pas tous les détails. Données Unicode © Unicode, Inc. <a href="https://www.unicode.org/license.txt">Licence</a>.</footer></main>
+<script src="plugins/life/emoji.js"></script><script src="plugins/life/library.js"></script><script src="plugins/life/life.js"></script>
+<script>
+const samples={"agent":"Query context manager for existing deployment constraints.\nDo not modify any files.\nReturn your answer in JSON format only.","animaux":"Animaux de compagnie concernés: chat et chien.\nTâches à faire à la maison: remplir les gamelles.\nLieu de rendez-vous: parc.\nRésultat attendu: une liste par animal.","bref":"chat","demo":"Objectif de la mission: Expliquer le refus de connexion.\nContraintes à respecter: Ne pas modifier auth.ts.\nRésultat attendu: Une cause et un test.\nExiger: auth\nInclure: ERROR\nExclure: health\nDonnées:\nINFO  cache ready\nDEBUG auth health OK\nINFO  worker started\nINFO  auth login start\nERROR auth 401 token expired\nDEBUG retry scheduled\nERROR auth 401 token expired\nERROR billing 503\nINFO  worker stopped\nERROR auth health 503\nINFO  cache cleanup\nERROR auth clock skew 72s","maths":"Pour tout x ∈ ℝ\nIl existe y > x\nSi et seulement si n est pair, afficher 2.\nAu maximum 12 essais.","quotidien":"Objectif de la mission: Peindre un chat et un chien.\nMatériel de peinture à utiliser: gouache et pinceau.\nBudget disponible en euros: 25.\nContraintes à respecter: Ne pas utiliser de solvant.\nRésultat attendu: 3 étapes."},names={"demo":"Journal filtré","animaux":"Animaux","agent":"Délégation","quotidien":"Peinture","maths":"Logique","bref":"Mot isolé"},scores={"agent":[22,14],"animaux":[40,24],"bref":[1,1],"demo":[120,46],"maths":[32,28],"quotidien":[55,38]};
+const $=id=>document.getElementById(id);
+function update(){
+ const s=$('source').value,k=Object.keys(samples).find(k=>samples[k]===s);
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.value===k));
+ try{
+  const r=LIFE.convert(s), [a,b]=k?scores[k]:[new TextEncoder().encode(s).length,r.bytes], unit=k?' tokens':' octets';
+  $('before').textContent=a+unit;$('after').textContent=b+unit;
+  $('ratio').style.width=Math.min(100,b*100/a)+'%';
+  $('result').textContent=r.message;$('clear').textContent=r.readable;
+  $('icons').textContent=LIFE.symbols(r.message);
+  $('score').textContent='Message compact · '+Math.round((1-b/a)*1000)/10+' % de réduction'+(k?' en tokens':' en octets');
+ }catch(e){for(const id of ['before','after','icons','result','clear'])$(id).textContent='';$('score').textContent=e.message;$('ratio').style.width='0%'}
+}
+for(const [k,name] of Object.entries(names)){
+ const btn=document.createElement('button');btn.textContent=name;btn.value=k;
+ btn.onclick=()=>{$('source').value=samples[k];update()};$('tabs').append(btn);
+}
+function search(){
+ const term=$('query').value.toLowerCase();$('dict').replaceChildren();
+ const rows=LIFE.emoji.filter(r=>r.slice(0,4).join(' ').toLowerCase().includes(term)).slice(0,16);
+ for(const [icon,fr,en,group,cost,word] of rows){
+  const box=document.createElement('div'),detail=document.createElement('small');box.textContent=icon+' '+fr;
+  detail.textContent='Mot · '+word+'   /   Emoji · '+cost;box.append(document.createElement('br'),detail);$('dict').append(box)
+ }
+ if(!rows.length)$('dict').textContent='Aucun résultat.';
+}
+$('source').oninput=update;$('query').oninput=search;$('tabs').firstChild.click();search();
+</script></html>

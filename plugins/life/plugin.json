@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "life",
+  "version": "0.1.0",
+  "description": "Convertit les messages entre agents en consignes courtes et faits ciblés.",
+  "repository": "https://github.com/zuce68/life",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "LIFE",
+        "shortDescription": "Filtrer avant de déléguer",
+        "category": "Productivity"
+      }
+    }
+  }
+}

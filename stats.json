@@ -1,0 +1,1333 @@
+{
+  "examples": {
+    "agent": {
+      "before": 22,
+      "after": 14,
+      "compact": "Ask CM for existing deployment constraints.\nNo file edits.\nJSON only.",
+      "preview": "🔎🔒📤",
+      "preview_tokens": 6
+    },
+    "animaux": {
+      "before": 40,
+      "after": 24,
+      "compact": "🐾 chat et chien.\n🏠 remplir les gamelles.\n📍 parc.\n📤 une liste par animal.",
+      "preview": "🐾🐈🐕🏠📍📤",
+      "preview_tokens": 12
+    },
+    "bref": {
+      "before": 1,
+      "after": 1,
+      "compact": "chat",
+      "preview": "🐈",
+      "preview_tokens": 2
+    },
+    "demo": {
+      "before": 120,
+      "after": 46,
+      "compact": "🎯 Expliquer le refus de connexion.\n🔒 Ne pas modifier auth.ts.\n📤 Une cause et un test.\n📎 \"ERROR auth 401 token expired\"\n📎 \"ERROR auth clock skew 72s\"",
+      "preview": "🎯💡🔗🔒📤🧪📎⚠️",
+      "preview_tokens": 18
+    },
+    "maths": {
+      "before": 32,
+      "after": 28,
+      "compact": "∀ x ∈ ℝ\nIl existe y > x\n⇔ n est pair, afficher 2.\n≤ 12 essais.",
+      "preview": "∀∈∃⇔≤",
+      "preview_tokens": 8
+    },
+    "quotidien": {
+      "before": 55,
+      "after": 38,
+      "compact": "🎯 Peindre un chat et un chien.\n🎨 gouache et pinceau.\n💶 25.\n🔒 Ne pas utiliser de solvant.\n📤 3 étapes.",
+      "preview": "🎯🎨🐈🐕🖌️💶🔒📤",
+      "preview_tokens": 18
+    }
+  },
+  "daily": {
+    "n": 3031,
+    "before": 46172,
+    "after": 45218,
+    "smaller": 402,
+    "larger": 0
+  },
+  "daily_excluded": 2,
+  "agent_total": 658,
+  "daily_total": 15011,
+  "encoding": "o200k_base",
+  "training": 12491,
+  "held_out": {
+    "n": 145,
+    "before": 1802,
+    "after": 1748,
+    "smaller": 54,
+    "larger": 0
+  },
+  "controlled": {
+    "n": 127,
+    "before": 2674,
+    "after": 2388,
+    "smaller": 115,
+    "larger": 0
+  },
+  "demo": {
+    "n": 1,
+    "before": 120,
+    "after": 46,
+    "smaller": 1,
+    "larger": 0
+  },
+  "active": 111,
+  "candidates": 132,
+  "top_trigrams": [
+    [
+      "What is the",
+      746
+    ],
+    [
+      "What are the",
+      444
+    ],
+    [
+      "of the following",
+      352
+    ],
+    [
+      "Give me a",
+      344
+    ],
+    [
+      "What are some",
+      293
+    ],
+    [
+      "a list of",
+      278
+    ],
+    [
+      "What is a",
+      263
+    ],
+    [
+      "me a list",
+      224
+    ],
+    [
+      "each of the",
+      223
+    ],
+    [
+      "Identify which instrument",
+      216
+    ],
+    [
+      "which instrument is",
+      216
+    ],
+    [
+      "instrument is string",
+      216
+    ],
+    [
+      "is string or",
+      216
+    ],
+    [
+      "Classify each of",
+      203
+    ],
+    [
+      "the following as",
+      192
+    ]
+  ],
+  "rules": [
+    {
+      "source": "Objectif de la mission:",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Objectif:",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Tâche à réaliser:",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Your task is to",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Your objective is to",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Goal:",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Task:",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "The goal of this task is to",
+      "life": "🎯",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Contraintes à respecter:",
+      "life": "🔒",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Contrainte:",
+      "life": "🔒",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Constraints:",
+      "life": "🔒",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Mandatory constraints:",
+      "life": "🔒",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Contraintes:",
+      "life": "🔒",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Résultat attendu:",
+      "life": "📤",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Format de sortie attendu:",
+      "life": "📤",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Expected output:",
+      "life": "📤",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Expected deliverable:",
+      "life": "📤",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Livrable:",
+      "life": "📤",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Output:",
+      "life": "📤",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Éléments de contexte:",
+      "life": "📎",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Contexte:",
+      "life": "📎",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Context:",
+      "life": "📎",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Informations complémentaires:",
+      "life": "📎",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Supporting context:",
+      "life": "📎",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Pour tout",
+      "life": "∀",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Quel que soit",
+      "life": "∀",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "For all",
+      "life": "∀",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "For every",
+      "life": "∀",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Il existe",
+      "life": "∃",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "There exists",
+      "life": "∃",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Au maximum",
+      "life": "≤",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "At most",
+      "life": "≤",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Au minimum",
+      "life": "≥",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "At least",
+      "life": "≥",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Différent de",
+      "life": "≠",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Not equal to",
+      "life": "≠",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Appartient à",
+      "life": "∈",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is an element of",
+      "life": "∈",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Si et seulement si",
+      "life": "⇔",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "If and only if",
+      "life": "⇔",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Par conséquent",
+      "life": "⇒",
+      "train": 0,
+      "local": 0,
+      "tokens": 2,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "It follows that",
+      "life": "⇒",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Points à vérifier:",
+      "life": "🔎",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Items to check:",
+      "life": "🔎",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Fichiers concernés:",
+      "life": "📁",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Files in scope:",
+      "life": "📁",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Données d’entrée:",
+      "life": "📥",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Input data:",
+      "life": "📥",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Tests à exécuter:",
+      "life": "🧪",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Tests to run:",
+      "life": "🧪",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Risques à prendre en compte:",
+      "life": "⚠️",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Risks to consider:",
+      "life": "⚠️",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Il est interdit de",
+      "life": "🚫",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Do not under any circumstances",
+      "life": "🚫",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Limite de temps:",
+      "life": "⏱️",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Time limit:",
+      "life": "⏱️",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 4,
+      "active": false
+    },
+    {
+      "source": "Sources à consulter:",
+      "life": "📚",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Reference material:",
+      "life": "📚",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Critères de validation:",
+      "life": "✅",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Acceptance criteria:",
+      "life": "✅",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Étapes pour reproduire le problème:",
+      "life": "🐛",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Steps to reproduce the bug:",
+      "life": "🐛",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Modifications demandées:",
+      "life": "🛠️",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Requested changes:",
+      "life": "🛠️",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 4,
+      "active": false
+    },
+    {
+      "source": "Indicateurs à mesurer:",
+      "life": "📊",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Metrics to track:",
+      "life": "📊",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Périmètre de la mission:",
+      "life": "🧭",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Scope of the task:",
+      "life": "🧭",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Hypothèse à vérifier:",
+      "life": "💡",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Hypothesis to test:",
+      "life": "💡",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Question à résoudre:",
+      "life": "❓",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Question to answer:",
+      "life": "❓",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Résumé de la situation:",
+      "life": "📝",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Summary of the situation:",
+      "life": "📝",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "En cas d’échec revenir à",
+      "life": "↩",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "In case of failure revert to",
+      "life": "↩",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Do not modify any files.",
+      "life": "No file edits.",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not edit any files.",
+      "life": "No file edits.",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not create any commits.",
+      "life": "No commits.",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Return your answer in JSON format only.",
+      "life": "JSON only.",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Do not introduce any new dependencies.",
+      "life": "No new dependencies.",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not change the public API.",
+      "life": "Preserve the public API.",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Do not use the network.",
+      "life": "No network.",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Ne modifie aucun fichier.",
+      "life": "Aucune modification de fichier.",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 6,
+      "active": false
+    },
+    {
+      "source": "Réponds uniquement au format JSON.",
+      "life": "JSON seul.",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "N’utilise pas le réseau.",
+      "life": "Sans réseau.",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Ne crée aucun commit.",
+      "life": "Aucun commit.",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ne modifie pas l’API publique.",
+      "life": "API publique inchangée.",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "N’ajoute aucune nouvelle dépendance.",
+      "life": "Sans nouvelle dépendance.",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Query context manager for",
+      "life": "Ask CM for",
+      "train": 89,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Implement solutions following",
+      "life": "Implement per",
+      "train": 15,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Review existing",
+      "life": "🔎 existing",
+      "train": 45,
+      "local": 0,
+      "tokens": 2,
+      "converted": 3,
+      "active": false
+    },
+    {
+      "source": "Analyze performance",
+      "life": "Analyze perf",
+      "train": 6,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Implement robust",
+      "life": "Build robust",
+      "train": 10,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Identify which instrument is string or percussion:",
+      "life": "String or percussion instrument?",
+      "train": 173,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Identify which animal species is alive or extinct:",
+      "life": "Extant or extinct species?",
+      "train": 63,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Identify which animal is domesticated or wild:",
+      "life": "Domestic or wild animal?",
+      "train": 24,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Classify each of the following as",
+      "life": "Classify each as",
+      "train": 140,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Give me a list of",
+      "life": "List",
+      "train": 202,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Give me a bulleted list of",
+      "life": "Bullet list of",
+      "train": 71,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "From the passage provided, extract",
+      "life": "Extract from passage:",
+      "train": 89,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "What is the difference between",
+      "life": "Difference between",
+      "train": 125,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "What is the best way to",
+      "life": "Best way to",
+      "train": 34,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Identify the bird from the list:",
+      "life": "Which bird?",
+      "train": 15,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Which is a species of fish?",
+      "life": "Which is a fish species?",
+      "train": 74,
+      "local": 0,
+      "tokens": 7,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Tell me which of the following",
+      "life": "Which of these",
+      "train": 12,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Write a short story about",
+      "life": "Short story about",
+      "train": 15,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Tell me about",
+      "life": "Explain",
+      "train": 48,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Given this paragraph,",
+      "life": "From this paragraph,",
+      "train": 30,
+      "local": 0,
+      "tokens": 4,
+      "converted": 4,
+      "active": false
+    },
+    {
+      "source": "What are the",
+      "life": "Which are",
+      "train": 441,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "What are some",
+      "life": "Give examples of",
+      "train": 286,
+      "local": 0,
+      "tokens": 3,
+      "converted": 3,
+      "active": false
+    },
+    {
+      "source": "Give me some examples of",
+      "life": "List examples of",
+      "train": 4,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "How do you",
+      "life": "How to",
+      "train": 90,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Classify the following:",
+      "life": "Classify:",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "What is",
+      "life": "What is",
+      "train": 1696,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Who is",
+      "life": "Who is",
+      "train": 252,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "Matériel de peinture à utiliser:",
+      "life": "🎨",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Instructions de préparation culinaire:",
+      "life": "🍳",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Liste des ingrédients nécessaires:",
+      "life": "🥕",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Liste des courses à faire:",
+      "life": "🛒",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Trajet en train à prévoir:",
+      "life": "🚆",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Animaux de compagnie concernés:",
+      "life": "🐾",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Tâches à faire à la maison:",
+      "life": "🏠",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Événements à planifier:",
+      "life": "🗓️",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Plantes à entretenir:",
+      "life": "🌱",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Lieu de rendez-vous:",
+      "life": "📍",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Budget disponible en euros:",
+      "life": "💶",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "context needed:",
+      "life": "ctx?",
+      "train": 89,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "context required:",
+      "life": "ctx?",
+      "train": 2,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "performance requirements",
+      "life": "perf requirements",
+      "train": 2,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "best practices",
+      "life": "best practices",
+      "train": 11,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    },
+    {
+      "source": "and deployment",
+      "life": "& deployment",
+      "train": 23,
+      "local": 0,
+      "tokens": 2,
+      "converted": 2,
+      "active": false
+    }
+  ]
+}

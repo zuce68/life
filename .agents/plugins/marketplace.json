@@ -1,0 +1,20 @@
+{
+  "name": "life-tools",
+  "interface": {
+    "displayName": "LIFE"
+  },
+  "plugins": [
+    {
+      "name": "life",
+      "source": {
+        "source": "local",
+        "path": "./plugins/life"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

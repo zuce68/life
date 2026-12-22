@@ -1,0 +1,13 @@
+{
+  "name": "life-agent-prompts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local prompt filtering for Codex agents",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/life.test.cjs",
+    "demo": "node plugins/life/life.js < examples/demo.txt"
+  }
+}

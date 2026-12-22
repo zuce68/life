@@ -1,0 +1,79 @@
+🎯	Objectif de la mission:	Objectif:	Tâche à réaliser:	Your task is to	Your objective is to	Goal:	Task:	The goal of this task is to
+🔒	Contraintes à respecter:	Contrainte:	Constraints:	Mandatory constraints:	Contraintes:
+📤	Résultat attendu:	Format de sortie attendu:	Expected output:	Expected deliverable:	Livrable:	Output:
+📎	Éléments de contexte:	Contexte:	Context:	Informations complémentaires:	Supporting context:
+∀	Pour tout	Quel que soit	For all	For every
+∃	Il existe	There exists
+≤	Au maximum	At most
+≥	Au minimum	At least
+≠	Différent de	Not equal to
+∈	Appartient à	Is an element of
+⇔	Si et seulement si	If and only if
+⇒	Par conséquent	It follows that
+🔎	Points à vérifier:	Items to check:
+📁	Fichiers concernés:	Files in scope:
+📥	Données d’entrée:	Input data:
+🧪	Tests à exécuter:	Tests to run:
+⚠️	Risques à prendre en compte:	Risks to consider:
+🚫	Il est interdit de	Do not under any circumstances
+⏱️	Limite de temps:	Time limit:
+📚	Sources à consulter:	Reference material:
+✅	Critères de validation:	Acceptance criteria:
+🐛	Étapes pour reproduire le problème:	Steps to reproduce the bug:
+🛠️	Modifications demandées:	Requested changes:
+📊	Indicateurs à mesurer:	Metrics to track:
+🧭	Périmètre de la mission:	Scope of the task:
+💡	Hypothèse à vérifier:	Hypothesis to test:
+❓	Question à résoudre:	Question to answer:
+📝	Résumé de la situation:	Summary of the situation:
+↩	En cas d’échec revenir à	In case of failure revert to
+No file edits.	Do not modify any files.	Do not edit any files.
+No commits.	Do not create any commits.
+JSON only.	Return your answer in JSON format only.
+No new dependencies.	Do not introduce any new dependencies.
+Preserve the public API.	Do not change the public API.
+No network.	Do not use the network.
+Aucune modification de fichier.	Ne modifie aucun fichier.
+JSON seul.	Réponds uniquement au format JSON.
+Sans réseau.	N’utilise pas le réseau.
+Aucun commit.	Ne crée aucun commit.
+API publique inchangée.	Ne modifie pas l’API publique.
+Sans nouvelle dépendance.	N’ajoute aucune nouvelle dépendance.
+Ask CM for	Query context manager for
+Implement per	Implement solutions following
+🔎 existing	Review existing
+Analyze perf	Analyze performance
+Build robust	Implement robust
+String or percussion instrument?	Identify which instrument is string or percussion:
+Extant or extinct species?	Identify which animal species is alive or extinct:
+Domestic or wild animal?	Identify which animal is domesticated or wild:
+Classify each as	Classify each of the following as
+List	Give me a list of
+Bullet list of	Give me a bulleted list of
+Extract from passage:	From the passage provided, extract
+Difference between	What is the difference between
+Best way to	What is the best way to
+Which bird?	Identify the bird from the list:
+Which is a fish species?	Which is a species of fish?
+Which of these	Tell me which of the following
+Short story about	Write a short story about
+Explain	Tell me about
+From this paragraph,	Given this paragraph,
+Which are	What are the
+Give examples of	What are some
+List examples of	Give me some examples of
+How to	How do you
+Classify:	Classify the following:
+What is	What is
+Who is	Who is
+🎨	Matériel de peinture à utiliser:
+🍳	Instructions de préparation culinaire:
+🥕	Liste des ingrédients nécessaires:
+🛒	Liste des courses à faire:
+🚆	Trajet en train à prévoir:
+🐾	Animaux de compagnie concernés:
+🏠	Tâches à faire à la maison:
+🗓️	Événements à planifier:
+🌱	Plantes à entretenir:
+📍	Lieu de rendez-vous:
+💶	Budget disponible en euros:

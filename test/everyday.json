@@ -1,0 +1,6 @@
+[
+  {"input":"Température de réglage du four: Ne jamais dépasser 175 °C, même pendant le préchauffage.","keep":"Ne jamais dépasser 175 °C, même pendant le préchauffage."},
+  {"input":"Maximum allowed weight of luggage: must not exceed 7.5 kg per person.","keep":"must not exceed 7.5 kg per person."},
+  {"input":"Nombre d’arrosages par semaine: 2 au maximum, uniquement si le sol est sec.","keep":"2 au maximum, uniquement si le sol est sec."},
+  {"input":"Rest time between sets: should be at least 90 s, preferably 2 min.","keep":"should be at least 90 s, preferably 2 min."}
+]

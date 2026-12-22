@@ -1,0 +1,4 @@
+Your task is to validate the deployment.
+Mandatory constraints: p95 ≤ 125 ms
+Data that must never be logged: Authorization, Cookie
+Do not perform a force push.

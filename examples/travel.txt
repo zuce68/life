@@ -1,0 +1,4 @@
+Your task is to plan a trip from May 18 to May 23.
+Maximum allowed weight of luggage: 8 kg
+Mandatory constraints: At most one stop.
+Expected output: Two routes under €490.

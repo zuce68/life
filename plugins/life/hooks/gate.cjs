@@ -26,10 +26,10 @@ function gate(event, save = book.save) {
   const args = event.tool_input;
   if (!args || typeof args.message !== 'string' ||
       Object.keys(args).some(k => !routing.has(k) || !['boolean', 'string'].includes(typeof args[k]))) {
-    return deny('Utiliser message en texte seul, sans items ni pièce jointe.');
+    return deny('Use a plain text message without items or attachments.');
   }
   try {
-    const packet = convert(args.message);
+    const packet = convert(args.message,{universal:process.env.LIFE_UNIVERSAL==='1'});
     const target = args.task_name || args.target || args.id || args.agent_type || 'agent';
     const message = save(event.session_id, name, target, packet);
     const updatedInput = {...args, message};
@@ -40,7 +40,7 @@ function gate(event, save = book.save) {
     }
     return decision({permissionDecision: 'allow', updatedInput});
   } catch (error) {
-    return deny(error.code ? 'Journal local indisponible.' : error.message);
+    return deny(error.code ? 'Local journal unavailable.' : error.message);
   }
 }
 
@@ -49,7 +49,7 @@ function main() {
   try {
     result = gate(JSON.parse(require('node:fs').readFileSync(0, 'utf8')));
   } catch {
-    result = deny('Événement illisible.');
+    result = deny('Invalid event.');
   }
   process.stdout.write(JSON.stringify(result));
 }

@@ -1,4 +1,36 @@
 {
+  "themes": {
+    "dev": {
+      "candidates": 128,
+      "active": 128,
+      "observed": 0
+    },
+    "everyday": {
+      "candidates": 120,
+      "active": 120,
+      "observed": 0
+    },
+    "labels": {
+      "candidates": 132,
+      "active": 111,
+      "observed": 31
+    },
+    "logic": {
+      "candidates": 169,
+      "active": 169,
+      "observed": 0
+    },
+    "office": {
+      "candidates": 120,
+      "active": 120,
+      "observed": 0
+    },
+    "unicode": {
+      "candidates": 86,
+      "active": 84,
+      "observed": 0
+    }
+  },
   "examples": {
     "agent": {
       "before": 22,
@@ -7,40 +39,89 @@
       "preview": "🔎🔒📤",
       "preview_tokens": 6
     },
-    "animaux": {
-      "before": 40,
-      "after": 24,
-      "compact": "🐾 chat et chien.\n🏠 remplir les gamelles.\n📍 parc.\n📤 une liste par animal.",
-      "preview": "🐾🐈🐕🏠📍📤",
+    "animals": {
+      "before": 34,
+      "after": 31,
+      "compact": "🎯 plan a day with a cat and a dog.\nPet weight: 5 kg and 14 kg.\n📤 A checklist for each animal.",
+      "preview": "🎯🐈🐕📤",
+      "preview_tokens": 8
+    },
+    "demo": {
+      "before": 108,
+      "after": 44,
+      "compact": "🎯 explain why login failed.\n🔒 Do not edit auth.ts.\n📤 One cause and one test.\n📎 \"ERROR auth 401 token expired\"\n📎 \"ERROR auth clock skew 72s\"",
+      "preview": "🎯🔒📤🧪📎⚠️",
+      "preview_tokens": 14
+    },
+    "logic": {
+      "before": 37,
+      "after": 32,
+      "compact": "∀ x ∈ ℝ\n∃! y = x + 1\n⇔ n is even, print 2.\n≤ 12 attempts.",
+      "preview": "∀∈ℝ∃⇔≤",
+      "preview_tokens": 10
+    },
+    "matrix": {
+      "before": 48,
+      "after": 32,
+      "compact": "≡[[\"都市\",\"応答時間_ms\"],[\"東京\",24],[\"서울\",32],[\"Paris\",45],[\"دبي\",53]]",
+      "preview": "≡",
+      "preview_tokens": 2
+    },
+    "painting": {
+      "before": 43,
+      "after": 38,
+      "compact": "🎯 paint a cat and a dog.\n🎨 Palette: indigo and gold.\nBudget in euros: 25.\n🔒 Do not use solvents.\n📤 3 steps.",
+      "preview": "🎯🎨🐈🐕🔒📤",
       "preview_tokens": 12
     },
-    "bref": {
+    "recipe": {
+      "before": 32,
+      "after": 29,
+      "compact": "🎯 plan a meal for four.\nOven temperature: 175 °C\nCooking time: 20 min\n🔒 No peanuts.",
+      "preview": "🌡️🎯🍳🔒🥜",
+      "preview_tokens": 11
+    },
+    "repetition": {
+      "before": 45,
+      "after": 11,
+      "compact": "×5 データを変更しないでください。",
+      "preview": "×",
+      "preview_tokens": 1
+    },
+    "sheet": {
+      "before": 43,
+      "after": 30,
+      "compact": "Sheet: Sales\nRange: B2:F900\nSort ↓ F\nKeep formulas: =SUM(F2:F900)\nNo file overwrites.",
+      "preview": "📊↓",
+      "preview_tokens": 3
+    },
+    "short": {
       "before": 1,
       "after": 1,
-      "compact": "chat",
+      "compact": "cat",
       "preview": "🐈",
       "preview_tokens": 2
     },
-    "demo": {
-      "before": 120,
-      "after": 46,
-      "compact": "🎯 Expliquer le refus de connexion.\n🔒 Ne pas modifier auth.ts.\n📤 Une cause et un test.\n📎 \"ERROR auth 401 token expired\"\n📎 \"ERROR auth clock skew 72s\"",
-      "preview": "🎯💡🔗🔒📤🧪📎⚠️",
-      "preview_tokens": 18
+    "software": {
+      "before": 36,
+      "after": 27,
+      "compact": "🎯 validate the deployment.\n🔒 p95 ≤ 125 ms\nNever log: Authorization, Cookie\n🚫 force push.",
+      "preview": "🚫🌿🎯🔒≤🍪",
+      "preview_tokens": 11
     },
-    "maths": {
-      "before": 32,
-      "after": 28,
-      "compact": "∀ x ∈ ℝ\nIl existe y > x\n⇔ n est pair, afficher 2.\n≤ 12 essais.",
-      "preview": "∀∈∃⇔≤",
-      "preview_tokens": 8
-    },
-    "quotidien": {
-      "before": 55,
+    "travel": {
+      "before": 43,
       "after": 38,
-      "compact": "🎯 Peindre un chat et un chien.\n🎨 gouache et pinceau.\n💶 25.\n🔒 Ne pas utiliser de solvant.\n📤 3 étapes.",
-      "preview": "🎯🎨🐈🐕🖌️💶🔒📤",
-      "preview_tokens": 18
+      "compact": "🎯 plan a trip from May 18 to May 23.\n🧳 weight ≤ 8 kg\n🔒 At most one stop.\n📤 Two routes under €490.",
+      "preview": "🎯🧳≤🔒🛑📤",
+      "preview_tokens": 13
+    },
+    "universal": {
+      "before": 54,
+      "after": 22,
+      "compact": "🔎\n📎 \"東京 503 /api\"\n📎 \"თბილისი 503 /api\"",
+      "preview": "🔎📎",
+      "preview_tokens": 4
     }
   },
   "daily": {
@@ -63,21 +144,21 @@
     "larger": 0
   },
   "controlled": {
-    "n": 127,
-    "before": 2674,
-    "after": 2388,
-    "smaller": 115,
+    "n": 750,
+    "before": 16888,
+    "after": 14213,
+    "smaller": 737,
     "larger": 0
   },
   "demo": {
     "n": 1,
-    "before": 120,
-    "after": 46,
+    "before": 108,
+    "after": 44,
     "smaller": 1,
     "larger": 0
   },
-  "active": 111,
-  "candidates": 132,
+  "active": 732,
+  "candidates": 755,
   "top_trigrams": [
     [
       "What is the",
@@ -144,6 +225,7 @@
     {
       "source": "Objectif de la mission:",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -153,6 +235,7 @@
     {
       "source": "Objectif:",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -162,6 +245,7 @@
     {
       "source": "Tâche à réaliser:",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -171,6 +255,7 @@
     {
       "source": "Your task is to",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -180,6 +265,7 @@
     {
       "source": "Your objective is to",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -189,6 +275,7 @@
     {
       "source": "Goal:",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -198,6 +285,7 @@
     {
       "source": "Task:",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -207,6 +295,7 @@
     {
       "source": "The goal of this task is to",
       "life": "🎯",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -216,6 +305,7 @@
     {
       "source": "Contraintes à respecter:",
       "life": "🔒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -225,6 +315,7 @@
     {
       "source": "Contrainte:",
       "life": "🔒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -234,6 +325,7 @@
     {
       "source": "Constraints:",
       "life": "🔒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -243,6 +335,7 @@
     {
       "source": "Mandatory constraints:",
       "life": "🔒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -252,6 +345,7 @@
     {
       "source": "Contraintes:",
       "life": "🔒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -261,6 +355,7 @@
     {
       "source": "Résultat attendu:",
       "life": "📤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -270,6 +365,7 @@
     {
       "source": "Format de sortie attendu:",
       "life": "📤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -279,6 +375,7 @@
     {
       "source": "Expected output:",
       "life": "📤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -288,6 +385,7 @@
     {
       "source": "Expected deliverable:",
       "life": "📤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -297,6 +395,7 @@
     {
       "source": "Livrable:",
       "life": "📤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -306,6 +405,7 @@
     {
       "source": "Output:",
       "life": "📤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -315,6 +415,7 @@
     {
       "source": "Éléments de contexte:",
       "life": "📎",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -324,6 +425,7 @@
     {
       "source": "Contexte:",
       "life": "📎",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -333,6 +435,7 @@
     {
       "source": "Context:",
       "life": "📎",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -342,6 +445,7 @@
     {
       "source": "Informations complémentaires:",
       "life": "📎",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -351,6 +455,7 @@
     {
       "source": "Supporting context:",
       "life": "📎",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -360,6 +465,7 @@
     {
       "source": "Pour tout",
       "life": "∀",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -369,6 +475,7 @@
     {
       "source": "Quel que soit",
       "life": "∀",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -378,6 +485,7 @@
     {
       "source": "For all",
       "life": "∀",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -387,6 +495,7 @@
     {
       "source": "For every",
       "life": "∀",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -396,6 +505,7 @@
     {
       "source": "Il existe",
       "life": "∃",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -405,6 +515,7 @@
     {
       "source": "There exists",
       "life": "∃",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -414,6 +525,7 @@
     {
       "source": "Au maximum",
       "life": "≤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -423,6 +535,7 @@
     {
       "source": "At most",
       "life": "≤",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -432,6 +545,7 @@
     {
       "source": "Au minimum",
       "life": "≥",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -441,6 +555,7 @@
     {
       "source": "At least",
       "life": "≥",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -450,6 +565,7 @@
     {
       "source": "Différent de",
       "life": "≠",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -459,6 +575,7 @@
     {
       "source": "Not equal to",
       "life": "≠",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -468,6 +585,7 @@
     {
       "source": "Appartient à",
       "life": "∈",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -477,6 +595,7 @@
     {
       "source": "Is an element of",
       "life": "∈",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -486,6 +605,7 @@
     {
       "source": "Si et seulement si",
       "life": "⇔",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -495,6 +615,7 @@
     {
       "source": "If and only if",
       "life": "⇔",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -504,6 +625,7 @@
     {
       "source": "Par conséquent",
       "life": "⇒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 2,
@@ -513,6 +635,7 @@
     {
       "source": "It follows that",
       "life": "⇒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -522,6 +645,7 @@
     {
       "source": "Points à vérifier:",
       "life": "🔎",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -531,6 +655,7 @@
     {
       "source": "Items to check:",
       "life": "🔎",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -540,6 +665,7 @@
     {
       "source": "Fichiers concernés:",
       "life": "📁",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -549,6 +675,7 @@
     {
       "source": "Files in scope:",
       "life": "📁",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -558,6 +685,7 @@
     {
       "source": "Données d’entrée:",
       "life": "📥",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -567,6 +695,7 @@
     {
       "source": "Input data:",
       "life": "📥",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -576,6 +705,7 @@
     {
       "source": "Tests à exécuter:",
       "life": "🧪",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -585,6 +715,7 @@
     {
       "source": "Tests to run:",
       "life": "🧪",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -594,6 +725,7 @@
     {
       "source": "Risques à prendre en compte:",
       "life": "⚠️",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -603,6 +735,7 @@
     {
       "source": "Risks to consider:",
       "life": "⚠️",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -612,6 +745,7 @@
     {
       "source": "Il est interdit de",
       "life": "🚫",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -621,6 +755,7 @@
     {
       "source": "Do not under any circumstances",
       "life": "🚫",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -630,6 +765,7 @@
     {
       "source": "Limite de temps:",
       "life": "⏱️",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -639,6 +775,7 @@
     {
       "source": "Time limit:",
       "life": "⏱️",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -648,6 +785,7 @@
     {
       "source": "Sources à consulter:",
       "life": "📚",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -657,6 +795,7 @@
     {
       "source": "Reference material:",
       "life": "📚",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -666,6 +805,7 @@
     {
       "source": "Critères de validation:",
       "life": "✅",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -675,6 +815,7 @@
     {
       "source": "Acceptance criteria:",
       "life": "✅",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -684,6 +825,7 @@
     {
       "source": "Étapes pour reproduire le problème:",
       "life": "🐛",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 8,
@@ -693,6 +835,7 @@
     {
       "source": "Steps to reproduce the bug:",
       "life": "🐛",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -702,6 +845,7 @@
     {
       "source": "Modifications demandées:",
       "life": "🛠️",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -711,6 +855,7 @@
     {
       "source": "Requested changes:",
       "life": "🛠️",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 3,
@@ -720,6 +865,7 @@
     {
       "source": "Indicateurs à mesurer:",
       "life": "📊",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -729,6 +875,7 @@
     {
       "source": "Metrics to track:",
       "life": "📊",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -738,6 +885,7 @@
     {
       "source": "Périmètre de la mission:",
       "life": "🧭",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 8,
@@ -747,6 +895,7 @@
     {
       "source": "Scope of the task:",
       "life": "🧭",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -756,6 +905,7 @@
     {
       "source": "Hypothèse à vérifier:",
       "life": "💡",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -765,6 +915,7 @@
     {
       "source": "Hypothesis to test:",
       "life": "💡",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -774,6 +925,7 @@
     {
       "source": "Question à résoudre:",
       "life": "❓",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -783,6 +935,7 @@
     {
       "source": "Question to answer:",
       "life": "❓",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 4,
@@ -792,6 +945,7 @@
     {
       "source": "Résumé de la situation:",
       "life": "📝",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -801,6 +955,7 @@
     {
       "source": "Summary of the situation:",
       "life": "📝",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -810,6 +965,7 @@
     {
       "source": "En cas d’échec revenir à",
       "life": "↩",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -819,6 +975,7 @@
     {
       "source": "In case of failure revert to",
       "life": "↩",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -828,6 +985,7 @@
     {
       "source": "Do not modify any files.",
       "life": "No file edits.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -837,6 +995,7 @@
     {
       "source": "Do not edit any files.",
       "life": "No file edits.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -846,6 +1005,7 @@
     {
       "source": "Do not create any commits.",
       "life": "No commits.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -855,6 +1015,7 @@
     {
       "source": "Return your answer in JSON format only.",
       "life": "JSON only.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 8,
@@ -864,6 +1025,7 @@
     {
       "source": "Do not introduce any new dependencies.",
       "life": "No new dependencies.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -873,6 +1035,7 @@
     {
       "source": "Do not change the public API.",
       "life": "Preserve the public API.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -882,6 +1045,7 @@
     {
       "source": "Do not use the network.",
       "life": "No network.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -891,6 +1055,7 @@
     {
       "source": "Ne modifie aucun fichier.",
       "life": "Aucune modification de fichier.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -900,6 +1065,7 @@
     {
       "source": "Réponds uniquement au format JSON.",
       "life": "JSON seul.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 8,
@@ -909,6 +1075,7 @@
     {
       "source": "N’utilise pas le réseau.",
       "life": "Sans réseau.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -918,6 +1085,7 @@
     {
       "source": "Ne crée aucun commit.",
       "life": "Aucun commit.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -927,6 +1095,7 @@
     {
       "source": "Ne modifie pas l’API publique.",
       "life": "API publique inchangée.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 9,
@@ -936,6 +1105,7 @@
     {
       "source": "N’ajoute aucune nouvelle dépendance.",
       "life": "Sans nouvelle dépendance.",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 8,
@@ -945,6 +1115,7 @@
     {
       "source": "Query context manager for",
       "life": "Ask CM for",
+      "theme": "labels",
       "train": 89,
       "local": 0,
       "tokens": 4,
@@ -954,6 +1125,7 @@
     {
       "source": "Implement solutions following",
       "life": "Implement per",
+      "theme": "labels",
       "train": 15,
       "local": 0,
       "tokens": 3,
@@ -963,6 +1135,7 @@
     {
       "source": "Review existing",
       "life": "🔎 existing",
+      "theme": "labels",
       "train": 45,
       "local": 0,
       "tokens": 2,
@@ -972,6 +1145,7 @@
     {
       "source": "Analyze performance",
       "life": "Analyze perf",
+      "theme": "labels",
       "train": 6,
       "local": 0,
       "tokens": 2,
@@ -981,6 +1155,7 @@
     {
       "source": "Implement robust",
       "life": "Build robust",
+      "theme": "labels",
       "train": 10,
       "local": 0,
       "tokens": 2,
@@ -990,6 +1165,7 @@
     {
       "source": "Identify which instrument is string or percussion:",
       "life": "String or percussion instrument?",
+      "theme": "labels",
       "train": 173,
       "local": 0,
       "tokens": 8,
@@ -999,6 +1175,7 @@
     {
       "source": "Identify which animal species is alive or extinct:",
       "life": "Extant or extinct species?",
+      "theme": "labels",
       "train": 63,
       "local": 0,
       "tokens": 9,
@@ -1008,6 +1185,7 @@
     {
       "source": "Identify which animal is domesticated or wild:",
       "life": "Domestic or wild animal?",
+      "theme": "labels",
       "train": 24,
       "local": 0,
       "tokens": 9,
@@ -1017,6 +1195,7 @@
     {
       "source": "Classify each of the following as",
       "life": "Classify each as",
+      "theme": "labels",
       "train": 140,
       "local": 0,
       "tokens": 7,
@@ -1026,6 +1205,7 @@
     {
       "source": "Give me a list of",
       "life": "List",
+      "theme": "labels",
       "train": 202,
       "local": 0,
       "tokens": 5,
@@ -1035,6 +1215,7 @@
     {
       "source": "Give me a bulleted list of",
       "life": "Bullet list of",
+      "theme": "labels",
       "train": 71,
       "local": 0,
       "tokens": 7,
@@ -1044,6 +1225,7 @@
     {
       "source": "From the passage provided, extract",
       "life": "Extract from passage:",
+      "theme": "labels",
       "train": 89,
       "local": 0,
       "tokens": 6,
@@ -1053,6 +1235,7 @@
     {
       "source": "What is the difference between",
       "life": "Difference between",
+      "theme": "labels",
       "train": 125,
       "local": 0,
       "tokens": 5,
@@ -1062,6 +1245,7 @@
     {
       "source": "What is the best way to",
       "life": "Best way to",
+      "theme": "labels",
       "train": 34,
       "local": 0,
       "tokens": 6,
@@ -1071,6 +1255,7 @@
     {
       "source": "Identify the bird from the list:",
       "life": "Which bird?",
+      "theme": "labels",
       "train": 15,
       "local": 0,
       "tokens": 7,
@@ -1080,6 +1265,7 @@
     {
       "source": "Which is a species of fish?",
       "life": "Which is a fish species?",
+      "theme": "labels",
       "train": 74,
       "local": 0,
       "tokens": 7,
@@ -1089,6 +1275,7 @@
     {
       "source": "Tell me which of the following",
       "life": "Which of these",
+      "theme": "labels",
       "train": 12,
       "local": 0,
       "tokens": 6,
@@ -1098,6 +1285,7 @@
     {
       "source": "Write a short story about",
       "life": "Short story about",
+      "theme": "labels",
       "train": 15,
       "local": 0,
       "tokens": 5,
@@ -1107,6 +1295,7 @@
     {
       "source": "Tell me about",
       "life": "Explain",
+      "theme": "labels",
       "train": 48,
       "local": 0,
       "tokens": 3,
@@ -1116,6 +1305,7 @@
     {
       "source": "Given this paragraph,",
       "life": "From this paragraph,",
+      "theme": "labels",
       "train": 30,
       "local": 0,
       "tokens": 4,
@@ -1125,6 +1315,7 @@
     {
       "source": "What are the",
       "life": "Which are",
+      "theme": "labels",
       "train": 441,
       "local": 0,
       "tokens": 3,
@@ -1134,6 +1325,7 @@
     {
       "source": "What are some",
       "life": "Give examples of",
+      "theme": "labels",
       "train": 286,
       "local": 0,
       "tokens": 3,
@@ -1143,6 +1335,7 @@
     {
       "source": "Give me some examples of",
       "life": "List examples of",
+      "theme": "labels",
       "train": 4,
       "local": 0,
       "tokens": 5,
@@ -1152,6 +1345,7 @@
     {
       "source": "How do you",
       "life": "How to",
+      "theme": "labels",
       "train": 90,
       "local": 0,
       "tokens": 3,
@@ -1161,6 +1355,7 @@
     {
       "source": "Classify the following:",
       "life": "Classify:",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -1170,6 +1365,7 @@
     {
       "source": "What is",
       "life": "What is",
+      "theme": "labels",
       "train": 1696,
       "local": 0,
       "tokens": 2,
@@ -1179,6 +1375,7 @@
     {
       "source": "Who is",
       "life": "Who is",
+      "theme": "labels",
       "train": 252,
       "local": 0,
       "tokens": 2,
@@ -1188,6 +1385,7 @@
     {
       "source": "Matériel de peinture à utiliser:",
       "life": "🎨",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -1197,6 +1395,7 @@
     {
       "source": "Instructions de préparation culinaire:",
       "life": "🍳",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -1206,6 +1405,7 @@
     {
       "source": "Liste des ingrédients nécessaires:",
       "life": "🥕",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -1215,6 +1415,7 @@
     {
       "source": "Liste des courses à faire:",
       "life": "🛒",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -1224,6 +1425,7 @@
     {
       "source": "Trajet en train à prévoir:",
       "life": "🚆",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 7,
@@ -1233,6 +1435,7 @@
     {
       "source": "Animaux de compagnie concernés:",
       "life": "🐾",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -1242,6 +1445,7 @@
     {
       "source": "Tâches à faire à la maison:",
       "life": "🏠",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 9,
@@ -1251,6 +1455,7 @@
     {
       "source": "Événements à planifier:",
       "life": "🗓️",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 8,
@@ -1260,6 +1465,7 @@
     {
       "source": "Plantes à entretenir:",
       "life": "🌱",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 6,
@@ -1269,6 +1475,7 @@
     {
       "source": "Lieu de rendez-vous:",
       "life": "📍",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -1278,6 +1485,7 @@
     {
       "source": "Budget disponible en euros:",
       "life": "💶",
+      "theme": "labels",
       "train": 0,
       "local": 0,
       "tokens": 5,
@@ -1285,8 +1493,6239 @@
       "active": true
     },
     {
+      "source": "Dépôt Git à utiliser:",
+      "life": "Git repo:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Git repository to use:",
+      "life": "Git repo:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Branche Git de départ:",
+      "life": "Git base branch:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Base branch in Git:",
+      "life": "Git base branch:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Branche Git de destination:",
+      "life": "Git target branch:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Target branch in Git:",
+      "life": "Git target branch:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Identifiant du commit Git:",
+      "life": "Git commit ID:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Identifier of the Git commit:",
+      "life": "Git commit ID:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Message du commit Git:",
+      "life": "Git commit msg:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Message for the Git commit:",
+      "life": "Git commit msg:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Différences entre les révisions Git:",
+      "life": "Git diff:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Differences between Git revisions:",
+      "life": "Git diff:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Conflits de fusion Git:",
+      "life": "Git conflicts:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Merge conflicts in Git:",
+      "life": "Git conflicts:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Ne fais pas de push forcé.",
+      "life": "🚫 force push.",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Do not perform a force push.",
+      "life": "🚫 force push.",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Tests unitaires à exécuter:",
+      "life": "Run unit tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Unit tests to run:",
+      "life": "Run unit tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Tests d’intégration à exécuter:",
+      "life": "Run integration tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Integration tests to run:",
+      "life": "Run integration tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Tests de bout en bout à exécuter:",
+      "life": "Run E2E tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "End-to-end tests to run:",
+      "life": "Run E2E tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Tests de non-régression à ajouter:",
+      "life": "Add regression tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Regression tests to add:",
+      "life": "Add regression tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Tests qui ont échoué:",
+      "life": "Failed tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Tests that failed:",
+      "life": "Failed tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Tests qui échouent de façon intermittente:",
+      "life": "Flaky tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Tests that fail intermittently:",
+      "life": "Flaky tests:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "La couverture des tests doit être au moins de:",
+      "life": "Test coverage ≥",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Required minimum test coverage:",
+      "life": "Test coverage ≥",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Délai maximal d’exécution d’un test:",
+      "life": "Test timeout:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Maximum time allowed per test:",
+      "life": "Test timeout:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Pipeline d’intégration continue:",
+      "life": "CI pipeline:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Continuous integration pipeline:",
+      "life": "CI pipeline:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Tâche du pipeline d’intégration continue:",
+      "life": "CI job:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Job in the continuous integration pipeline:",
+      "life": "CI job:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Échec de l’intégration continue:",
+      "life": "CI failure:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Failure in continuous integration:",
+      "life": "CI failure:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Journaux d’intégration continue:",
+      "life": "CI logs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Continuous integration logs:",
+      "life": "CI logs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Variables d’environnement de l’intégration continue:",
+      "life": "CI env vars:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Continuous integration environment variables:",
+      "life": "CI env vars:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Artefacts du pipeline d’intégration continue:",
+      "life": "CI artifacts:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Artifacts from the continuous integration pipeline:",
+      "life": "CI artifacts:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Vérifications obligatoires de l’intégration continue:",
+      "life": "CI required checks:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Required continuous integration checks:",
+      "life": "CI required checks:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Nombre maximal de nouvelles tentatives en intégration continue:",
+      "life": "CI retries ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Maximum number of retries in continuous integration:",
+      "life": "CI retries ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "URL de base de l’API:",
+      "life": "API base URL:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Base URL of the API:",
+      "life": "API base URL:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Numéro de version de l’API:",
+      "life": "API version:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Version number of the API:",
+      "life": "API version:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Méthode de la requête HTTP:",
+      "life": "HTTP method:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Method of the HTTP request:",
+      "life": "HTTP method:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "En-têtes obligatoires de la requête HTTP:",
+      "life": "Required HTTP request headers:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Required headers for the HTTP request:",
+      "life": "Required HTTP request headers:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Corps de la requête HTTP:",
+      "life": "HTTP request body:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Body of the HTTP request:",
+      "life": "HTTP request body:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Corps de la réponse HTTP:",
+      "life": "HTTP response body:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Body of the HTTP response:",
+      "life": "HTTP response body:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Code de statut HTTP attendu:",
+      "life": "Expected HTTP status:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Expected HTTP response status code:",
+      "life": "Expected HTTP status:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Limite de fréquence des requêtes à l’API:",
+      "life": "API rate limit:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Rate limit for API requests:",
+      "life": "API rate limit:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Niveau de journalisation:",
+      "life": "Log level:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Logging verbosity level:",
+      "life": "Log level:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Chemin du fichier journal:",
+      "life": "Log file path:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Path to the log file:",
+      "life": "Log file path:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Extrait du fichier journal:",
+      "life": "Log excerpt:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Excerpt from the log file:",
+      "life": "Log excerpt:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Texte du message d’erreur:",
+      "life": "Error msg:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Text of the error message:",
+      "life": "Error msg:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Trace de la pile d’appels:",
+      "life": "Stack trace:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Trace of the call stack:",
+      "life": "Stack trace:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Horodatage de la première erreur:",
+      "life": "First error time:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Timestamp of the first error:",
+      "life": "First error time:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Durée de conservation des journaux:",
+      "life": "Log retention:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Retention period for logs:",
+      "life": "Log retention:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Données à ne jamais journaliser:",
+      "life": "Never log:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Data that must never be logged:",
+      "life": "Never log:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Latence maximale autorisée:",
+      "life": "Latency ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Maximum allowed latency:",
+      "life": "Latency ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Valeur maximale autorisée du 95e centile de latence:",
+      "life": "p95 latency ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 15,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Maximum allowed 95th percentile latency:",
+      "life": "p95 latency ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Valeur maximale autorisée du 99e centile de latence:",
+      "life": "p99 latency ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 15,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Maximum allowed 99th percentile latency:",
+      "life": "p99 latency ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Débit minimal requis:",
+      "life": "Throughput ≥",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Minimum required throughput:",
+      "life": "Throughput ≥",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Consommation maximale autorisée de mémoire vive:",
+      "life": "RAM ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Maximum allowed RAM usage:",
+      "life": "RAM ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Taux maximal autorisé d’utilisation du processeur:",
+      "life": "CPU ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Maximum allowed CPU utilization:",
+      "life": "CPU ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Taux d’erreur maximal autorisé:",
+      "life": "Error rate ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Maximum permitted error rate:",
+      "life": "Error rate ≤",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Résultats des tests de performance comparatifs:",
+      "life": "Benchmark results:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Results of the performance benchmarks:",
+      "life": "Benchmark results:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Documentation à mettre à jour:",
+      "life": "Update docs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Documentation to update:",
+      "life": "Update docs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Documentation à consulter:",
+      "life": "Read docs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Documentation to consult:",
+      "life": "Read docs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Documentation de l’interface de programmation:",
+      "life": "API docs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Application programming interface documentation:",
+      "life": "API docs:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Étapes à suivre pour l’installation:",
+      "life": "Install steps:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Steps to follow for installation:",
+      "life": "Install steps:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Exemples d’utilisation:",
+      "life": "Usage examples:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Examples of usage:",
+      "life": "Usage examples:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Guide de migration:",
+      "life": "Migration guide:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Guide to migration:",
+      "life": "Migration guide:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Notes de publication de la version:",
+      "life": "Release notes:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Notes for this release:",
+      "life": "Release notes:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Problèmes déjà connus:",
+      "life": "Known issues:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "List of known issues:",
+      "life": "Known issues:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Architecture du système:",
+      "life": "System architecture:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Architecture of the system:",
+      "life": "System architecture:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Contraintes de conception à respecter:",
+      "life": "Design constraints:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Design constraints to satisfy:",
+      "life": "Design constraints:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Rôle de chaque composant:",
+      "life": "Component roles:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Role of each component:",
+      "life": "Component roles:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dépendances entre les services:",
+      "life": "Service dependencies:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dependencies between services:",
+      "life": "Service dependencies:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Flux de données:",
+      "life": "Data flow:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Flow of data:",
+      "life": "Data flow:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Schéma de la base de données:",
+      "life": "DB schema:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Schema of the database:",
+      "life": "DB schema:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dépendances qui sont autorisées:",
+      "life": "Allowed dependencies:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dependencies that are allowed:",
+      "life": "Allowed dependencies:",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Les dépendances cycliques sont interdites.",
+      "life": "🚫 cyclic dependencies.",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Cyclic dependencies are not allowed.",
+      "life": "🚫 cyclic dependencies.",
+      "theme": "dev",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Âge de l’animal de compagnie:",
+      "life": "🐾 age",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Age of the pet:",
+      "life": "🐾 age",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Poids de l’animal de compagnie:",
+      "life": "🐾 weight",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Weight of the pet:",
+      "life": "🐾 weight",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre de repas par jour pour l’animal:",
+      "life": "🐾 meals/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Number of meals per day for the pet:",
+      "life": "🐾 meals/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Allergies connues de l’animal:",
+      "life": "🐾 allergies",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Known allergies of the pet:",
+      "life": "🐾 allergies",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre de promenades du chien par jour:",
+      "life": "🐕 walks/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Number of dog walks per day:",
+      "life": "🐕 walks/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Date de la prochaine visite chez le vétérinaire:",
+      "life": "Next vet visit",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Date of the next visit to the vet:",
+      "life": "Next vet visit",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Palette de couleurs du tableau:",
+      "life": "🎨 palette",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Color palette of the painting:",
+      "life": "🎨 palette",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dimensions de la toile à peindre:",
+      "life": "Canvas size",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Dimensions of the canvas to paint:",
+      "life": "Canvas size",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Technique de peinture à utiliser:",
+      "life": "🎨 technique",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Painting technique to use:",
+      "life": "🎨 technique",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre de couches de peinture à appliquer:",
+      "life": "Paint coats",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Number of coats of paint to apply:",
+      "life": "Paint coats",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Durée de séchage de la peinture:",
+      "life": "Paint drying time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Time for the paint to dry:",
+      "life": "Paint drying time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Style artistique de l’œuvre:",
+      "life": "Art style",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Artistic style of the work:",
+      "life": "Art style",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Nombre de portions à préparer:",
+      "life": "Servings",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Number of servings to prepare:",
+      "life": "Servings",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Temps de préparation de la recette:",
+      "life": "Prep time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Preparation time for the recipe:",
+      "life": "Prep time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Temps de cuisson du plat:",
+      "life": "Cook time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Cooking time for the dish:",
+      "life": "Cook time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Température de réglage du four:",
+      "life": "Oven temp",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Temperature to set the oven to:",
+      "life": "Oven temp",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Temps de repos de la pâte:",
+      "life": "Dough rest time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Time for the dough to rest:",
+      "life": "Dough rest time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ingrédients interdits dans la recette:",
+      "life": "🚫 ingredients",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Ingredients forbidden in the recipe:",
+      "life": "🚫 ingredients",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre minimum de joueurs:",
+      "life": "Players ≥",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Minimum number of players:",
+      "life": "Players ≥",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Nombre maximum de joueurs:",
+      "life": "Players ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Maximum number of players:",
+      "life": "Players ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Durée d’une partie de jeu:",
+      "life": "Game duration",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Duration of one game:",
+      "life": "Game duration",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Genre du film recherché:",
+      "life": "🎬 genre",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Genre of the desired movie:",
+      "life": "🎬 genre",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Liste des livres à lire:",
+      "life": "📚 to read",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "List of books to read:",
+      "life": "📚 to read",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Nombre de pièces du puzzle:",
+      "life": "Puzzle pieces",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Number of pieces in the puzzle:",
+      "life": "Puzzle pieces",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Liste des pièces à nettoyer:",
+      "life": "Rooms to clean",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "List of rooms to clean:",
+      "life": "Rooms to clean",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Liste des réparations à faire à la maison:",
+      "life": "Home repairs",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "List of home repairs to make:",
+      "life": "Home repairs",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Dimensions de la pièce à aménager:",
+      "life": "Room size",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Dimensions of the room to furnish:",
+      "life": "Room size",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Température à l’intérieur du logement:",
+      "life": "Indoor temp",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Temperature inside the home:",
+      "life": "Indoor temp",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Température de lavage du linge:",
+      "life": "Laundry temp",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Temperature for washing the laundry:",
+      "life": "Laundry temp",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Montant du loyer mensuel:",
+      "life": "Rent/month",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Amount of rent per month:",
+      "life": "Rent/month",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Date de départ du voyage:",
+      "life": "Departure date",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Departure date for the trip:",
+      "life": "Departure date",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Date de retour du voyage:",
+      "life": "Return date",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Return date for the trip:",
+      "life": "Return date",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Poids maximal autorisé des bagages:",
+      "life": "🧳 weight ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Maximum allowed weight of luggage:",
+      "life": "🧳 weight ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Nombre maximal d’escales autorisées:",
+      "life": "Stopovers ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Maximum number of stopovers allowed:",
+      "life": "Stopovers ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre de nuits sur place:",
+      "life": "Nights at destination",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Number of nights at the destination:",
+      "life": "Nights at destination",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Nombre de personnes qui voyagent:",
+      "life": "Travelers",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Number of people traveling:",
+      "life": "Travelers",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Prix par unité du produit:",
+      "life": "Unit price",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Price per unit of the product:",
+      "life": "Unit price",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Prix maximum à payer:",
+      "life": "Price ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Maximum price to pay:",
+      "life": "Price ≤",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Quantité de produit à acheter:",
+      "life": "Qty to buy",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Quantity of the product to buy:",
+      "life": "Qty to buy",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Montant des frais de livraison:",
+      "life": "Delivery fee",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Amount charged for delivery:",
+      "life": "Delivery fee",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Créneau horaire de livraison:",
+      "life": "Delivery window",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Time slot for delivery:",
+      "life": "Delivery window",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Réduction en pourcentage du prix:",
+      "life": "Discount (%)",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Discount as a percentage of the price:",
+      "life": "Discount (%)",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Nombre d’arrosages par semaine:",
+      "life": "Waterings/week",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Number of times to water per week:",
+      "life": "Waterings/week",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre d’heures de soleil par jour:",
+      "life": "Sun hours/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Number of hours of sunlight per day:",
+      "life": "Sun hours/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Profondeur de semis des graines:",
+      "life": "Seed depth",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Depth at which to sow the seeds:",
+      "life": "Seed depth",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Distance entre deux plants:",
+      "life": "Plant spacing",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Distance between two plants:",
+      "life": "Plant spacing",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Type de sol du jardin:",
+      "life": "Garden soil type",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Type of soil in the garden:",
+      "life": "Garden soil type",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Date de récolte des cultures:",
+      "life": "Harvest date",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Date of the crop harvest:",
+      "life": "Harvest date",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Tempo en battements par minute:",
+      "life": "Tempo (BPM)",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Tempo in beats per minute:",
+      "life": "Tempo (BPM)",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Tonalité du morceau de musique:",
+      "life": "🎵 key",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Key of the piece of music:",
+      "life": "🎵 key",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Genre musical du morceau:",
+      "life": "🎵 genre",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Musical genre of the track:",
+      "life": "🎵 genre",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Liste des instruments du morceau:",
+      "life": "🎵 instruments",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "List of instruments in the piece:",
+      "life": "🎵 instruments",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Durée du morceau de musique:",
+      "life": "Track duration",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Duration of the music track:",
+      "life": "Track duration",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Temps de pratique musicale par jour:",
+      "life": "Music practice/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Time spent practicing music per day:",
+      "life": "Music practice/day",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre de séances de sport par semaine:",
+      "life": "Workouts/week",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Number of workouts per week:",
+      "life": "Workouts/week",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre de répétitions par série:",
+      "life": "Reps/set",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Number of repetitions per set:",
+      "life": "Reps/set",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Temps de repos entre les séries:",
+      "life": "Rest between sets",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Rest time between sets:",
+      "life": "Rest between sets",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Distance à parcourir en courant:",
+      "life": "Run distance",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Distance to cover by running:",
+      "life": "Run distance",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Distance à parcourir à la nage:",
+      "life": "Swim distance",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Distance to cover by swimming:",
+      "life": "Swim distance",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Durée de la séance d’échauffement:",
+      "life": "Warm-up time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Duration of the warm-up session:",
+      "life": "Warm-up time",
+      "theme": "everyday",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Pour chaque élément de",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "For each element of",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Para cada elemento de",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Für jedes Element von",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Per ogni elemento di",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Para cada elemento de um conjunto",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Voor elk element van",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Для каждого элемента из",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "لكل عنصر من",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "के प्रत्येक तत्व के लिए:",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "すべての要素について：",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "对于每一个元素：",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "모든 원소에 대해:",
+      "life": "∀",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Il existe au moins un",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "There is at least one",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Existe al menos un",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Es gibt mindestens ein",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Esiste almeno un",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Existe pelo menos um",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Er bestaat minstens één",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Существует хотя бы один",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "يوجد على الأقل عنصر واحد:",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "कम से कम एक मौजूद है:",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "少なくとも一つ存在する：",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "至少存在一个：",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "적어도 하나 존재:",
+      "life": "∃",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Il existe un et un seul",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "There exists one and only one",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Existe uno y solo uno",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Es gibt genau ein",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Esiste uno e un solo",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Existe um e somente um",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Er bestaat precies één",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Существует ровно один",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "يوجد عنصر واحد فقط:",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "केवल एक मौजूद है:",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "ただ一つ存在する：",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "有且仅有一个：",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "정확히 하나 존재:",
+      "life": "∃!",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Inférieur ou égal à:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Less than or equal to:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Menor o igual que:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Kleiner oder gleich:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Minore o uguale a:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Menor ou igual a:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Kleiner dan of gelijk aan:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Меньше или равно:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "أقل من أو يساوي:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "से कम या बराबर:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "次の値以下：",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "小于或等于：",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "다음 값 이하:",
+      "life": "≤",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Supérieur ou égal à:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Greater than or equal to:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Mayor o igual que:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Größer oder gleich:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Maggiore o uguale a:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Maior ou igual a:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Groter dan of gelijk aan:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Больше или равно:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "أكبر من أو يساوي:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "से अधिक या बराबर:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "次の値以上：",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "大于或等于：",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "다음 값 이상:",
+      "life": "≥",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "N’est pas égal à:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is not equal to:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "No es igual a:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ist nicht gleich:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Non è uguale a:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Não é igual a:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is niet gelijk aan:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Не равно:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "لا يساوي:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "के बराबर नहीं है:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "次の値と等しくない：",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "不等于：",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "다음 값과 같지 않음:",
+      "life": "≠",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Si et seulement si:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "If and only if:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Si y solo si:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Genau dann, wenn:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Se e solo se:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Se e somente se:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Dan en slechts dan als:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Тогда и только тогда, когда:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "إذا وفقط إذا:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "यदि और केवल यदि:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "必要十分条件：",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "当且仅当：",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "필요충분조건:",
+      "life": "⇔",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Somme des valeurs:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Sum of these values:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Suma de los siguientes valores:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Summe der folgenden Werte:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Somma dei seguenti valori:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Soma dos seguintes valores:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Som van de volgende waarden:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Сумма следующих значений:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "مجموع القيم التالية:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "निम्नलिखित मानों का योग:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "次の値の合計：",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "下列数值之和：",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "다음 값의 합:",
+      "life": "∑",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersection de ces ensembles:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersection of these sets:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersección de los conjuntos:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Schnittmenge der Mengen:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersezione degli insiemi:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Interseção dos conjuntos:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Doorsnede van de verzamelingen:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Пересечение множеств:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "تقاطع المجموعات:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "समुच्चयों का प्रतिच्छेद:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "集合の共通部分：",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "集合的交集：",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "집합의 교집합:",
+      "life": "∩",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Union de ces ensembles:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Union of these sets:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Unión de los conjuntos:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Vereinigung der Mengen:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Unione degli insiemi:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "União dos conjuntos:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Unie van de verzamelingen:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Объединение множеств:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "اتحاد المجموعات:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "समुच्चयों का संघ:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "集合の和集合：",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "集合的并集：",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "집합의 합집합:",
+      "life": "∪",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ne fait pas partie de l’ensemble:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is not a member of the set:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "No pertenece al conjunto:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ist kein Element der Menge:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Non appartiene all’insieme:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Não pertence ao conjunto:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is geen element van de verzameling:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Не принадлежит множеству:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "لا ينتمي إلى المجموعة:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "समुच्चय का सदस्य नहीं है:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "集合に属さない：",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "不属于集合：",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "집합에 속하지 않음:",
+      "life": "∉",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Valeur approximativement égale à:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Approximately equal to:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Aproximadamente igual a:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Ungefähr gleich:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Approssimativamente uguale a:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Aproximadamente igual ao valor:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Ongeveer gelijk aan:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Приблизительно равно:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "يساوي تقريبًا:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "लगभग बराबर:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "おおよそ等しい：",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "近似等于：",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "근사적으로 같음:",
+      "life": "≈",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Plus ou moins:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Plus or minus:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Más o menos:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Plus oder minus:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Più o meno:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Mais ou menos:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Plus of min:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Плюс или минус:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "زائد أو ناقص:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "धन या ऋण:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "プラスマイナス：",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "正负：",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "플러스 마이너스:",
+      "life": "±",
+      "theme": "logic",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Nom de la feuille de calcul:",
+      "life": "Sheet:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Worksheet name:",
+      "life": "Sheet:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Plage de cellules à traiter:",
+      "life": "Range:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Cell range to process:",
+      "life": "Range:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Lignes à figer dans la feuille:",
+      "life": "Freeze rows:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Rows to freeze:",
+      "life": "Freeze rows:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Formules à conserver:",
+      "life": "Keep formulas:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Formulas to preserve:",
+      "life": "Keep formulas:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Format d’affichage des nombres:",
+      "life": "Number format:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Number display format:",
+      "life": "Number format:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Champs de lignes du tableau croisé dynamique:",
+      "life": "Pivot rows:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Pivot table row fields:",
+      "life": "Pivot rows:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Colonnes à trier par ordre croissant:",
+      "life": "Sort ↑",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Columns to sort in ascending order:",
+      "life": "Sort ↑",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Colonnes à trier par ordre décroissant:",
+      "life": "Sort ↓",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Columns to sort in descending order:",
+      "life": "Sort ↓",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Clés de jointure entre les tables:",
+      "life": "Join keys:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Keys for joining the tables:",
+      "life": "Join keys:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Colonnes de regroupement:",
+      "life": "Group by:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Columns to group by:",
+      "life": "Group by:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Champs à renseigner obligatoirement:",
+      "life": "Required fields:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Fields that must be filled in:",
+      "life": "Required fields:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Traitement des valeurs manquantes:",
+      "life": "Missing values:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "How to handle missing values:",
+      "life": "Missing values:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Valeur de référence pour la comparaison:",
+      "life": "Baseline:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Baseline value for comparison:",
+      "life": "Baseline:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Période couverte par l’analyse:",
+      "life": "📊 Period:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Period covered by the analysis:",
+      "life": "📊 Period:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Variable à placer en abscisse:",
+      "life": "X-axis:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Variable to plot on the horizontal axis:",
+      "life": "X-axis:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Variable à placer en ordonnée:",
+      "life": "Y-axis:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Variable to plot on the vertical axis:",
+      "life": "Y-axis:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Valeur cible de l’indicateur clé de performance:",
+      "life": "KPI target:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Target value for the key performance indicator:",
+      "life": "KPI target:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Niveau de confiance statistique:",
+      "life": "Confidence level:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Statistical confidence level:",
+      "life": "Confidence level:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Somme des valeurs suivantes:",
+      "life": "Σ",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Sum of the following values:",
+      "life": "Σ",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Moyenne arithmétique des valeurs suivantes:",
+      "life": "Arithmetic mean:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Arithmetic mean of the following values:",
+      "life": "Arithmetic mean:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Médiane des valeurs suivantes:",
+      "life": "Median:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Median of the following values:",
+      "life": "Median:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersection des ensembles suivants:",
+      "life": "∩",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersection of the following sets:",
+      "life": "∩",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Union des ensembles suivants:",
+      "life": "∪",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Union of the following sets:",
+      "life": "∪",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Une seule des conditions suivantes doit être vraie:",
+      "life": "Exactly one true:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Exactly one of the following conditions must be true:",
+      "life": "Exactly one true:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ordre du jour de la réunion:",
+      "life": "Agenda:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Meeting agenda:",
+      "life": "Agenda:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Personnes présentes à la réunion:",
+      "life": "Attendees:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "People who attended the meeting:",
+      "life": "Attendees:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Lien de connexion à la réunion:",
+      "life": "Meeting URL:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Link to join the meeting:",
+      "life": "Meeting URL:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Décisions prises en réunion:",
+      "life": "Decisions:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Decisions made during the meeting:",
+      "life": "Decisions:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Questions restées sans réponse:",
+      "life": "Open questions:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Questions still unanswered:",
+      "life": "Open questions:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Date et heure de la prochaine réunion:",
+      "life": "Next meeting:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Date and time of the next meeting:",
+      "life": "Next meeting:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Public visé par le texte:",
+      "life": "Audience:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intended readership of the text:",
+      "life": "Audience:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ton à adopter pour la rédaction:",
+      "life": "Tone:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Tone to use in the text:",
+      "life": "Tone:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Nombre maximal de mots:",
+      "life": "Word count ≤",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Maximum number of words:",
+      "life": "Word count ≤",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Nombre minimal de mots:",
+      "life": "Word count ≥",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Minimum number of words:",
+      "life": "Word count ≥",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Passages à conserver mot pour mot:",
+      "life": "Keep verbatim:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Passages to keep word for word:",
+      "life": "Keep verbatim:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Termes à éviter dans le texte:",
+      "life": "Avoid terms:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Terms to avoid in the text:",
+      "life": "Avoid terms:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Objet du courrier électronique:",
+      "life": "📧 Subject:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Subject line of the email:",
+      "life": "📧 Subject:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Destinataires principaux du courriel:",
+      "life": "To:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Primary recipients of the email:",
+      "life": "To:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Destinataires en copie visible:",
+      "life": "Cc:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Carbon copy recipients:",
+      "life": "Cc:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Destinataires en copie cachée:",
+      "life": "Bcc:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Blind carbon copy recipients:",
+      "life": "Bcc:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Fichiers à joindre au courriel:",
+      "life": "Attach:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Files to attach to the email:",
+      "life": "Attach:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Prépare uniquement un brouillon du courriel. Ne l’envoie pas.",
+      "life": "Email draft only. Do not send.",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 16,
+      "converted": 8,
+      "active": true
+    },
+    {
+      "source": "Prepare an email draft only. Do not send it.",
+      "life": "Email draft only. Do not send.",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 8,
+      "active": true
+    },
+    {
+      "source": "Palette de couleurs à utiliser:",
+      "life": "🎨 Palette:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Color palette to use:",
+      "life": "🎨 Palette:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Police de caractères à utiliser:",
+      "life": "Font:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Font to use:",
+      "life": "Font:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Marges à appliquer à la page:",
+      "life": "Page margins:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Margins to apply to the page:",
+      "life": "Page margins:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dimensions de l’image à produire:",
+      "life": "Image size:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dimensions of the output image:",
+      "life": "Image size:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Rapport largeur sur hauteur de l’image:",
+      "life": "Aspect ratio:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Width-to-height ratio of the image:",
+      "life": "Aspect ratio:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Texte alternatif de l’image:",
+      "life": "Alt text:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Alternative text for the image:",
+      "life": "Alt text:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Date limite de remise:",
+      "life": "Deadline:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Submission deadline:",
+      "life": "Deadline:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Fuseau horaire à utiliser:",
+      "life": "Time zone:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Time zone to use:",
+      "life": "Time zone:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Durée estimée de la tâche:",
+      "life": "Estimated duration:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Estimated duration of the task:",
+      "life": "Estimated duration:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Personne responsable de la tâche:",
+      "life": "Owner:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Person responsible for the task:",
+      "life": "Owner:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Tâches à terminer au préalable:",
+      "life": "Prerequisite tasks:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Tasks to complete beforehand:",
+      "life": "Prerequisite tasks:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Jalons du projet:",
+      "life": "Milestones:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Milestones of the project:",
+      "life": "Milestones:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dossier de destination des fichiers:",
+      "life": "📂 Destination:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Destination folder for the files:",
+      "life": "📂 Destination:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Nom du fichier à créer:",
+      "life": "File name:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Name of the file to create:",
+      "life": "File name:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Ne remplace aucun fichier existant.",
+      "life": "No file overwrites.",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Do not overwrite any existing files.",
+      "life": "No file overwrites.",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Requête à saisir dans le moteur de recherche:",
+      "life": "Search query:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Query to enter in the search engine:",
+      "life": "Search query:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Expression exacte à rechercher:",
+      "life": "Exact phrase:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Exact phrase to search for:",
+      "life": "Exact phrase:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Domaines à exclure des résultats de recherche:",
+      "life": "Exclude domains:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Domains to exclude from search results:",
+      "life": "Exclude domains:",
+      "theme": "office",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Supérieur ou égal à",
+      "life": "≥",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Greater than or equal to",
+      "life": "≥",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Inférieur ou égal à",
+      "life": "≤",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Less than or equal to",
+      "life": "≤",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "N’est pas égal à",
+      "life": "≠",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is not equal to",
+      "life": "≠",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Approximativement égal à",
+      "life": "≈",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Approximately equal to",
+      "life": "≈",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "N’appartient pas à",
+      "life": "∉",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is not an element of",
+      "life": "∉",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Est un sous-ensemble de",
+      "life": "⊆",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is a subset of",
+      "life": "⊆",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Est un sous-ensemble strict de",
+      "life": "⊊",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Is a proper subset of",
+      "life": "⊊",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Union des ensembles:",
+      "life": "∪",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Union of the sets:",
+      "life": "∪",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersection des ensembles:",
+      "life": "∩",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intersection of the sets:",
+      "life": "∩",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ensemble vide:",
+      "life": "∅",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Empty set:",
+      "life": "∅",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ensemble des entiers naturels:",
+      "life": "ℕ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Set of natural numbers:",
+      "life": "ℕ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ensemble des entiers relatifs:",
+      "life": "ℤ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Set of integers:",
+      "life": "ℤ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ensemble des nombres rationnels:",
+      "life": "ℚ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Set of rational numbers:",
+      "life": "ℚ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ensemble des nombres réels:",
+      "life": "ℝ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Set of real numbers:",
+      "life": "ℝ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Ensemble des nombres complexes:",
+      "life": "ℂ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Set of complex numbers:",
+      "life": "ℂ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Somme des termes suivants:",
+      "life": "∑",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Sum of the following terms:",
+      "life": "∑",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Produit des termes suivants:",
+      "life": "∏",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Product of the following terms:",
+      "life": "∏",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Racine carrée de",
+      "life": "√",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Square root of",
+      "life": "√",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Racine cubique de",
+      "life": "∛",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Cube root of",
+      "life": "∛",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Il existe exactement un",
+      "life": "∃!",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "There exists exactly one",
+      "life": "∃!",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Il n’existe aucun",
+      "life": "∄",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "There does not exist",
+      "life": "∄",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Négation logique de",
+      "life": "¬",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Logical negation of",
+      "life": "¬",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Conjonction logique des conditions:",
+      "life": "∧",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Logical conjunction of the conditions:",
+      "life": "∧",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Disjonction logique des conditions:",
+      "life": "∨",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Logical disjunction of the conditions:",
+      "life": "∨",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Ou exclusif entre",
+      "life": "⊕",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Exclusive OR between",
+      "life": "⊕",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Limite à l’infini:",
+      "life": "∞",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Limit at infinity:",
+      "life": "∞",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Intervalle de temps:",
+      "life": "Δt",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Time interval:",
+      "life": "Δt",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Variation de la variable x:",
+      "life": "Δx",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Change in the variable x:",
+      "life": "Δx",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Valeur du nombre pi:",
+      "life": "π",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Value of pi:",
+      "life": "π",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Moyenne de la population:",
+      "life": "μ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Population mean:",
+      "life": "μ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Écart-type de la population:",
+      "life": "σ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Population standard deviation:",
+      "life": "σ",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Variance de la population:",
+      "life": "σ²",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Population variance:",
+      "life": "σ²",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Application qui associe à",
+      "life": "↦",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Mapping that sends",
+      "life": "↦",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Gradient de la fonction:",
+      "life": "∇",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Gradient of the function:",
+      "life": "∇",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Intégrale de la fonction:",
+      "life": "∫",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Integral of the function:",
+      "life": "∫",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Partie entière inférieure de x:",
+      "life": "⌊x⌋",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Floor of x:",
+      "life": "⌊x⌋",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 5,
+      "active": false
+    },
+    {
+      "source": "Partie entière supérieure de x:",
+      "life": "⌈x⌉",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ceiling of x:",
+      "life": "⌈x⌉",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 5,
+      "active": false
+    },
+    {
+      "source": "Température en degrés Celsius:",
+      "life": "° C",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Temperature in degrees Celsius:",
+      "life": "° C",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Vitesse en kilomètres par heure:",
+      "life": "km/h",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Speed in kilometres per hour:",
+      "life": "km/h",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Durée en millisecondes:",
+      "life": "ms",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Duration in milliseconds:",
+      "life": "ms",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 1,
+      "active": true
+    },
+    {
+      "source": "Taille en mébioctets:",
+      "life": "MiB",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Size in mebibytes:",
+      "life": "MiB",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Énergie en kilowattheures:",
+      "life": "kWh",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Energy in kilowatt-hours:",
+      "life": "kWh",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Montant mensuel en euros:",
+      "life": "€/mois",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Monthly amount in euros:",
+      "life": "€/mois",
+      "theme": "unicode",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
       "source": "context needed:",
       "life": "ctx?",
+      "theme": "labels",
       "train": 89,
       "local": 0,
       "tokens": 3,
@@ -1296,6 +7735,7 @@
     {
       "source": "context required:",
       "life": "ctx?",
+      "theme": "labels",
       "train": 2,
       "local": 0,
       "tokens": 3,
@@ -1305,6 +7745,7 @@
     {
       "source": "performance requirements",
       "life": "perf requirements",
+      "theme": "labels",
       "train": 2,
       "local": 0,
       "tokens": 2,
@@ -1314,6 +7755,7 @@
     {
       "source": "best practices",
       "life": "best practices",
+      "theme": "labels",
       "train": 11,
       "local": 0,
       "tokens": 2,
@@ -1323,6 +7765,7 @@
     {
       "source": "and deployment",
       "life": "& deployment",
+      "theme": "labels",
       "train": 23,
       "local": 0,
       "tokens": 2,

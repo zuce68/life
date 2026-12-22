@@ -1,0 +1,4 @@
+Your task is to plan a meal for four.
+Oven temperature: 175 °C
+Cooking time: 20 min
+Mandatory constraints: No peanuts.

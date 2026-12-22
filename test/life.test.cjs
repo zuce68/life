@@ -1,4 +1,5 @@
 'use strict';
+require('./coverage.cjs');
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -91,7 +92,7 @@ test('the installed command can filter, store and translate a ticket',t=>{
   assert.doesNotMatch(ticket,/\p{L}/u);
   const cli = (...args) => spawnSync(process.execPath,[path.join(plugin,'book.cjs'),...args],{env,encoding:'utf8'}).stdout;
   assert.equal(cli('read',ticket).trimEnd(),report.examples.demo.compact);
-  assert.match(cli('translate',ticket),/Objectif de la mission/);
+  assert.match(cli('translate',ticket),/Your task is to/);
   assert.doesNotMatch(cli('translate',ticket),/health/);
   assert.equal(cli('history','other'),'');
   assert.deepEqual(hook({hook_event_name:'SubagentStop',session_id:'test',agent_id:'a',last_assistant_message:'Terminé.'}),{});
@@ -106,6 +107,6 @@ test('default economy mode sends compact prose directly',t=>{
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'life-test-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const p = spawnSync(process.execPath,['-e',"require('./plugins/life/hooks/gate.cjs').main()"],
-    {env:{...process.env,CODEX_HOME:dir,LIFE_SYMBOLS:'0'},cwd:root,input:JSON.stringify(event(fixture('quotidien'))),encoding:'utf8'});
-  assert.equal(JSON.parse(p.stdout).hookSpecificOutput.updatedInput.message,report.examples.quotidien.compact);
+    {env:{...process.env,CODEX_HOME:dir,LIFE_SYMBOLS:'0'},cwd:root,input:JSON.stringify(event(fixture('painting'))),encoding:'utf8'});
+  assert.equal(JSON.parse(p.stdout).hookSpecificOutput.updatedInput.message,report.examples.painting.compact);
 });

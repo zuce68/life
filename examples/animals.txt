@@ -1,0 +1,3 @@
+Your task is to plan a day with a cat and a dog.
+Pet weight: 5 kg and 14 kg.
+Expected output: A checklist for each animal.

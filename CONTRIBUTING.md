@@ -1,7 +1,7 @@
-# Contribuer à LIFE
+# Contributing to LIFE
 
-Proposer un exemple minimal sans donnée privée. Indiquer le sens à préserver et le gain mesuré avec le même tokenizer avant et après.
+Start with a short, non-sensitive example. Describe what must survive conversion and record the token cost before and after with the same encoding.
 
-Pour une nouvelle règle, modifier `tools/labels.tsv`, ajouter un cas de test et un contre-exemple, puis [régénérer les statistiques](BENCHMARK.md). Une expression plus courte peut modifier une négation ou une unité. Vérifier les deux explicitement.
+For a new prefix, add a tab-separated row under `tools/themes`. Put the compact form first, then one or more exact source expressions. Any language is welcome. Keep number formats, units, conditions and negations intact. Avoid rules that rely on guessing what a symbol means.
 
-Exécuter `node --test test/life.test.cjs`. Tout changement de hook doit aussi tester un refus et le maintien des arguments de routage.
+Add a positive example and a counterexample. [Regenerate the measurements](BENCHMARK.md) and run `node --test test/life.test.cjs`. For hook changes, test rejected inputs and routing metadata too.

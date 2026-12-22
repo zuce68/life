@@ -48,10 +48,18 @@ def main():
     test = [s for part,s in dataset if part == 'test']
     assert train and test, 'Supply a checkout of the reference corpus'
     labels = []
-    for line in (root/'tools/labels.tsv').read_text(encoding='utf8').splitlines():
-        target, *phrases = line.split('\t')
-        for src in phrases:
-            labels.append((src,target))
+    themes = {}
+    sources = [root/'tools/labels.tsv', *sorted((root/'tools/themes').glob('*.tsv'))]
+    for source in sources:
+        for line in source.read_text(encoding='utf8').splitlines():
+            target, *phrases = line.split('\t')
+            if not target or not phrases:
+                raise ValueError(f'Invalid row in {source.name}: {line}')
+            for src in phrases:
+                if not src or src in themes or src.strip() != src:
+                    raise ValueError(f'Duplicate or invalid prefix in {source.name}: {src}')
+                themes[src] = source.stem
+                labels.append((src,target))
     # Keep any user-provided sample private. Only aggregate candidate counts leave memory.
     extra = []
     if len(sys.argv) > 3:
@@ -67,10 +75,13 @@ def main():
         probes = [src+' '+s for s in ('API', 'src/main.ts', '42', 'étape 2', 'résultat attendu')]
         trials = real + local + probes
         delta = [count(s)-count(dst+s[len(src):]) for s in trials]
-        active = (len(real)+len(local) >= 3 or src.endswith((':', '.')) or not dst.isascii() or not src.isascii()) and min(delta) >= 0 and sum(delta) > 0 and count(src) > count(dst)
+        if src.endswith('：'):
+            delta.extend(count(src+s)-count(dst+' '+s) for s in ('10','東京','한글','条件'))
+        eligible = len(real)+len(local) >= 3 or src.endswith((':', '.')) or not dst.isascii() or not src.isascii()
+        active = eligible and min(delta) >= 0 and sum(delta) > 0 and count(src) > count(dst)
         if active:
             rules[src] = dst
-        stats.append(dict(source=src, life=dst, train=len(real), local=len(local),
+        stats.append(dict(source=src, life=dst, theme=themes[src], train=len(real), local=len(local),
                           tokens=count(src), converted=count(dst), active=active))
     # Recurrent internal phrases from the same training set. Match prose only.
     inline = {}
@@ -82,7 +93,7 @@ def main():
         active = len(matches) >= 5 and delta > 0 and count(src)>count(dst)
         if active:
             inline[src] = dst
-        stats.append(dict(source=src,life=dst,train=len(matches),local=0,
+        stats.append(dict(source=src,life=dst,theme='labels',train=len(matches),local=0,
                           tokens=count(src),converted=count(dst),active=active))
     table = json.dumps(dict(prefix=rules, inline=inline),ensure_ascii=False,indent=2)
     (root/'plugins/life/library.js').write_text(
@@ -103,7 +114,12 @@ def main():
                                   preview=icons,preview_tokens=count(icons))
     demo = examples['demo']
     short = [s for s in everyday if len(s.encode())<=2048 and s.strip()]
-    report = dict(examples=measurements,daily=measure(short), daily_excluded=len(everyday)-len(short), agent_total=len(dataset), daily_total=len(daily), encoding=enc.name, training=len(train), held_out=measure(test),
+    by_theme = {}
+    for theme in sorted(set(themes.values())):
+        rows = [r for r in stats if r['theme']==theme]
+        by_theme[theme] = dict(candidates=len(rows), active=sum(r['active'] for r in rows),
+                               observed=sum(r['train']>0 for r in rows))
+    report = dict(themes=by_theme, examples=measurements,daily=measure(short), daily_excluded=len(everyday)-len(short), agent_total=len(dataset), daily_total=len(daily), encoding=enc.name, training=len(train), held_out=measure(test),
                   controlled=measure(controlled), demo=measure([demo]),
                   active=len(rules)+len(inline), candidates=len(stats),
                   top_trigrams=freq.most_common(15), rules=stats)

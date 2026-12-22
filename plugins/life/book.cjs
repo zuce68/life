@@ -12,11 +12,11 @@ function folder() {
 }
 function idOf(ticket) {
   const tail = /⟦([\u2800-\u28ff]{12})⟧$/u.exec(ticket);
-  if (!tail) throw new Error('Référence LIFE invalide.');
+  if (!tail) throw new Error('Invalid LIFE reference.');
   return Buffer.from([...tail[1]].map(c=>c.codePointAt(0)-0x2800)).toString('hex');
 }
 function save(session, action, target, packet) {
-  if (!session) throw new Error('Session manquante.');
+  if (!session) throw new Error('Missing session.');
   const id = crypto.randomBytes(12);
   const trail = Array.from(id, b=>String.fromCodePoint(0x2800+b)).join('');
   const ticket = symbols(packet.message) + '⟦' + trail + '⟧';
@@ -31,7 +31,7 @@ function read(ticket) {
   return JSON.parse(fs.readFileSync(path.join(folder(),idOf(ticket)+'.json'),'utf8'));
 }
 function history(session) {
-  if (!session) throw new Error('Indiquer la session Codex.');
+  if (!session) throw new Error('Specify a Codex session.');
   if (!fs.existsSync(folder())) return [];
   return fs.readdirSync(folder()).filter(f=>/^[a-f0-9]{24}\.json$/.test(f))
     .flatMap(file=>{
@@ -55,7 +55,7 @@ if (require.main === module) {
       }
     } else throw new Error('history | translate-all [session] | read | translate <ticket>');
   } catch (error) {
-    console.error(error.code ? 'Journal LIFE indisponible.' : error.message);
+    console.error(error.code ? 'LIFE journal unavailable.' : error.message);
     process.exitCode = 2;
   }
 }

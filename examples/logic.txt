@@ -1,0 +1,4 @@
+For every x ∈ ℝ
+There exists exactly one y = x + 1
+If and only if n is even, print 2.
+At most 12 attempts.

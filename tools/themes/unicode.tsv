@@ -1,0 +1,43 @@
+≥	Supérieur ou égal à	Greater than or equal to
+≤	Inférieur ou égal à	Less than or equal to
+≠	N’est pas égal à	Is not equal to
+≈	Approximativement égal à	Approximately equal to
+∉	N’appartient pas à	Is not an element of
+⊆	Est un sous-ensemble de	Is a subset of
+⊊	Est un sous-ensemble strict de	Is a proper subset of
+∪	Union des ensembles:	Union of the sets:
+∩	Intersection des ensembles:	Intersection of the sets:
+∅	Ensemble vide:	Empty set:
+ℕ	Ensemble des entiers naturels:	Set of natural numbers:
+ℤ	Ensemble des entiers relatifs:	Set of integers:
+ℚ	Ensemble des nombres rationnels:	Set of rational numbers:
+ℝ	Ensemble des nombres réels:	Set of real numbers:
+ℂ	Ensemble des nombres complexes:	Set of complex numbers:
+∑	Somme des termes suivants:	Sum of the following terms:
+∏	Produit des termes suivants:	Product of the following terms:
+√	Racine carrée de	Square root of
+∛	Racine cubique de	Cube root of
+∃!	Il existe exactement un	There exists exactly one
+∄	Il n’existe aucun	There does not exist
+¬	Négation logique de	Logical negation of
+∧	Conjonction logique des conditions:	Logical conjunction of the conditions:
+∨	Disjonction logique des conditions:	Logical disjunction of the conditions:
+⊕	Ou exclusif entre	Exclusive OR between
+∞	Limite à l’infini:	Limit at infinity:
+Δt	Intervalle de temps:	Time interval:
+Δx	Variation de la variable x:	Change in the variable x:
+π	Valeur du nombre pi:	Value of pi:
+μ	Moyenne de la population:	Population mean:
+σ	Écart-type de la population:	Population standard deviation:
+σ²	Variance de la population:	Population variance:
+↦	Application qui associe à	Mapping that sends
+∇	Gradient de la fonction:	Gradient of the function:
+∫	Intégrale de la fonction:	Integral of the function:
+⌊x⌋	Partie entière inférieure de x:	Floor of x:
+⌈x⌉	Partie entière supérieure de x:	Ceiling of x:
+° C	Température en degrés Celsius:	Temperature in degrees Celsius:
+km/h	Vitesse en kilomètres par heure:	Speed in kilometres per hour:
+ms	Durée en millisecondes:	Duration in milliseconds:
+MiB	Taille en mébioctets:	Size in mebibytes:
+kWh	Énergie en kilowattheures:	Energy in kilowatt-hours:
+€/mois	Montant mensuel en euros:	Monthly amount in euros:

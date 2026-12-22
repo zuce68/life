@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIFE · Laboratoire de compression</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFE · Prompt compression lab</title>
 <style>
 *{box-sizing:border-box}body{background:#101924;color:#f5f8ff;margin:0;font:16px/1.5 system-ui,sans-serif}
 main{width:min(1110px,93%);margin:34px auto 80px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -12,51 +12,69 @@ nav{justify-content:flex-start;gap:7px}button,input,textarea{background:#172536;
 textarea,pre{font:15px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;margin:16px 0 0}textarea{height:245px;background:#0d1620;resize:vertical}
 #icons{font:clamp(26px,3vw,39px)/1.6 system-ui;overflow-wrap:anywhere;letter-spacing:3px;margin:19px 0}
 #bar{background:#405369;height:9px;border-radius:5px;margin:16px 0 7px;overflow:hidden}#ratio{height:100%;background:#74efbe}
-summary{cursor:pointer;color:#74efbe}details{margin-top:15px}#dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}#dict div{padding:10px;background:#101924;border-radius:9px}
+summary{cursor:pointer;color:#74efbe}details{margin-top:15px}#dict, #lookup{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}#dict div, #lookup div{padding:10px;background:#101924;border-radius:9px}
 input{max-width:100%}footer{margin-top:30px;font-size:14px;color:#b4c3d6}
 @media(max-width:720px){.grid{grid-template-columns:1fr}article,section{padding:15px}}
-</style>
+section+section{margin-top:16px}#lookup div{overflow-wrap:anywhere}#dict small,#lookup small{display:block;color:#78ebc1}input:focus,textarea:focus,button:focus{outline:2px solid #78ebc1} @media(max-width:500px){nav{gap:4px}button{padding:6px 9px;font-size:14px}}</style>
 <main><header><strong><span class="green">∀</span> LIFE</strong><a href="https://github.com/zuce68/life">GitHub ↗</a></header>
-<h1>Moins de tokens<br>entre <span class="green">agents.</span></h1>
-<p>Teste une consigne, filtre ses données et retrouve la version lisible. Tout reste dans ton navigateur.</p>
+<h1>Fewer tokens<br>between <span class="green">agents.</span></h1>
+<p>Filter a prompt, preview its symbols and recover the selected instructions. Everything runs in your browser.</p>
 <nav id="tabs"></nav>
-<div class="grid"><article><div class="row"><label for="source">Message initial</label><b id="before"></b></div>
-<textarea id="source" spellcheck="false"></textarea><small>Modifie le texte pour tester tes propres données.</small></article>
-<article><div class="row">Aperçu symbolique <b id="after"></b></div>
+<div class="grid"><article><div class="row"><label for="source">Original input</label><b id="before"></b></div>
+<textarea id="source" spellcheck="false" dir="auto"></textarea>
+<label><input type="checkbox" id="universal"> Structure only · any language</label></article>
+<article><div class="row">Symbol preview <b id="after"></b></div>
 <div id="icons"></div><div id="bar"><div id="ratio"></div></div><small id="score" aria-live="polite"></small>
-<details><summary>Voir le message compact transmis</summary><pre id="result"></pre></details>
-<details><summary>Traduire en clair</summary><pre id="clear"></pre></details></article></div>
-<section><div class="row"><h2>3 972 entrées Unicode</h2><input id="query" type="search" aria-label="Rechercher un emoji" placeholder="chat, peinture, train…" value="peinture"></div>
-<p>Coût du nom français et du symbole en tokens · o200k_base</p><div id="dict"></div></section>
-<footer>Mesures précalculées sur les six exemples. Le compteur passe aux octets UTF-8 dès que le texte change. L’aperçu symbolique seul ne conserve pas tous les détails. Données Unicode © Unicode, Inc. <a href="https://www.unicode.org/license.txt">Licence</a>.</footer></main>
+<details open><summary>Compact message sent</summary><pre dir="auto" id="result"></pre></details>
+<details><summary>Translate back to plain text</summary><pre dir="auto" id="clear"></pre></details></article></div>
+<section><div class="row"><h2>Explore the rules</h2><input id="find" type="search" aria-label="Search a rule" placeholder="Search any expression" value="≤"></div>
+<p>Compare a prefix with its compact form. Click a rule to try it in the editor.</p><div id="lookup"></div></section>
+<section><div class="row"><h2>3,972 Unicode entries</h2><input id="query" type="search" aria-label="Search emoji" placeholder="cat, paint, train…" value="paint"></div>
+<p>Token cost of each English name and symbol · o200k_base</p><div id="dict"></div></section>
+<footer>Counts are precomputed for the original examples. Edits and structure-only mode switch to UTF-8 bytes. The preview is a visual index. It cannot reconstruct missing details on its own. Unicode data © Unicode, Inc. <a href="https://www.unicode.org/license.txt">License</a>.</footer></main>
 <script src="plugins/life/emoji.js"></script><script src="plugins/life/library.js"></script><script src="plugins/life/life.js"></script>
 <script>
-const samples={"agent":"Query context manager for existing deployment constraints.\nDo not modify any files.\nReturn your answer in JSON format only.","animaux":"Animaux de compagnie concernés: chat et chien.\nTâches à faire à la maison: remplir les gamelles.\nLieu de rendez-vous: parc.\nRésultat attendu: une liste par animal.","bref":"chat","demo":"Objectif de la mission: Expliquer le refus de connexion.\nContraintes à respecter: Ne pas modifier auth.ts.\nRésultat attendu: Une cause et un test.\nExiger: auth\nInclure: ERROR\nExclure: health\nDonnées:\nINFO  cache ready\nDEBUG auth health OK\nINFO  worker started\nINFO  auth login start\nERROR auth 401 token expired\nDEBUG retry scheduled\nERROR auth 401 token expired\nERROR billing 503\nINFO  worker stopped\nERROR auth health 503\nINFO  cache cleanup\nERROR auth clock skew 72s","maths":"Pour tout x ∈ ℝ\nIl existe y > x\nSi et seulement si n est pair, afficher 2.\nAu maximum 12 essais.","quotidien":"Objectif de la mission: Peindre un chat et un chien.\nMatériel de peinture à utiliser: gouache et pinceau.\nBudget disponible en euros: 25.\nContraintes à respecter: Ne pas utiliser de solvant.\nRésultat attendu: 3 étapes."},names={"demo":"Journal filtré","animaux":"Animaux","agent":"Délégation","quotidien":"Peinture","maths":"Logique","bref":"Mot isolé"},scores={"agent":[22,14],"animaux":[40,24],"bref":[1,1],"demo":[120,46],"maths":[32,28],"quotidien":[55,38]};
+const names={demo:'Filter',universal:'Multilingual',repetition:'Repetition',matrix:'Matrix',agent:'Handoff',logic:'Logic',software:'Code',sheet:'Spreadsheet',animals:'Pets',painting:'Art',recipe:'Recipe',travel:'Travel',short:'One word'};
+// GENERATED
+const samples={"agent":"Query context manager for existing deployment constraints.\nDo not modify any files.\nReturn your answer in JSON format only.","animals":"Your task is to plan a day with a cat and a dog.\nPet weight: 5 kg and 14 kg.\nExpected output: A checklist for each animal.","demo":"Your task is to explain why login failed.\nMandatory constraints: Do not edit auth.ts.\nExpected output: One cause and one test.\nRequire: auth\nInclude: ERROR\nExclude: health\nData:\nINFO  cache ready\nDEBUG auth health OK\nINFO  worker started\nINFO  auth login start\nERROR auth 401 token expired\nDEBUG retry scheduled\nERROR auth 401 token expired\nERROR billing 503\nINFO  worker stopped\nERROR auth health 503\nINFO  cache cleanup\nERROR auth clock skew 72s","logic":"For every x ∈ ℝ\nThere exists exactly one y = x + 1\nIf and only if n is even, print 2.\nAt most 12 attempts.","matrix":"≡ [{\"都市\":\"東京\",\"応答時間_ms\":24},{\"都市\":\"서울\",\"応答時間_ms\":32},{\"都市\":\"Paris\",\"応答時間_ms\":45},{\"都市\":\"دبي\",\"応答時間_ms\":53}]","painting":"Your task is to paint a cat and a dog.\nColor palette to use: indigo and gold.\nBudget in euros: 25.\nMandatory constraints: Do not use solvents.\nExpected output: 3 steps.","recipe":"Your task is to plan a meal for four.\nOven temperature: 175 °C\nCooking time: 20 min\nMandatory constraints: No peanuts.","repetition":"データを変更しないでください。\nデータを変更しないでください。\nデータを変更しないでください。\nデータを変更しないでください。\nデータを変更しないでください。","sheet":"Worksheet name: Sales\nCell range to process: B2:F900\nColumns to sort in descending order: F\nFormulas to preserve: =SUM(F2:F900)\nDo not overwrite any existing files.","short":"cat","software":"Your task is to validate the deployment.\nMandatory constraints: p95 ≤ 125 ms\nData that must never be logged: Authorization, Cookie\nDo not perform a force push.","travel":"Your task is to plan a trip from May 18 to May 23.\nMaximum allowed weight of luggage: 8 kg\nMandatory constraints: At most one stop.\nExpected output: Two routes under €490.","universal":"🔎\n∀: 503\n¬: /health\n📦\n東京 503 /api\n서울 200 /api\nالقاهرة 503 /health\nთბილისი 503 /api\n東京 503 /api\nमुंबई 200 /api"},scores={"agent":[22,14],"animals":[34,31],"demo":[108,44],"logic":[37,32],"matrix":[48,32],"painting":[43,38],"recipe":[32,29],"repetition":[45,11],"sheet":[43,30],"short":[1,1],"software":[36,27],"travel":[43,38],"universal":[54,22]};
+// END GENERATED
 const $=id=>document.getElementById(id);
 function update(){
- const s=$('source').value,k=Object.keys(samples).find(k=>samples[k]===s);
- for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.value===k));
+ const s=$('source').value, universal=$('universal').checked, key=Object.keys(samples).find(k=>samples[k]===s);
+ const k=!universal && key;
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.value===key));
  try{
-  const r=LIFE.convert(s), [a,b]=k?scores[k]:[new TextEncoder().encode(s).length,r.bytes], unit=k?' tokens':' octets';
+  const r=LIFE.convert(s,{universal}), [a,b]=k?scores[k]:[new TextEncoder().encode(s).length,r.bytes], unit=k?' tokens':' bytes';
   $('before').textContent=a+unit;$('after').textContent=b+unit;
   $('ratio').style.width=Math.min(100,b*100/a)+'%';
   $('result').textContent=r.message;$('clear').textContent=r.readable;
   $('icons').textContent=LIFE.symbols(r.message);
-  $('score').textContent='Message compact · '+Math.round((1-b/a)*1000)/10+' % de réduction'+(k?' en tokens':' en octets');
+  $('score').textContent='Compact message · '+Math.abs(Math.round((1-b/a)*1000)/10)+'% '+(b>a?'more':'fewer')+unit;
  }catch(e){for(const id of ['before','after','icons','result','clear'])$(id).textContent='';$('score').textContent=e.message;$('ratio').style.width='0%'}
 }
+function show(value){$('universal').checked=false;$('source').value=value;update()}
 for(const [k,name] of Object.entries(names)){
  const btn=document.createElement('button');btn.textContent=name;btn.value=k;
- btn.onclick=()=>{$('source').value=samples[k];update()};$('tabs').append(btn);
+ btn.onclick=()=>show(samples[k]);$('tabs').append(btn);
+}
+function lookup(){
+ const q=$('find').value.toLowerCase();$('lookup').replaceChildren();
+ const matches=Object.entries({...LIFE_LIBRARY.prefix,...LIFE_LIBRARY.inline}).filter(([a,b])=>(a+' '+b).toLowerCase().includes(q));
+ for(const [src,dst] of matches.slice(0,8)){
+  const b=document.createElement('button');b.textContent=src+' → '+dst;
+  b.onclick=()=>{show((src in LIFE_LIBRARY.inline?'API ':'')+src+' 42');$('source').focus()};$('lookup').append(b);
+ }
+ if(!matches.length)$('lookup').textContent='No matching rules.';
 }
 function search(){
  const term=$('query').value.toLowerCase();$('dict').replaceChildren();
  const rows=LIFE.emoji.filter(r=>r.slice(0,4).join(' ').toLowerCase().includes(term)).slice(0,16);
- for(const [icon,fr,en,group,cost,word] of rows){
-  const box=document.createElement('div'),detail=document.createElement('small');box.textContent=icon+' '+fr;
-  detail.textContent='Mot · '+word+'   /   Emoji · '+cost;box.append(document.createElement('br'),detail);$('dict').append(box)
+ for(const [icon,fr,en,group,cost,frCost,word] of rows){
+  const box=document.createElement('div'),detail=document.createElement('small');box.textContent=icon+' '+en;
+  detail.textContent='Name · '+word+'   /   Emoji · '+cost;box.append(detail);$('dict').append(box)
  }
- if(!rows.length)$('dict').textContent='Aucun résultat.';
+ if(!rows.length)$('dict').textContent='No matching emoji.';
 }
-$('source').oninput=update;$('query').oninput=search;$('tabs').firstChild.click();search();
+$('source').oninput=update;$('universal').onchange=update;$('query').oninput=search;$('find').oninput=lookup;
+$('tabs').firstChild.click();search();lookup();
 </script></html>

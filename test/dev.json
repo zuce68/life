@@ -1,0 +1,6 @@
+[
+  {"input":"Valeur maximale autorisée du 95e centile de latence: 125,5 ms sous 2 000 req/s","keep":"125,5 ms sous 2 000 req/s"},
+  {"input":"Data that must never be logged: `Authorization`, `Cookie` or `access_token`, even in DEBUG.","keep":"Never log: `Authorization`, `Cookie` or `access_token`, even in DEBUG."},
+  {"input":"Tests d’intégration à exécuter: `pytest -k 'not slow'` uniquement si RUN_DB=1.","keep":"`pytest -k 'not slow'` uniquement si RUN_DB=1."},
+  {"input":"Maximum number of retries in continuous integration: 0 (must not retry on HTTP 429).","keep":"≤ 0 (must not retry on HTTP 429)."}
+]

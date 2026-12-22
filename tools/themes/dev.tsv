@@ -1,0 +1,64 @@
+Git repo:	Dépôt Git à utiliser:	Git repository to use:
+Git base branch:	Branche Git de départ:	Base branch in Git:
+Git target branch:	Branche Git de destination:	Target branch in Git:
+Git commit ID:	Identifiant du commit Git:	Identifier of the Git commit:
+Git commit msg:	Message du commit Git:	Message for the Git commit:
+Git diff:	Différences entre les révisions Git:	Differences between Git revisions:
+Git conflicts:	Conflits de fusion Git:	Merge conflicts in Git:
+🚫 force push.	Ne fais pas de push forcé.	Do not perform a force push.
+Run unit tests:	Tests unitaires à exécuter:	Unit tests to run:
+Run integration tests:	Tests d’intégration à exécuter:	Integration tests to run:
+Run E2E tests:	Tests de bout en bout à exécuter:	End-to-end tests to run:
+Add regression tests:	Tests de non-régression à ajouter:	Regression tests to add:
+Failed tests:	Tests qui ont échoué:	Tests that failed:
+Flaky tests:	Tests qui échouent de façon intermittente:	Tests that fail intermittently:
+Test coverage ≥	La couverture des tests doit être au moins de:	Required minimum test coverage:
+Test timeout:	Délai maximal d’exécution d’un test:	Maximum time allowed per test:
+CI pipeline:	Pipeline d’intégration continue:	Continuous integration pipeline:
+CI job:	Tâche du pipeline d’intégration continue:	Job in the continuous integration pipeline:
+CI failure:	Échec de l’intégration continue:	Failure in continuous integration:
+CI logs:	Journaux d’intégration continue:	Continuous integration logs:
+CI env vars:	Variables d’environnement de l’intégration continue:	Continuous integration environment variables:
+CI artifacts:	Artefacts du pipeline d’intégration continue:	Artifacts from the continuous integration pipeline:
+CI required checks:	Vérifications obligatoires de l’intégration continue:	Required continuous integration checks:
+CI retries ≤	Nombre maximal de nouvelles tentatives en intégration continue:	Maximum number of retries in continuous integration:
+API base URL:	URL de base de l’API:	Base URL of the API:
+API version:	Numéro de version de l’API:	Version number of the API:
+HTTP method:	Méthode de la requête HTTP:	Method of the HTTP request:
+Required HTTP request headers:	En-têtes obligatoires de la requête HTTP:	Required headers for the HTTP request:
+HTTP request body:	Corps de la requête HTTP:	Body of the HTTP request:
+HTTP response body:	Corps de la réponse HTTP:	Body of the HTTP response:
+Expected HTTP status:	Code de statut HTTP attendu:	Expected HTTP response status code:
+API rate limit:	Limite de fréquence des requêtes à l’API:	Rate limit for API requests:
+Log level:	Niveau de journalisation:	Logging verbosity level:
+Log file path:	Chemin du fichier journal:	Path to the log file:
+Log excerpt:	Extrait du fichier journal:	Excerpt from the log file:
+Error msg:	Texte du message d’erreur:	Text of the error message:
+Stack trace:	Trace de la pile d’appels:	Trace of the call stack:
+First error time:	Horodatage de la première erreur:	Timestamp of the first error:
+Log retention:	Durée de conservation des journaux:	Retention period for logs:
+Never log:	Données à ne jamais journaliser:	Data that must never be logged:
+Latency ≤	Latence maximale autorisée:	Maximum allowed latency:
+p95 latency ≤	Valeur maximale autorisée du 95e centile de latence:	Maximum allowed 95th percentile latency:
+p99 latency ≤	Valeur maximale autorisée du 99e centile de latence:	Maximum allowed 99th percentile latency:
+Throughput ≥	Débit minimal requis:	Minimum required throughput:
+RAM ≤	Consommation maximale autorisée de mémoire vive:	Maximum allowed RAM usage:
+CPU ≤	Taux maximal autorisé d’utilisation du processeur:	Maximum allowed CPU utilization:
+Error rate ≤	Taux d’erreur maximal autorisé:	Maximum permitted error rate:
+Benchmark results:	Résultats des tests de performance comparatifs:	Results of the performance benchmarks:
+Update docs:	Documentation à mettre à jour:	Documentation to update:
+Read docs:	Documentation à consulter:	Documentation to consult:
+API docs:	Documentation de l’interface de programmation:	Application programming interface documentation:
+Install steps:	Étapes à suivre pour l’installation:	Steps to follow for installation:
+Usage examples:	Exemples d’utilisation:	Examples of usage:
+Migration guide:	Guide de migration:	Guide to migration:
+Release notes:	Notes de publication de la version:	Notes for this release:
+Known issues:	Problèmes déjà connus:	List of known issues:
+System architecture:	Architecture du système:	Architecture of the system:
+Design constraints:	Contraintes de conception à respecter:	Design constraints to satisfy:
+Component roles:	Rôle de chaque composant:	Role of each component:
+Service dependencies:	Dépendances entre les services:	Dependencies between services:
+Data flow:	Flux de données:	Flow of data:
+DB schema:	Schéma de la base de données:	Schema of the database:
+Allowed dependencies:	Dépendances qui sont autorisées:	Dependencies that are allowed:
+🚫 cyclic dependencies.	Les dépendances cycliques sont interdites.	Cyclic dependencies are not allowed.

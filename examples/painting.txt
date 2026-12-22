@@ -1,0 +1,5 @@
+Your task is to paint a cat and a dog.
+Color palette to use: indigo and gold.
+Budget in euros: 25.
+Mandatory constraints: Do not use solvents.
+Expected output: 3 steps.

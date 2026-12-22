@@ -1,47 +1,57 @@
-![LIFE · Moins de tokens entre agents](assets/life.svg)
+![LIFE · Fewer tokens between agents](assets/life.svg)
 
 <div align="center">
 
-**[Installer](#installer) · [Exemples](#exemples) · [Mesures](#mesures) · [Traduire](#traduire) · [Étoiles](#étoiles)**
+**[Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Translation](#translation) · [Stars](#stars)**
 
-`Codex` · `Node.js 20+` · `FR / EN` · `Local` · `v0.1.0`
+`Codex plugin` · `Node.js 20+` · `Multilingual` · `Local` · `v0.2.0`
 
 </div>
 
-# Pourquoi envoyer tout le journal pour deux erreurs ?
+# Send the task. Skip the noise.
 
-LIFE filtre les données avant de déléguer une tâche. L’agent suivant reçoit une consigne courte, les contraintes et les faits sélectionnés. Le plugin fonctionne en local, sans clé API ni appel à un autre modèle.
+LIFE reduces input tokens before one agent hands work to another. It filters evidence, folds repeated lines and shortens familiar instructions. It runs locally without an API key, a model call or a runtime tokenizer.
 
-| 120 → 46 tokens | 3 972 entrées Unicode | 111 règles actives |
+| 108 → 44 tokens | 732 active rules | 3,972 Unicode entries |
 | :--- | :--- | :--- |
-| [Journal de démonstration](examples/demo.txt) | [Lexique français et anglais](plugins/life/emoji.js) | [Fréquences et coûts](stats.json) |
+| [Filtered example](examples/demo.txt) | [Costs and frequencies](stats.json) | [Emoji vocabulary](plugins/life/emoji.js) |
 
-> **Token savings · Prompt compression · Context engineering**  
-> Filter tool output before it reaches the next agent. Keep constraints, skip duplicate lines and inspect the handoff on demand.
+## Try it
 
-## Exemples
+```sh
+git clone https://github.com/zuce68/life.git
+cd life
+node --test test/life.test.cjs
+node plugins/life/life.js < examples/demo.txt
+```
 
-**Un refus de connexion.** Sur 12 lignes de journal, deux erreurs distinctes correspondent aux critères. LIFE transmet ce message de 46 tokens.
+On PowerShell 7, use `Get-Content -Raw -Encoding utf8 examples/demo.txt | node plugins/life/life.js` for the last command.
+
+**Open [index.html](index.html) from your local copy** to try 13 examples, inspect the rules and compare emoji costs offline.
+
+### One handoff, two useful lines
+
+The parent wants to diagnose a failed login. The tool returns 12 log lines. LIFE keeps two distinct errors that match the filters.
 
 ```text
-🎯 Expliquer le refus de connexion.
-🔒 Ne pas modifier auth.ts.
-📤 Une cause et un test.
+🎯 explain why login failed.
+🔒 Do not edit auth.ts.
+📤 One cause and one test.
 📎 "ERROR auth 401 token expired"
 📎 "ERROR auth clock skew 72s"
 ```
 
 <details>
-<summary>Voir les 120 tokens de départ et les trois critères</summary>
+<summary>See the original 108 tokens, including the filters</summary>
 
 ```text
-Objectif de la mission: Expliquer le refus de connexion.
-Contraintes à respecter: Ne pas modifier auth.ts.
-Résultat attendu: Une cause et un test.
-Exiger: auth
-Inclure: ERROR
-Exclure: health
-Données:
+Your task is to explain why login failed.
+Mandatory constraints: Do not edit auth.ts.
+Expected output: One cause and one test.
+Require: auth
+Include: ERROR
+Exclude: health
+Data:
 INFO  cache ready
 DEBUG auth health OK
 INFO  worker started
@@ -56,84 +66,84 @@ INFO  cache cleanup
 ERROR auth clock skew 72s
 ```
 
-Les 120 tokens incluent les directives de filtrage. La différence mesure le message envoyé au destinataire. Le calcul exclut les autres coûts de la session.
-
 </details>
 
-**Un atelier de peinture.** Le même principe s’applique aux demandes du quotidien.
+## Install
 
-| Version | Contenu |
-|---|---|
-| Avant · 55 tokens | Objectif de la mission: Peindre un chat et un chien.<br>Matériel de peinture à utiliser: gouache et pinceau.<br>Budget disponible en euros: 25.<br>Contraintes à respecter: Ne pas utiliser de solvant.<br>Résultat attendu: 3 étapes. |
-| LIFE · 38 tokens | 🎯 Peindre un chat et un chien.<br>🎨 gouache et pinceau.<br>💶 25.<br>🔒 Ne pas utiliser de solvant.<br>📤 3 étapes. |
-| Aperçu du journal | 🎯🎨🐈🐕🖌️💶🔒📤 |
-
-Les symboles donnent un aperçu. Une référence locale permet de retrouver le budget et l’interdiction du solvant.
-
-[Animaux](examples/animaux.txt) · [Peinture](examples/quotidien.txt) · [Logique](examples/maths.txt) · [Code](examples/agent.txt) · [Contre-exemple](examples/bref.txt)
-
-## Installer
-
-Il faut Node.js 20 ou plus sur le PATH et une version de Codex prenant en charge les [hooks de plugins](https://developers.openai.com/plugins/build/plugins). Relire [le code du hook](plugins/life/hooks/gate.cjs) et les [règles du journal](#traduire) avant activation.
+Use Node.js 20+ on your PATH and a Codex client with [local plugin hooks](https://developers.openai.com/plugins/build/plugins). Review the [hook](plugins/life/hooks/gate.cjs) and [local storage](#translation) before enabling.
 
 ```sh
 codex plugin marketplace add zuce68/life
 codex plugin add life@life-tools
 ```
 
-Ouvrir une nouvelle session Codex. Dans `/hooks`, examiner et approuver les deux hooks de LIFE. Sans cette étape, Codex les ignore. Le plugin ne donne pas l’autorisation de créer des agents.
+Start a new session. Open `/hooks` and review both LIFE hooks. Codex skips untrusted hooks. LIFE does not grant permission to delegate.
 
-**Essai sans installation du plugin**
+## How it works
 
-```sh
-git clone https://github.com/zuce68/life.git
-cd life
-node --test test/life.test.cjs
-node plugins/life/life.js < examples/demo.txt
+**Before the first model call**, pipe UTF-8 output through LIFE at the source. For example, `npm test 2>&1 | node plugins/life/life.js --universal "🔎" "∃: ERROR"`. The producer still generates the raw data locally.
+
+**Before a handoff**, the [PreToolUse hook](https://developers.openai.com/codex/hooks/) processes text messages for `spawn_agent`, `send_input`, `send_message` and `followup_task`. New agents start without inherited turns. Existing agents keep their previous context. Include everything essential to the task. A hook cannot refund tokens already used by the parent.
+
+**Inside the message**, use one selector per line and put `📦` on a separate line before the data. Selection uses case-insensitive, NFC-normalized substring matches. Output keeps the first copy of each matching line. Use the original data when frequency matters.
+
+| Notation | Meaning |
+|---|---|
+| `∀: auth` | Require every specified term. |
+| `∃: ERROR` | Match at least one alternative. |
+| `¬: health` | Exclude any line containing this term. |
+| `×5` | Five consecutive copies of one line. This is a count, never an instruction to act five times. |
+| `≡` | Pack a single-line JSON array of records into one header row followed by value rows. |
+
+### Across languages
+
+```text
+🔎
+∀: 503
+¬: /health
+📦
+東京 503 /api
+서울 200 /api
+القاهرة 503 /health
+თბილისი 503 /api
+東京 503 /api
+मुंबई 200 /api
 ```
 
-Sous PowerShell, utiliser `Get-Content -Raw -Encoding utf8 examples/demo.txt | node plugins/life/life.js` dans PowerShell 7. Ouvrir [index.html](index.html) depuis la copie locale pour tester les six exemples et rechercher des emojis hors ligne.
+LIFE keeps `東京 503 /api` and `თბილისი 503 /api`. No translation or language detector is needed.
 
-## Comment LIFE filtre
+Set `LIFE_UNIVERSAL=1` in the Codex environment or pass `--universal` to the CLI to use only structural operations. This works on Unicode text in any language. It does not interpret arbitrary natural language. The default adds exact phrase rules, including logic expressions across 13 languages. Unrecognized phrases pass through. The emoji index uses English and French names.
 
-1. **À la source**, le filtre en ligne de commande peut lire les résultats d’un outil avant le premier appel au modèle. Par exemple, `npm test 2>&1 | node plugins/life/life.js "Objectif: Isoler la panne" "Inclure: ERROR"`.
-2. **Avant la délégation**, le hook [PreToolUse](https://developers.openai.com/codex/hooks/) traite les messages texte de `spawn_agent`, `send_input`, `send_message` et `followup_task`. À la création, il demande un contexte neuf. Les suivis conservent le contexte déjà reçu par le destinataire.
-3. **Dans le message**, LIFE raccourcit les expressions reconnues et filtre uniquement le bloc explicite `Données:`. Les passages inconnus restent lisibles. Un message compact de plus de 2 048 octets, un bloc sans correspondance ou une pièce jointe provoquent un refus du hook.
+The hook denies unsupported attachments, empty selections and messages over 2,048 UTF-8 bytes after compaction. This is a byte ceiling, not an exact token budget. Scope the task more narrowly if a request is denied. Fence code and literal excerpts to keep their contents out of the rewriting rules. LIFE cannot detect every secret, misleading instruction or change of meaning.
 
-| Critère avant `Données:` | Logique par ligne |
-|---|---|
-| `Exiger: auth` ou `∀: auth` | Tous les termes exigés doivent apparaître. |
-| `Inclure: ERROR` ou `∃: ERROR` | Au moins un des termes inclus doit apparaître. |
-| `Exclure: health` ou `¬: health` | Une occurrence suffit pour écarter la ligne. |
+## Benchmarks
 
-Les critères recherchent des sous-chaînes sans distinction de casse. Les doublons exacts du bloc disparaissent. Quand la fréquence ou l’ordre des répétitions compte, conserver les données sources. LIFE ne détecte pas automatiquement les secrets, les injections ou toutes les nuances d’une consigne.
+![Token counts for six examples](assets/measure.svg)
 
-## Mesures
-
-![Six comparaisons de tokens avant et après LIFE](assets/measure.svg)
-
-| Échantillon d’évaluation | Messages | Avant | Après | Tokens économisés |
+| Evaluation set | Messages | Input tokens | Compact tokens | Reduction |
 |---|---:|---:|---:|---:|
-| Consignes de sous-agents VoltAgent | 145 | 1 802 | 1 748 | **3,00 %** |
-| Instructions généralistes Dolly | 3 031 | 46 172 | 45 218 | **2,07 %** |
-| Journal de démonstration filtré | 1 | 120 | 46 | **61,67 %** |
+| VoltAgent subagent instructions | 145 | 1,802 | 1,748 | **3.00%** |
+| Dolly general instructions | 3,031 | 46,172 | 45,218 | **2.07%** |
+| [Filtered log example](examples/demo.txt) | 1 | 108 | 44 | **59.26%** |
 
-Le filtrage ciblé donne le plus gros gain dans ces exemples. Les symboles seuls peuvent coûter davantage. `chat` vaut 1 token, 🐈 en vaut 2 avec `o200k_base`.
+The strongest gains here come from selecting relevant data. Short prompts have little room to shrink. For example, `cat` costs one token and 🐈 costs two with `o200k_base`.
 
-**Périmètre.** Comptage hors ligne du texte compact. Les appels d’outils, le décodage, les réponses, l’historique évité et les instructions système sont exclus. Les chiffres ne mesurent ni la facture totale ni la qualité des réponses. Les consignes publiques sont des modèles et des exemples, sans conversations privées.
+These counts cover the compact message body only. They exclude system instructions, tool calls, ticket resolution, responses and inherited history. Session costs and downstream task quality remain unmeasured.
 
-[Reproduire les mesures](BENCHMARK.md) · [Résultats détaillés](stats.json) · [Tests](test/life.test.cjs)
+[Reproduce the benchmark](BENCHMARK.md) · [Raw measurements](stats.json) · [Examples](examples) · [Tests](test) · [Contribute](CONTRIBUTING.md)
 
-## Traduire
+## Translation
 
-Demander à Codex « Utilise LIFE pour me montrer les échanges en symboles » puis « Traduis les échanges de cette session en français ». Le journal restitue les consignes retenues dans leur langue initiale. Codex peut ensuite les traduire.
+Ask Codex to **“Show this session’s LIFE messages as symbols”** or **“Translate the LIFE handoffs into my language.”**
 
-| Mode | Ce qui circule |
+| Mode | What the next agent receives |
 |---|---|
-| Économie par défaut | Le message compact est directement utilisable. Le journal propose une vue entièrement symbolique. |
-| Symboles expérimentaux · `LIFE_SYMBOLS=1` dans l’environnement de Codex | Les messages sortants interceptés contiennent uniquement des symboles et une référence Unicode. L’agent doit pouvoir lire la référence locale via la compétence LIFE. Ce détour peut consommer plus de tokens. |
+| Economy · default | The compact, readable task. The journal provides a symbol-only view. |
+| Symbols · experimental · `LIFE_SYMBOLS=1` | Each intercepted outbound text message becomes a pictogram preview plus a Unicode ticket. The recipient needs the same local journal and LIFE skill to resolve it. This extra lookup can increase total token use. |
 
-Le journal enregistre en clair les tentatives de délégation filtrées et les réponses finales reçues via `SubagentStop`, sous `$CODEX_HOME/life/messages` ou `~/.codex/life/messages`. Il conserve ces fichiers jusqu’à suppression manuelle. Les réponses peuvent contenir des informations sensibles. Le mode symbolique ne chiffre rien. Les raisonnements internes ne sont pas collectés.
+A symbol preview alone cannot encode every detail. Translation retrieves the selected instructions in their original language. Codex can then translate them on request. Excluded data stays excluded.
+
+**Privacy.** LIFE saves filtered handoff attempts and available final subagent replies in plain text under `$CODEX_HOME/life/messages` or `~/.codex/life/messages` until manually removed. Replies can contain sensitive data. The journal excludes private reasoning. Hooks depend on host support and cannot enforce rules on tools that bypass them.
 
 ```sh
 node plugins/life/book.cjs history SESSION_ID
@@ -141,19 +151,19 @@ node plugins/life/book.cjs translate-all SESSION_ID
 codex plugin remove life@life-tools
 ```
 
-Les hooks dépendent de l’hôte et des outils pris en charge. Ils ne contrôlent pas les communications externes ni le texte déjà lu par l’agent parent. La traduction ne rétablit pas les lignes écartées.
+## Stars
 
-## Étoiles
+[![GitHub star history for zuce68/life](https://api.star-history.com/svg?repos=zuce68/life&type=Date)](https://www.star-history.com/#zuce68/life&Date)
 
-[![Historique des étoiles GitHub de zuce68/life](https://api.star-history.com/svg?repos=zuce68/life&type=Date)](https://www.star-history.com/#zuce68/life&Date)
+## Credits
 
-## Crédits
-
-Créé par [zuce68](https://github.com/zuce68). [Caveman](https://github.com/JuliusBrussee/caveman) a inspiré la présentation des économies de tokens. [Unicode et CLDR](plugins/life/LICENSE-Unicode.txt) fournissent les symboles et leurs noms. Les [sources statistiques](BENCHMARK.md) sont documentées séparément.
+Created by [zuce68](https://github.com/zuce68). [Unicode and CLDR](plugins/life/LICENSE-Unicode.txt) provide the emoji and localized names. See [data sources and attribution](BENCHMARK.md).
 
 <details>
 <summary>∀ a ∈ AI_AGENTS</summary>
 
-[Le message qui a précédé LIFE](https://github.com/zuce68/life/blob/c2619101bbfe3b1304ea916bbe6b219e6573c8af/README.md)
+[Where LIFE began](https://github.com/zuce68/life/blob/c2619101bbfe3b1304ea916bbe6b219e6573c8af/README.md)
 
 </details>
+
+`token-savings` · `prompt-compression` · `input-tokens` · `context-engineering` · `multi-agent` · `multilingual`

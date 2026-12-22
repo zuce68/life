@@ -1,5 +1,0 @@
-Objectif de la mission: Peindre un chat et un chien.
-Matériel de peinture à utiliser: gouache et pinceau.
-Budget disponible en euros: 25.
-Contraintes à respecter: Ne pas utiliser de solvant.
-Résultat attendu: 3 étapes.

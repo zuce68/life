@@ -1,10 +1,10 @@
-Objectif de la mission: Expliquer le refus de connexion.
-Contraintes à respecter: Ne pas modifier auth.ts.
-Résultat attendu: Une cause et un test.
-Exiger: auth
-Inclure: ERROR
-Exclure: health
-Données:
+Your task is to explain why login failed.
+Mandatory constraints: Do not edit auth.ts.
+Expected output: One cause and one test.
+Require: auth
+Include: ERROR
+Exclude: health
+Data:
 INFO  cache ready
 DEBUG auth health OK
 INFO  worker started

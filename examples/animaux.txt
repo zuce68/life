@@ -1,4 +1,0 @@
-Animaux de compagnie concernés: chat et chien.
-Tâches à faire à la maison: remplir les gamelles.
-Lieu de rendez-vous: parc.
-Résultat attendu: une liste par animal.

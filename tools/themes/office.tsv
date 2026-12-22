@@ -1,0 +1,60 @@
+Sheet:	Nom de la feuille de calcul:	Worksheet name:
+Range:	Plage de cellules à traiter:	Cell range to process:
+Freeze rows:	Lignes à figer dans la feuille:	Rows to freeze:
+Keep formulas:	Formules à conserver:	Formulas to preserve:
+Number format:	Format d’affichage des nombres:	Number display format:
+Pivot rows:	Champs de lignes du tableau croisé dynamique:	Pivot table row fields:
+Sort ↑	Colonnes à trier par ordre croissant:	Columns to sort in ascending order:
+Sort ↓	Colonnes à trier par ordre décroissant:	Columns to sort in descending order:
+Join keys:	Clés de jointure entre les tables:	Keys for joining the tables:
+Group by:	Colonnes de regroupement:	Columns to group by:
+Required fields:	Champs à renseigner obligatoirement:	Fields that must be filled in:
+Missing values:	Traitement des valeurs manquantes:	How to handle missing values:
+Baseline:	Valeur de référence pour la comparaison:	Baseline value for comparison:
+📊 Period:	Période couverte par l’analyse:	Period covered by the analysis:
+X-axis:	Variable à placer en abscisse:	Variable to plot on the horizontal axis:
+Y-axis:	Variable à placer en ordonnée:	Variable to plot on the vertical axis:
+KPI target:	Valeur cible de l’indicateur clé de performance:	Target value for the key performance indicator:
+Confidence level:	Niveau de confiance statistique:	Statistical confidence level:
+Σ	Somme des valeurs suivantes:	Sum of the following values:
+Arithmetic mean:	Moyenne arithmétique des valeurs suivantes:	Arithmetic mean of the following values:
+Median:	Médiane des valeurs suivantes:	Median of the following values:
+∩	Intersection des ensembles suivants:	Intersection of the following sets:
+∪	Union des ensembles suivants:	Union of the following sets:
+Exactly one true:	Une seule des conditions suivantes doit être vraie:	Exactly one of the following conditions must be true:
+Agenda:	Ordre du jour de la réunion:	Meeting agenda:
+Attendees:	Personnes présentes à la réunion:	People who attended the meeting:
+Meeting URL:	Lien de connexion à la réunion:	Link to join the meeting:
+Decisions:	Décisions prises en réunion:	Decisions made during the meeting:
+Open questions:	Questions restées sans réponse:	Questions still unanswered:
+Next meeting:	Date et heure de la prochaine réunion:	Date and time of the next meeting:
+Audience:	Public visé par le texte:	Intended readership of the text:
+Tone:	Ton à adopter pour la rédaction:	Tone to use in the text:
+Word count ≤	Nombre maximal de mots:	Maximum number of words:
+Word count ≥	Nombre minimal de mots:	Minimum number of words:
+Keep verbatim:	Passages à conserver mot pour mot:	Passages to keep word for word:
+Avoid terms:	Termes à éviter dans le texte:	Terms to avoid in the text:
+📧 Subject:	Objet du courrier électronique:	Subject line of the email:
+To:	Destinataires principaux du courriel:	Primary recipients of the email:
+Cc:	Destinataires en copie visible:	Carbon copy recipients:
+Bcc:	Destinataires en copie cachée:	Blind carbon copy recipients:
+Attach:	Fichiers à joindre au courriel:	Files to attach to the email:
+Email draft only. Do not send.	Prépare uniquement un brouillon du courriel. Ne l’envoie pas.	Prepare an email draft only. Do not send it.
+🎨 Palette:	Palette de couleurs à utiliser:	Color palette to use:
+Font:	Police de caractères à utiliser:	Font to use:
+Page margins:	Marges à appliquer à la page:	Margins to apply to the page:
+Image size:	Dimensions de l’image à produire:	Dimensions of the output image:
+Aspect ratio:	Rapport largeur sur hauteur de l’image:	Width-to-height ratio of the image:
+Alt text:	Texte alternatif de l’image:	Alternative text for the image:
+Deadline:	Date limite de remise:	Submission deadline:
+Time zone:	Fuseau horaire à utiliser:	Time zone to use:
+Estimated duration:	Durée estimée de la tâche:	Estimated duration of the task:
+Owner:	Personne responsable de la tâche:	Person responsible for the task:
+Prerequisite tasks:	Tâches à terminer au préalable:	Tasks to complete beforehand:
+Milestones:	Jalons du projet:	Milestones of the project:
+📂 Destination:	Dossier de destination des fichiers:	Destination folder for the files:
+File name:	Nom du fichier à créer:	Name of the file to create:
+No file overwrites.	Ne remplace aucun fichier existant.	Do not overwrite any existing files.
+Search query:	Requête à saisir dans le moteur de recherche:	Query to enter in the search engine:
+Exact phrase:	Expression exacte à rechercher:	Exact phrase to search for:
+Exclude domains:	Domaines à exclure des résultats de recherche:	Domains to exclude from search results:

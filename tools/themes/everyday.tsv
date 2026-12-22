@@ -1,0 +1,60 @@
+🐾 age	Âge de l’animal de compagnie:	Age of the pet:
+🐾 weight	Poids de l’animal de compagnie:	Weight of the pet:
+🐾 meals/day	Nombre de repas par jour pour l’animal:	Number of meals per day for the pet:
+🐾 allergies	Allergies connues de l’animal:	Known allergies of the pet:
+🐕 walks/day	Nombre de promenades du chien par jour:	Number of dog walks per day:
+Next vet visit	Date de la prochaine visite chez le vétérinaire:	Date of the next visit to the vet:
+🎨 palette	Palette de couleurs du tableau:	Color palette of the painting:
+Canvas size	Dimensions de la toile à peindre:	Dimensions of the canvas to paint:
+🎨 technique	Technique de peinture à utiliser:	Painting technique to use:
+Paint coats	Nombre de couches de peinture à appliquer:	Number of coats of paint to apply:
+Paint drying time	Durée de séchage de la peinture:	Time for the paint to dry:
+Art style	Style artistique de l’œuvre:	Artistic style of the work:
+Servings	Nombre de portions à préparer:	Number of servings to prepare:
+Prep time	Temps de préparation de la recette:	Preparation time for the recipe:
+Cook time	Temps de cuisson du plat:	Cooking time for the dish:
+Oven temp	Température de réglage du four:	Temperature to set the oven to:
+Dough rest time	Temps de repos de la pâte:	Time for the dough to rest:
+🚫 ingredients	Ingrédients interdits dans la recette:	Ingredients forbidden in the recipe:
+Players ≥	Nombre minimum de joueurs:	Minimum number of players:
+Players ≤	Nombre maximum de joueurs:	Maximum number of players:
+Game duration	Durée d’une partie de jeu:	Duration of one game:
+🎬 genre	Genre du film recherché:	Genre of the desired movie:
+📚 to read	Liste des livres à lire:	List of books to read:
+Puzzle pieces	Nombre de pièces du puzzle:	Number of pieces in the puzzle:
+Rooms to clean	Liste des pièces à nettoyer:	List of rooms to clean:
+Home repairs	Liste des réparations à faire à la maison:	List of home repairs to make:
+Room size	Dimensions de la pièce à aménager:	Dimensions of the room to furnish:
+Indoor temp	Température à l’intérieur du logement:	Temperature inside the home:
+Laundry temp	Température de lavage du linge:	Temperature for washing the laundry:
+Rent/month	Montant du loyer mensuel:	Amount of rent per month:
+Departure date	Date de départ du voyage:	Departure date for the trip:
+Return date	Date de retour du voyage:	Return date for the trip:
+🧳 weight ≤	Poids maximal autorisé des bagages:	Maximum allowed weight of luggage:
+Stopovers ≤	Nombre maximal d’escales autorisées:	Maximum number of stopovers allowed:
+Nights at destination	Nombre de nuits sur place:	Number of nights at the destination:
+Travelers	Nombre de personnes qui voyagent:	Number of people traveling:
+Unit price	Prix par unité du produit:	Price per unit of the product:
+Price ≤	Prix maximum à payer:	Maximum price to pay:
+Qty to buy	Quantité de produit à acheter:	Quantity of the product to buy:
+Delivery fee	Montant des frais de livraison:	Amount charged for delivery:
+Delivery window	Créneau horaire de livraison:	Time slot for delivery:
+Discount (%)	Réduction en pourcentage du prix:	Discount as a percentage of the price:
+Waterings/week	Nombre d’arrosages par semaine:	Number of times to water per week:
+Sun hours/day	Nombre d’heures de soleil par jour:	Number of hours of sunlight per day:
+Seed depth	Profondeur de semis des graines:	Depth at which to sow the seeds:
+Plant spacing	Distance entre deux plants:	Distance between two plants:
+Garden soil type	Type de sol du jardin:	Type of soil in the garden:
+Harvest date	Date de récolte des cultures:	Date of the crop harvest:
+Tempo (BPM)	Tempo en battements par minute:	Tempo in beats per minute:
+🎵 key	Tonalité du morceau de musique:	Key of the piece of music:
+🎵 genre	Genre musical du morceau:	Musical genre of the track:
+🎵 instruments	Liste des instruments du morceau:	List of instruments in the piece:
+Track duration	Durée du morceau de musique:	Duration of the music track:
+Music practice/day	Temps de pratique musicale par jour:	Time spent practicing music per day:
+Workouts/week	Nombre de séances de sport par semaine:	Number of workouts per week:
+Reps/set	Nombre de répétitions par série:	Number of repetitions per set:
+Rest between sets	Temps de repos entre les séries:	Rest time between sets:
+Run distance	Distance à parcourir en courant:	Distance to cover by running:
+Swim distance	Distance à parcourir à la nage:	Distance to cover by swimming:
+Warm-up time	Durée de la séance d’échauffement:	Duration of the warm-up session:

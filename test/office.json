@@ -1,0 +1,18 @@
+[
+  {
+    "input": "Formules à conserver: =SI(B2<=0;0;B2*1,20) dans C2:C90, sans arrondir.",
+    "keep": "=SI(B2<=0;0;B2*1,20) dans C2:C90, sans arrondir."
+  },
+  {
+    "input": "Period covered by the analysis: 2026-01-01 to 2026-06-30 inclusive. Do not count transactions below 0.05 USD.",
+    "keep": "2026-01-01 to 2026-06-30 inclusive. Do not count transactions below 0.05 USD."
+  },
+  {
+    "input": "Dimensions de l’image à produire: 1920 × 1080 px, 300 ppp si possible, jamais moins de 150 ppp.",
+    "keep": "1920 × 1080 px, 300 ppp si possible, jamais moins de 150 ppp."
+  },
+  {
+    "input": "Prepare an email draft only. Do not send it. The quote must remain valid for 30 days.",
+    "keep": "The quote must remain valid for 30 days."
+  }
+]

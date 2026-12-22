@@ -1,4 +1,0 @@
-Pour tout x ∈ ℝ
-Il existe y > x
-Si et seulement si n est pair, afficher 2.
-Au maximum 12 essais.

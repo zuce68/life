@@ -1,0 +1,5 @@
+Worksheet name: Sales
+Cell range to process: B2:F900
+Columns to sort in descending order: F
+Formulas to preserve: =SUM(F2:F900)
+Do not overwrite any existing files.

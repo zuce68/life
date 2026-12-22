@@ -1,15 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "life",
-  "version": "0.1.0",
-  "description": "Convertit les messages entre agents en consignes courtes et faits ciblés.",
+  "version": "0.2.0",
+  "description": "Reduce input tokens by filtering and compacting messages before agent handoffs.",
   "repository": "https://github.com/zuce68/life",
   "extensions": {
     "com.openai": {
       "hooks": "./hooks/hooks.json",
       "interface": {
         "displayName": "LIFE",
-        "shortDescription": "Filtrer avant de déléguer",
+        "shortDescription": "Filter before delegation",
         "category": "Productivity"
       }
     }

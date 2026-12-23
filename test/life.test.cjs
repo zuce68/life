@@ -114,3 +114,27 @@ test('default hook sends Dense prose directly',t=>{
     {env:{...process.env,CODEX_HOME:dir,LIFE_SYMBOLS:'0'},cwd:root,input:JSON.stringify(event(fixture('painting'))),encoding:'utf8'});
   assert.equal(JSON.parse(p.stdout).hookSpecificOutput.updatedInput.message,convert(fixture('painting'),{dense:true}).message);
 });
+
+test('Fun mode provides wordless examples and linked references',()=>{
+  const directory=path.join(plugin,'skills','life-fun');
+  const skill=fs.readFileSync(path.join(directory,'SKILL.md'),'utf8');
+  assert.match(skill,/^name: life-fun$/m);
+  assert.match(skill,/LIFE Fun on/);
+  assert.match(skill,/LIFE Fun off/);
+  assert.match(skill,/current conversation/);
+  const links=[...skill.matchAll(/\[([^\]]+)\]\((references\/[^)]+)\)/g)];
+  assert.equal(links.length,3);
+  let examples=0;
+  for(const [, , reference] of links){
+    const text=fs.readFileSync(path.join(directory,reference),'utf8').replace(/\r\n/g,'\n');
+    const blocks=[...text.matchAll(/^```text\n([\s\S]*?)^```$/gm)].map(m=>m[1]);
+    const cells=text.split('\n').filter(line=>line.startsWith('| ')&&!line.includes('Intent |')&&!line.includes('Situation |')&&!line.includes('Relationship |')).map(line=>line.split('|').at(-2).trim());
+    for(const value of [...blocks,...cells]){
+      assert.ok(value.trim());
+      assert.doesNotMatch(value,/\p{L}/u);
+      assert.match(value,/[\p{S}\p{P}\p{N}]/u);
+      examples++;
+    }
+  }
+  assert.ok(examples>=90, 'Expected a broad set of visual and conversational examples');
+});

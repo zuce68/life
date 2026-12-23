@@ -5,6 +5,8 @@ description: Reduce agent handoff tokens, filter evidence, coordinate efficientl
 
 Use LIFE before authorized delegation. Send a self-contained goal, relevant files/evidence, constraints and acceptance criteria. Preserve literals, identifiers, negations, uncertainty, numbers and units. Fence code. Keep the final answer in the user's language.
 
+For explicit LIFE Fun mode requests, use the [life-fun skill](../life-fun/SKILL.md). Fun changes reply style only.
+
 ## Coordination
 
 - Delegate independent work once. Give each agent a distinct scope and enough context to finish. Reuse an existing agent when useful.

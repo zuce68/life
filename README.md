@@ -39,6 +39,32 @@ Run `node plugins/life/life.js --dense < examples/dense-code.txt` for instructio
 
 [Offline demo](index.html) · [Examples](examples) · [Rule catalog](dense.json)
 
+## Fun mode
+
+Say `LIFE Fun on` (or invoke `$life-fun`) to switch the conversation to emoji and Unicode art. Say `LIFE Fun off` to return to normal replies.
+
+Ask for a car driving across the screen:
+
+```
+🏁────────🚗
+🏁─────🚗───
+🏁──🚗──────
+🏁🚗────────
+```
+
+Ask for a cat watching a fish:
+
+```
+🐈 👀
+╭──────╮
+│ 🐟 🫧 │
+╰──────╯
+```
+
+Fun builds replies from a [generic composition grammar](plugins/life/skills/life-fun/references/composition.md) using subjects, actions, relationships, states, quantities and constraints. It supports visual stories, dialogue, puzzles, maps, diagrams, games, math, ASCII art and frame-by-frame movement. It uses model instructions for creative replies. It is independent of the compression hook and has no token-saving target.
+
+[Visual examples](plugins/life/skills/life-fun/references/visual.md) · [Conversation examples](plugins/life/skills/life-fun/references/dialogue.md)
+
 ## How it works
 
 The hook filters handoffs before they reach a worker. For large inputs, pipe the source output through LIFE before the parent model reads it.

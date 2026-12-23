@@ -16,6 +16,8 @@ LIFE reduces input tokens before one agent hands work to another. It filters evi
 | :--- | :--- | :--- |
 | [Filtered example](examples/demo.txt) | [Measured rule catalog](dense.json) | [Emoji vocabulary](plugins/life/emoji.js) |
 
+**[Live coding session](BENCHMARK.md#live-coding-session)** · In one two-agent task, LIFE cut prepared message tokens by 77.7%. The team used 45.7% more tokens overall and 14.3% fewer uncached input tokens. Both fixes passed the same 79 checks. Both teams also wrote failing tests.
+
 ## Try it
 
 ### Dense Unicode in 0.5

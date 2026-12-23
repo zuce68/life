@@ -2,6 +2,37 @@
 
 Use Node.js 20+, Python 3.10+ and a dedicated Python environment. The offline benchmark and optional cost-aware batch selector use a tokenizer.
 
+## Live coding session
+
+**The two prepared messages shrank by 77.7%. The LIFE team used 45.7% more tokens across the session.** This is one paired run on [LIFE 0.5.0](https://github.com/zuce68/life/tree/834ad4cad8ecaca2677b97b3198d634e47877924). The difference depends on how the agents coordinated and which inputs hit the cache.
+
+| Metric | Baseline | LIFE | Change |
+| --- | ---: | ---: | ---: |
+| Prepared messages, estimated with `o200k_base` | 3,141 | 702 | −77.7% |
+| Input reported by Codex | 144,191 | 214,624 | +48.8% |
+| Cached portion of input | 97,949 | 175,013 | +78.7% |
+| Uncached input | 46,242 | 39,611 | −14.3% |
+| Output | 4,887 | 2,549 | −47.8% |
+| **Total input + output** | **149,078** | **217,173** | **+45.7%** |
+
+[Download the six per-thread counters](benchmarks/include-session.csv). Each thread contributes its final cumulative usage once. Input includes cached tokens. Output includes reasoning tokens. The prepared message estimates are shown separately and never added to usage. These counts do not establish a price difference.
+
+### What the agents did
+
+Dense rejected `Review\nInclude: file paths and line numbers.` as a filter missing its data block. Each coordinator asked one agent for a fix and one for an independent review. The requested fix had to preserve real selectors, Classic mode and literal markers inside code fences.
+
+Both teams used Codex CLI 0.167.0 with GPT-6.2 Sol at low reasoning effort. Each worker started with `fork_turns=none`. The two coordinators received the same source excerpt and task requirements. The baseline included the full test log in each assignment. A local runner passed those assignments through the installed LIFE gate before starting the LIFE coordinator. Dense rewrote instructions and three explicit filters kept the reproduction results. The prepared implementation message went from 1,576 to 357 tokens and the review message from 1,565 to 345. This tests advance filtering, with automatic hooks disabled in both sessions. It does not isolate the effect of Unicode substitutions.
+
+The LIFE coordinator called `wait_agent` four times versus once. Its implementation agent sent three intermediate messages versus one. Each additional turn can process prior context again. The coordinator used 37,729 more tokens and the implementation agent used 31,615 more. The reviewer saved 1,249. A follow-up experiment should compare repeated runs with one final reply per worker and the same coordination schedule.
+
+### Did the fixes work?
+
+A separate Node.js runner applied each proposal to a separate copy of the source. Both passed all 72 existing tests and seven independent checks covering ordinary prose, real and fenced markers, invalid selectors and Classic behavior. The agents' new tests passed 4 of 5 on the baseline and 4 of 6 with LIFE. The failing tests supplied a selector without a task, so the parser raised `Missing task.` before reaching the intended assertion. Neither generated patch was merged.
+
+### Accounting boundary
+
+The paired run used 366,251 tokens across six threads. Two setup attempts consumed another 249,141 tokens. The first pair could not run the local command (101,414 tokens). In the second pair only one coordinator launched workers (147,727 tokens). These unequal attempts are excluded from the comparison. All benchmark runs together used **615,392 tokens**, excluding the surrounding chat, analysis of the results and publication.
+
 ## Data sources
 
 - [VoltAgent, revision bb1ae62](https://github.com/VoltAgent/awesome-claude-code-subagents/tree/bb1ae62123a2025aa66124393cca74157f5e15ac), [MIT license](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/bb1ae62123a2025aa66124393cca74157f5e15ac/LICENSE). We extracted 658 numbered instructions under “When invoked” and values from “query” fields. These are templates, not production conversations.

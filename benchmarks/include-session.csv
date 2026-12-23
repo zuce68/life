@@ -1,0 +1,7 @@
+arm,role,input,cached_input,output,reasoning_output,total,wait_agent_calls,send_message_calls
+baseline,coordinator,90489,65697,4221,0,94710,1,0
+baseline,implementation,35972,16126,531,72,36503,0,1
+baseline,review,17730,16126,135,0,17865,0,0
+life,coordinator,130746,110509,1693,0,132439,4,0
+life,implementation,67369,48378,749,84,68118,0,3
+life,review,16509,16126,107,0,16616,0,0

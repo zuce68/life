@@ -1,6 +1,6 @@
 # Reproducing the LIFE benchmark
 
-Use Node.js 20+, Python 3.10+ and a dedicated Python environment. Only the offline benchmark needs a tokenizer.
+Use Node.js 20+, Python 3.10+ and a dedicated Python environment. The offline benchmark and optional cost-aware batch selector use a tokenizer.
 
 ## Data sources
 
@@ -46,3 +46,40 @@ Eighteen prompts got shorter and six stayed at their original token count. The t
 The public datasets informed candidate design before splitting. This is an internal evaluation, not independent validation. We have not measured answer quality, total cost or semantic fidelity on live sessions. The default converter can mix compact English labels with the source language. Use structural mode when wording must stay unchanged.
 
 To calibrate locally, supply a third argument to `tools/stats.py` with a JSONL file containing a string field named `message`. Only candidate counts appear under `local`. Keep the source and sensitive aggregate results private.
+
+## General prompts
+
+Run the following with the same dependencies and pinned inputs as above. The shared script rebuilds v1, so use a disposable checkout. A changed dictionary requires a new protocol version.
+
+```sh
+python tools/prose.py .cache/agents .cache/dolly.jsonl
+python tools/shared.py .cache/agents .cache/dolly.jsonl
+```
+
+[Shared results](shared.json) use 128 single-token Unicode keys. We rank recurring English word sequences on the training partition by estimated savings and mark occupied spans. Keys may include leading spaces in their expansion. Escape literal keys and backslashes. Decode once. The test partitions informed the choice of strategy, so this is an internal comparison.
+
+| Input | Original bodies | Shared bodies | With full legend once | Exact software round trips |
+|---|---:|---:|---:|---:|
+| Dolly | 46,172 | 40,361 | 41,165 | 3,031/3,031 |
+| VoltAgent | 1,802 | 1,662 | 2,466 | 145/145 |
+
+A full legend costs 804 tokens. At the Dolly mean saving of 1.92 tokens per message, a one-time legend takes about 420 messages to pay for itself. Repeated context billing changes this calculation.
+
+### Complete batches
+
+Each pair compares a compact JSON object containing the original message array with the selected JSON object, including its legend when used. We preserve dataset order and count each batch separately, including the final partial batch. The selector tries the used keys and three subsets based on estimated savings. It keeps the cheapest actual o200k_base encoding, including the raw option.
+
+| Corpus | Maximum group size | Original | Selected | Saved |
+|---|---:|---:|---:|---:|
+| Dolly | 50 | 49,092 | 49,092 | 0% |
+| Dolly | 250 | 48,894 | 47,469 | 2.91% |
+| Dolly | 3,031 | 48,846 | 43,827 | 10.28% |
+| VoltAgent | 145 | 1,924 | 1,839 | 4.42% |
+
+These are payload costs. No agent response, tool call, history or task quality is measured. A single batch is appropriate only where the requests can safely share a context. Software restoration checks exact text. A language model may still interpret symbols incorrectly.
+
+### Independent messages
+
+[Prose results](prose.json) show 46,172 → 44,891 tokens with Brief on Dolly (2.77%, three messages grew), and 1,802 → 1,748 on VoltAgent (3.00%). English rule development used the first 5,000 Dolly rows. On test rows outside that range the result was 30,239 → 29,412. The [18 authored examples](test/prose.json) went from 228 to 187. Matching selected numbers and negative words is a regression check only. Brief is not lossless.
+
+The [repetition example](test/reuse.txt) went from 87 to 56 tokens including the local dictionary, ignoring its trailing newline. Exact mode verifies restoration before returning a compressed message. It can leave non-repetitive text untouched.

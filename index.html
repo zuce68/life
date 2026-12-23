@@ -22,7 +22,7 @@ section+section{margin-top:16px}#lookup div{overflow-wrap:anywhere}#dict small,#
 <nav id="tabs"></nav>
 <div class="grid"><article><div class="row"><label for="source">Original input</label><b id="before"></b></div>
 <textarea id="source" spellcheck="false" dir="auto"></textarea>
-<div class="row"><label><input type="checkbox" id="universal"> Structure only</label>
+<div class="row"><select aria-label="Mode" id="mode"><option value="default">Default</option><option value="brief">Brief</option><option value="exact">Exact text</option><option value="universal">Structure only</option></select>
 <label>Max bytes <input type="number" id="budget" min="1" max="2048" value="2048"></label></div></article>
 <article><div class="row">Symbol preview <b id="after"></b></div>
 <div id="icons"></div><div id="bar"><div id="ratio"></div></div><small id="score" aria-live="polite"></small>
@@ -33,8 +33,8 @@ section+section{margin-top:16px}#lookup div{overflow-wrap:anywhere}#dict small,#
 <p>Compare a prefix with its compact form. Click a rule to try it in the editor.</p><div id="lookup"></div></section>
 <section><div class="row"><h2>3,972 Unicode entries</h2><input id="query" type="search" aria-label="Search emoji" placeholder="cat, paint, train…" value="paint"></div>
 <p>Token cost of each English name and symbol · o200k_base</p><div id="dict"></div></section>
-<footer>Counts are precomputed for the original examples. Edits and structure-only mode switch to UTF-8 bytes. The preview is a visual index. It cannot reconstruct missing details on its own. Unicode data © Unicode, Inc. <a href="https://www.unicode.org/license.txt">License</a>.</footer></main>
-<script src="plugins/life/emoji.js"></script><script src="plugins/life/library.js"></script><script src="plugins/life/diff.js"></script><script src="plugins/life/life.js"></script>
+<footer>Counts are precomputed for the original examples. Edits and other modes switch to UTF-8 bytes. The preview is a visual index. It cannot reconstruct missing details on its own. Unicode data © Unicode, Inc. <a href="https://www.unicode.org/license.txt">License</a>.</footer></main>
+<script src="plugins/life/emoji.js"></script><script src="plugins/life/library.js"></script><script src="plugins/life/diff.js"></script><script src="plugins/life/exact.js"></script><script src="plugins/life/english.js"></script><script src="plugins/life/romance.js"></script><script src="plugins/life/life.js"></script>
 <script>
 const names={diff:'Git diff',window:'Stack trace',lines:'Code lines',records:'JSON fields',checklist:'Checklist',demo:'Filter',universal:'Multilingual',repetition:'Repetition',matrix:'Matrix',agent:'Handoff',logic:'Logic',software:'Code',sheet:'Spreadsheet',animals:'Pets',painting:'Art',recipe:'Recipe',travel:'Travel',short:'One word'};
 // GENERATED
@@ -42,11 +42,11 @@ const samples={"agent":"Query context manager for existing deployment constraint
 // END GENERATED
 const $=id=>document.getElementById(id);
 function update(){
- const s=$('source').value, universal=$('universal').checked, key=Object.keys(samples).find(k=>samples[k]===s);
- const k=!universal && key;
+ const s=$('source').value, mode=$('mode').value, key=Object.keys(samples).find(k=>samples[k]===s);
+ const k=mode==='default' && key;
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.value===key));
  try{
-  const r=LIFE.convert(s,{universal,maxBytes:Number($('budget').value)}), [a,b]=k?scores[k]:[r.inputBytes,r.bytes], unit=k?' tokens':' bytes';
+  const r=LIFE.convert(s,{[mode]:true,maxBytes:Number($('budget').value)}), [a,b]=k?scores[k]:[r.inputBytes,r.bytes], unit=k?' tokens':' bytes';
   $('meter').textContent=r.bytes+' / '+r.maxBytes+' bytes · '+r.rewrites+' lines rewritten'+(r.rows?' · '+r.kept+' of '+r.rows+' data lines kept':'');
   $('before').textContent=a+unit;$('after').textContent=b+unit;
   $('ratio').style.width=Math.min(100,b*100/a)+'%';
@@ -55,7 +55,7 @@ function update(){
   $('score').textContent=a===b?'No change in'+unit:'Compact message · '+Math.abs(Math.round((1-b/a)*1000)/10)+'% '+(b>a?'more':'fewer')+unit;
  }catch(e){for(const id of ['before','after','icons','result','clear','meter'])$(id).textContent='';$('score').textContent=e.message;$('ratio').style.width='0%'}
 }
-function show(value){$('universal').checked=false;$('source').value=value;update()}
+function show(value){$('mode').value='default';$('source').value=value;update()}
 for(const [k,name] of Object.entries(names)){
  const btn=document.createElement('button');btn.textContent=name;btn.value=k;
  btn.onclick=()=>show(samples[k]);$('tabs').append(btn);
@@ -78,6 +78,6 @@ function search(){
  }
  if(!rows.length)$('dict').textContent='No matching emoji.';
 }
-$('source').oninput=update;$('budget').oninput=update;$('universal').onchange=update;$('query').oninput=search;$('find').oninput=lookup;
+$('source').oninput=update;$('budget').oninput=update;$('mode').onchange=update;$('query').oninput=search;$('find').oninput=lookup;
 $('tabs').firstChild.click();search();lookup();
 </script></html>

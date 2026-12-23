@@ -30,7 +30,7 @@ function gate(event, save = book.save) {
   }
   try {
     const maxBytes = process.env.LIFE_MAX_BYTES ? Number(process.env.LIFE_MAX_BYTES) : undefined;
-    const packet = convert(args.message,{universal:process.env.LIFE_UNIVERSAL==='1',maxBytes});
+    const packet = convert(args.message,{universal:process.env.LIFE_UNIVERSAL==='1',brief:process.env.LIFE_BRIEF==='1',exact:process.env.LIFE_EXACT==='1',maxBytes});
     const target = args.task_name || args.target || args.id || args.agent_type || 'agent';
     const message = save(event.session_id, name, target, packet);
     const updatedInput = {...args, message};

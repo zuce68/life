@@ -4,13 +4,13 @@
 
 **[Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Translation](#translation) · [Stars](#stars)**
 
-`Codex plugin` · `Node.js 20+` · `Multilingual` · `Local` · `v0.3.0`
+`Codex plugin` · `Node.js 20+` · `Multilingual` · `Local` · `v0.4.0`
 
 </div>
 
 # Send the task. Skip the noise.
 
-LIFE reduces input tokens before one agent hands work to another. It filters evidence, folds repeated lines and shortens familiar instructions. It runs locally without an API key, a model call or a runtime tokenizer.
+LIFE reduces input tokens before one agent hands work to another. It filters evidence, folds repeated lines and shortens familiar instructions. The Node plugin runs locally without an API key, a model call or a runtime tokenizer.
 
 | 108 → 44 tokens | 1,220 active rules | 3,972 Unicode entries |
 | :--- | :--- | :--- |
@@ -29,7 +29,37 @@ On PowerShell 7, use `Get-Content -Raw -Encoding utf8 examples/demo.txt | node p
 
 **Open [index.html](index.html) from your local copy** to try 18 examples, adjust the byte budget and explore the rules offline.
 
-### What changed in 0.3
+### General prompts in 0.4
+
+**10.28% fewer input tokens on a single batch of 3,031 Dolly requests**, including JSON and a shared legend. Splitting the same data into groups of 250 saved 2.91%. Groups of 50 saved nothing. [Measurements and limitations](BENCHMARK.md#general-prompts) · [Batch results](shared.json)
+
+| Mode | Use it for | Trade-off |
+|---|---|---|
+| Default | Independent handoffs | No shared dictionary required |
+| `--brief` | Verbose English, French and Spanish requests | Heuristic rewriting can change nuance |
+| `--exact` | Repeated passages in plain text | Expands to the exact input. Rejects selectors |
+| Shared v1 | Large batches sent to a compatible peer | Both sides must understand the legend |
+
+```sh
+echo 'Could you please give me a list of 4 museums except A?' | node plugins/life/life.js --brief
+node plugins/life/life.js --exact < test/reuse.txt | node plugins/life/life.js --expand
+```
+
+Set either `LIFE_BRIEF=1` or `LIFE_EXACT=1` for the hook. Exact mode checks the complete text including line endings, uses a byte heuristic and refuses over-budget results. It does not interpret data filters. The [offline demo](index.html) includes both modes.
+
+#### Shared v1
+
+The separate batch tool reads a JSON array of task strings. Keep unrelated users and permissions separate. The optional Python selector needs [tiktoken](tools/requirements.txt) and a cached o200k_base encoding for offline use. It compares complete envelopes locally and keeps the original messages when compression would cost more.
+
+```sh
+python -m pip install -r tools/requirements.txt
+python tools/batch.py < test/prose.json > batch.json
+node plugins/life/shared.cjs restore < batch.json
+```
+
+For a preconfigured peer, `node plugins/life/shared.cjs legend` prints the frozen key. Use `pack` and `unpack` on individual UTF-8 streams with this same version. Both are local and tokenizer-free. The shared codebook is separate from the hook and from LIFE filter notation. Never send these symbols to a fresh agent without the matching legend. Expanding everything before model input eliminates the token savings. Decoding correctness does not guarantee that a model can follow the compressed requests directly.
+
+### Selecting evidence
 
 LIFE can now select whole Git hunks, show numbered excerpts around a failure and project JSON fields before an agent reads the input. It also recognizes instructions inside numbered lists and Markdown checklists.
 

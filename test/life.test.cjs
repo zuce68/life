@@ -1,5 +1,6 @@
 'use strict';
 require('./coverage.cjs');
+require('./compression.cjs');
 require('./diff.cjs');
 require('./selection.cjs');
 const {test} = require('node:test');

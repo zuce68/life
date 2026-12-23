@@ -67,6 +67,23 @@ const LIFE = (() => {
     return [...found].join('') || '💬';
   }
 
+  const exactCodec = typeof require==='function' ? require('./exact.js') : LifeExact;
+  const en = typeof require==='function' ? require('./english.js') : english;
+  const latin = typeof require==='function' ? require('./romance.js') : romance;
+
+  function shorten(line) {
+    if (/^(?: {4}|\t)|\x60|https?:|[<>"“”]|\b(?:verbatim|literally|exact wording|mot pour mot|literalmente)\b/iu.test(line)) return line;
+    const mark = line.match(/^ {0,3}(?:(?:[-*+]|\d{1,9}[.)]) +(?:\[[ xX]\] +)?)?/)[0];
+    const body = line.slice(mark.length);
+    if (!/^\p{L}|^¿/u.test(body)) return line;
+    const task = body.replace(/^(?:(?:could|can|would) you (?:please )?|(?:please )?i(?: would like|'d like| want) you to |please )(?=(?:explain|list|provide|give|summarize|describe|compare|classify|tell|identify|outline|suggest|recommend|write|translate|extract|show|calculate|create|name|generate|analyze|rank|draft|find) )/i,'');
+    const local=latin(task);
+    const short=local===task ? en(task) : local;
+    if (short!==body) return mark+short;
+    if (/^(?:For all intents and purposes|How do you|What are the)\b/i.test(body)) return line;
+    return compact(line);
+  }
+
   function compact(line) {
     // Keep quotes, code, Markdown markers and checklist state out of the match.
     const mark = line.match(/^ {0,3}(?:(?:[-*+]|\d{1,9}[.)]) +(?:\[[ xX]\] +)?)?/)[0];
@@ -130,11 +147,18 @@ const LIFE = (() => {
     return size(value)<size(minified) ? value : minified;
   }
 
-  function convert(input, {universal=false, maxBytes=limit}={}) {
+  function convert(input, {universal=false, brief=false, exact=false, maxBytes=limit}={}) {
     if (!Number.isInteger(maxBytes) || maxBytes<1 || maxBytes>limit)
       fail('Budget must be an integer from 1 to 2048 bytes.');
     if (typeof input !== 'string' || !input.trim()) fail('Provide a non-empty text message.');
     if (size(input) > 4 * 1024 * 1024) fail('Input exceeds 4 MiB. Filter at the source.');
+    if (exact) {
+      if (brief || universal || /^(?:📦|≡ |(?:[∀∃¬Δ±§⊂]|data|données|include|exclude|require|inclure|exclure|exiger)\s*[:：])/imu.test(input))
+        fail('Exact mode accepts plain text only. Do not mix with filters or other modes.');
+      const message=exactCodec.pack(input);
+      if (size(message)>maxBytes) fail('Exact message exceeds the budget.');
+      return {message,readable:input,kept:0,rows:0,bytes:size(message),inputBytes:size(input),maxBytes,rewrites:0};
+    }
     const lines = input.split(/\r?\n/);
     const filters = {all: [], any: [], none: [], diff: []};
     let radius = null, ranges = null, columns = null;
@@ -193,7 +217,7 @@ const LIFE = (() => {
         filters[rules.get(name)].push(term);
       } else {
         readable.push(line);
-        prompt.push(universal ? line : compact(line));
+        prompt.push(universal ? line : brief ? shorten(line) : compact(line));
       }
     }
     if (!prompt.join('').trim()) fail('Missing task.');
@@ -287,7 +311,7 @@ const LIFE = (() => {
       bytes:size(message), inputBytes:size(input), maxBytes,
       rewrites:prompt.filter((line,i)=>line!==readable[i]).length};
   }
-  return {convert, limit, symbols, emoji};
+  return {convert, expand:exactCodec.expand, limit, symbols, emoji};
 })();
 
 if (typeof module !== 'undefined') {
@@ -295,24 +319,32 @@ if (typeof module !== 'undefined') {
   if (require.main === module) {
     try {
       const headers = process.argv.slice(2);
-      let universal=false, report=false, maxBytes=LIFE.limit;
+      let universal=false, brief=false, exact=false, expand=false, report=false, maxBytes=LIFE.limit;
       while (headers[0]?.startsWith('--')) {
         const flag = headers.shift();
         if (flag==='--') break;
         if (flag==='--help') {
-          console.log('life.js [--universal] [--report] [--max-bytes N] [task selector ...]\nRead UTF-8 stdin. Selectors: ∀: required, ∃: any, ¬: exclude, ±: radius, §: 1,3-5, Δ: diff term, ⊂: ["field"].');
+          console.log('life.js [--universal|--brief|--exact|--expand] [--report] [--max-bytes N] [task selector ...]\nRead UTF-8 stdin. Selectors: ∀: required, ∃: any, ¬: exclude, ±: radius, §: 1,3-5, Δ: diff term, ⊂: ["field"].');
           process.exit(0);
         }
-        if (flag==='--universal') universal=true;
+        if (flag==='--brief') brief=true;
+        else if (flag==='--exact') exact=true;
+        else if (flag==='--expand') expand=true;
+        else if (flag==='--universal') universal=true;
         else if (flag==='--report') report=true;
         else if (flag==='--max-bytes') maxBytes=Number(headers.shift());
         else throw new Error('Unsupported option. Use --help.');
       }
       const input = require('node:fs').readFileSync(0,'utf8');
-      const prompt = headers.length ? [...headers, '📦', input].join('\n') : input;
-      const {message, readable, ...metrics} = LIFE.convert(prompt,{universal,maxBytes});
-      if (report) console.error(JSON.stringify(metrics));
-      process.stdout.write(message);
+      if (expand) {
+        if (headers.length || exact || brief || universal || report) throw Error('Use --expand alone.');
+        process.stdout.write(LIFE.expand(input));
+      } else {
+        const prompt = headers.length ? [...headers, '📦', input].join('\n') : input;
+        const {message, readable, ...metrics} = LIFE.convert(prompt,{universal,brief,exact,maxBytes});
+        if (report) console.error(JSON.stringify(metrics));
+        process.stdout.write(message);
+      }
     } catch (error) {
       console.error('LIFE:', error.message);
       process.exitCode = 2;

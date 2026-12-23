@@ -1,0 +1,82 @@
+{
+  "dolly": {
+    "default": {
+      "n": 3031,
+      "before": 46172,
+      "after": 45201,
+      "smaller": 409,
+      "larger": 0,
+      "anchor_changes": 0
+    },
+    "brief": {
+      "n": 3031,
+      "before": 46172,
+      "after": 44891,
+      "smaller": 558,
+      "larger": 3,
+      "anchor_changes": 0
+    }
+  },
+  "dolly_after_5000": {
+    "default": {
+      "n": 1990,
+      "before": 30239,
+      "after": 29569,
+      "smaller": 281,
+      "larger": 0,
+      "anchor_changes": 0
+    },
+    "brief": {
+      "n": 1990,
+      "before": 30239,
+      "after": 29412,
+      "smaller": 362,
+      "larger": 2,
+      "anchor_changes": 0
+    }
+  },
+  "volt": {
+    "default": {
+      "n": 145,
+      "before": 1802,
+      "after": 1748,
+      "smaller": 54,
+      "larger": 0,
+      "anchor_changes": 0
+    },
+    "brief": {
+      "n": 145,
+      "before": 1802,
+      "after": 1748,
+      "smaller": 54,
+      "larger": 0,
+      "anchor_changes": 0
+    }
+  },
+  "authored": {
+    "default": {
+      "n": 18,
+      "before": 228,
+      "after": 228,
+      "smaller": 0,
+      "larger": 0,
+      "anchor_changes": 0
+    },
+    "brief": {
+      "n": 18,
+      "before": 228,
+      "after": 187,
+      "smaller": 10,
+      "larger": 0,
+      "anchor_changes": 0
+    }
+  },
+  "reuse": {
+    "n": 1,
+    "before": 87,
+    "after": 56,
+    "smaller": 1,
+    "larger": 0,
+    "anchor_changes": null
+  }
+}

@@ -1,0 +1,6 @@
+Compare the four proposals.
+Paris: report the monthly cost including local taxes, the earliest available date and any cancellation fees.
+Lyon: report the monthly cost including local taxes, the earliest available date and any cancellation fees.
+Madrid: report the monthly cost including local taxes, the earliest available date and any cancellation fees.
+Berlin: report the monthly cost including local taxes, the earliest available date and any cancellation fees.
+Never infer missing values.

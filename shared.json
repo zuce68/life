@@ -1,0 +1,59 @@
+{
+  "entries": 128,
+  "encoding": "o200k_base",
+  "legend": 804,
+  "dolly": {
+    "n": 3031,
+    "before": 46172,
+    "after": 40361,
+    "with_legend": 41165,
+    "with_subset": 41116,
+    "shorter": 2471,
+    "longer": 0,
+    "restored": 3031,
+    "batches": {
+      "50": {
+        "original": 49092,
+        "selected": 49092,
+        "compressed": 0,
+        "total": 61
+      },
+      "250": {
+        "original": 48894,
+        "selected": 47469,
+        "compressed": 12,
+        "total": 13
+      },
+      "3031": {
+        "original": 48846,
+        "selected": 43827,
+        "compressed": 1,
+        "total": 1
+      }
+    }
+  },
+  "volt": {
+    "n": 145,
+    "before": 1802,
+    "after": 1662,
+    "with_legend": 2466,
+    "with_subset": 1727,
+    "shorter": 56,
+    "longer": 0,
+    "restored": 145,
+    "batches": {
+      "50": {
+        "original": 1932,
+        "selected": 1928,
+        "compressed": 2,
+        "total": 3
+      },
+      "145": {
+        "original": 1924,
+        "selected": 1839,
+        "compressed": 1,
+        "total": 1
+      }
+    }
+  }
+}

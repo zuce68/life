@@ -51,7 +51,7 @@ test('Dense keeps data filtering separate from rewriting',()=>{
 });
 test('Dense examples retain the selected instructions and stay in budget',()=>{
   for(const name of ['dense-code','dense-fr','dense-es','dense-general']){
-    const raw=fs.readFileSync(__dirname+'/../examples/'+name+'.txt','utf8').trimEnd();
+    const raw=fs.readFileSync(__dirname+'/../examples/'+name+'.txt','utf8').replace(/\r\n/g,'\n').trimEnd();
     const packet=convert(raw,{dense:true});
     assert.equal(packet.readable,raw);
     assert.ok(packet.message.length<raw.length);

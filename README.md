@@ -4,7 +4,7 @@
 
 **[Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Translation](#translation) · [Stars](#stars)**
 
-`Codex plugin` · `Node.js 20+` · `Multilingual` · `Local` · `v0.4.0`
+`Codex plugin` · `Node.js 20+` · `Multilingual` · `Local` · `v0.5.0`
 
 </div>
 
@@ -12,11 +12,64 @@
 
 LIFE reduces input tokens before one agent hands work to another. It filters evidence, folds repeated lines and shortens familiar instructions. The Node plugin runs locally without an API key, a model call or a runtime tokenizer.
 
-| 108 → 44 tokens | 1,220 active rules | 3,972 Unicode entries |
+| 108 → 44 tokens | 2,104 Dense rules | 3,972 Unicode entries |
 | :--- | :--- | :--- |
-| [Filtered example](examples/demo.txt) | [Costs and frequencies](stats.json) | [Emoji vocabulary](plugins/life/emoji.js) |
+| [Filtered example](examples/demo.txt) | [Measured rule catalog](dense.json) | [Emoji vocabulary](plugins/life/emoji.js) |
 
 ## Try it
+
+### Dense Unicode in 0.5
+
+LIFE adds 896 eligible source phrases that were absent from the previous prefix
+catalog. The new mode uses measured Unicode and technical shorthand for code
+review, Git, debugging, tests, APIs, databases, CI, deployment, refactoring and
+cross-language instructions. It also retains compatible previous rules.
+
+```text
+Identify the underlying root cause of failures in `parseDate`.
+Do not modify any files.
+Do not introduce any new dependencies.
+Run the existing tests before making any changes.
+Include the file path and line number for each finding.
+Return your answer in JSON format only.
+```
+
+```sh
+node plugins/life/life.js --dense < examples/dense-code.txt
+```
+
+The compact message uses `¬` for prohibitions, `∀` for all, `Δ` for changes,
+`∅` for none, arrows for direction and familiar mathematical comparisons.
+Paths, code, identifiers, quoted literals, numbers and fenced code remain
+protected. The original task is available from the readable journal view.
+
+![Dense token counts](assets/dense.svg)
+
+| Code-oriented evaluation | Original | Classic | Dense |
+| :--- | ---: | ---: | ---: |
+| 12 existing coding requests | 328 | 293 | 287 |
+| 24 authored multilingual coding requests | 618 | 611 | 524 |
+| English handoff example | 53 | 39 | 34 |
+| French handoff example | 47 | 46 | 33 |
+| Spanish handoff example | 44 | 44 | 32 |
+
+Dense is the default for agent handoffs through the 0.5 hook. Use
+`LIFE_DENSE=0` for the Classic hook or `--dense` to select Dense on the CLI.
+`LIFE_UNIVERSAL=1`, `LIFE_BRIEF=1` and `LIFE_EXACT=1` select their respective
+modes. Configure only one mode at a time.
+
+The local optional Python selector compares actual token counts between Dense
+and structure-only candidates with identical selected evidence.
+
+```sh
+python -m pip install -r tools/requirements.txt
+python tools/dense.py --choose < examples/dense-code.txt
+```
+
+The rule catalog is built with o200k_base cost probes. The Node hook needs no
+runtime tokenizer. Dense uses heuristic prose substitutions. It cannot certify
+semantic equivalence across all inputs. For exact text, use Exact mode. See
+[benchmark details](BENCHMARK.md#dense-unicode) for public-corpus results.
 
 ```sh
 git clone https://github.com/zuce68/life.git
@@ -27,7 +80,7 @@ node plugins/life/life.js < examples/demo.txt
 
 On PowerShell 7, use `Get-Content -Raw -Encoding utf8 examples/demo.txt | node plugins/life/life.js` for the last command.
 
-**Open [index.html](index.html) from your local copy** to try 18 examples, adjust the byte budget and explore the rules offline.
+**Open [index.html](index.html) from your local copy** to try 22 examples, adjust the byte budget and explore the rules offline.
 
 ### General prompts in 0.4
 
@@ -35,7 +88,7 @@ On PowerShell 7, use `Get-Content -Raw -Encoding utf8 examples/demo.txt | node p
 
 | Mode | Use it for | Trade-off |
 |---|---|---|
-| Default | Independent handoffs | No shared dictionary required |
+| Classic | Independent handoffs | No shared dictionary required |
 | `--brief` | Verbose English, French and Spanish requests | Heuristic rewriting can change nuance |
 | `--exact` | Repeated passages in plain text | Expands to the exact input. Rejects selectors |
 | Shared v1 | Large batches sent to a compatible peer | Both sides must understand the legend |
@@ -163,7 +216,7 @@ Use diff mode alone. Binary, malformed and unsupported diffs fail. JSON mode req
 
 LIFE keeps `東京 503 /api` and `თბილისი 503 /api`. No translation or language detector is needed.
 
-Set `LIFE_UNIVERSAL=1` in the Codex environment or pass `--universal` to the CLI to use only structural operations. This works on Unicode text in any language. The default adds curated prefixes, including English, French and Spanish commands and logic expressions across 13 languages. LIFE also tries lowercase initials and optional English “please” before recognized prefixes. The emoji index uses English and French names.
+Set `LIFE_UNIVERSAL=1` in the Codex environment or pass `--universal` to the CLI to use only structural operations. This works on Unicode text in any language. Dense adds measured phrase substitutions and covers many developer tasks in English, French, Spanish and German. The existing Classic catalog also covers logic expressions across 13 languages. The emoji index uses English and French names.
 
 The hook denies unsupported attachments, empty selections and messages over 2,048 UTF-8 bytes after compaction. This is a byte ceiling, not an exact token budget. Scope the task more narrowly if a request is denied. Fence code and literal excerpts to keep their contents out of the rewriting rules. LIFE cannot detect every secret, misleading instruction or change of meaning.
 

@@ -5,12 +5,13 @@ const fs=require('node:fs');
 const {convert,expand}=require('../plugins/life/life.js');
 const shared=require('../plugins/life/shared.cjs');
 const table=require('../plugins/life/v1.json');
-test('classic browser scripts support Brief and Exact',()=>{
+test('classic browser scripts support Brief, Dense and Exact',()=>{
   const vm=require('node:vm');
   const ctx=vm.createContext({TextEncoder});
-  for(const name of ['emoji','library','diff','exact','english','romance','life'])
+  for(const name of ['emoji','library','diff','exact','english','romance','dense-rules','dense','life'])
     vm.runInContext(fs.readFileSync(__dirname+'/../plugins/life/'+name+'.js','utf8'),ctx);
   assert.equal(vm.runInContext("LIFE.convert('Please give me a list of animals',{brief:true}).message",ctx),'List animals');
+  assert.match(vm.runInContext("LIFE.convert('Do not modify any files',{dense:true}).message",ctx),/¬|No /u);
   ctx.example=example;
   assert.equal(vm.runInContext('LIFE.expand(LIFE.convert(example,{exact:true}).message)',ctx),example);
 });

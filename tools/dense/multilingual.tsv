@@ -1,0 +1,319 @@
+lance ∀ tests	exécute tous les tests	lance tous les tests
+∀ tests passent	tous les tests passent
+test échoue	le test échoue
+tests échouent	les tests échouent
+réussir ∀ tests	faire passer tous les tests
+régression possible	une éventuelle régression
+tests unitaires	tests au niveau unitaire
+test intégration	test d'intégration
+tests intégration	tests d'intégration
+test régression	test de non-régression
+repro bug	reproduction du bug
+repro erreur	reproduction de l'erreur
+étapes repro	étapes de reproduction
+comport. attendu	comportement attendu
+comport. réel observé	comportement effectivement observé
+cause racine	cause à l'origine du problème
+analyse cause	analyse de la cause du problème
+message erreur	message d'erreur
+gestion erreurs	gestion des erreurs
+pile d'appels	pile des appels de fonctions
+cas limites	cas aux limites
+cas très spécifiques	cas particulièrement spécifiques
+valeur défaut	valeur par défaut
+valeurs défaut	valeurs par défaut
+Δ API	changement de l'API
+Δ schéma	changement du schéma
+Δ config	modification de la configuration
+Δ code	modification du code
+Δ nécessaires	modifications nécessaires
+Δ existants	modifications déjà apportées
+Δ non validés	modifications non validées
+liste Δ	liste des modifications
+¬ modifier l'API	ne modifie pas l'API
+¬ modifier la config	ne modifie pas la configuration
+¬ toucher aux fichiers	ne touche pas aux fichiers
+¬ ajouter dépendances	ne pas ajouter de dépendances
+¬ utiliser dépendances externes	sans utiliser de dépendances externes
+compat. ascendante	compatibilité ascendante
+compat. descendante	compatibilité descendante
+API publique	interface de programmation publique
+code existant	base de code existante
+réf. existantes	références existantes
+réutiliser code existant	réutiliser le code existant
+factoriser code	mettre le code en commun
+supprimer doublons	supprimer le code dupliqué
+fonction auxiliaire	fonction utilitaire auxiliaire
+dépendances inutilisées	dépendances qui ne sont pas utilisées
+code mort	code qui n'est jamais exécuté
+variables inutilisées	variables qui ne sont pas utilisées
+vérif. statique types	vérification statique des types
+analyse statique	analyse statique du code
+revue code	revue de code
+revue PR	revue de la pull request
+revue Δ	examen des modifications
+fichiers liés au problème	fichiers qui sont liés au problème
+racine dépôt	racine du dépôt
+branche courante	branche actuellement active
+branche cible	branche de destination
+branche source	branche d'origine
+commit précédent	commit qui précède
+dernier commit	commit le plus récent
+historique commits	historique des commits
+conflit merge	conflit de fusion
+résoudre conflits	résoudre les conflits de fusion
+dépôt distant	dépôt à distance
+état repo	état actuel du dépôt
+répertoire travail	répertoire de travail
+nouveau fichier de config	nouveau fichier de configuration
+variables env	variables d'environnement
+variable env	variable d'environnement
+config locale	configuration locale
+env production	environnement de production
+env développement	environnement de développement
+env test	environnement de test
+perfs exécution	performances d'exécution
+latence élevée	temps de latence élevé
+fuite mémoire	fuite de mémoire
+conso mémoire	consommation de mémoire
+conditions accès concurrent	conditions d'accès concurrent
+accès concurrents	accès en concurrence
+verrou exclusif	verrouillage exclusif
+ordre exécution	ordre d'exécution
+requête réseau	requête envoyée sur le réseau
+réponse serveur	réponse envoyée par le serveur
+valider entrée	valider les données d'entrée
+format sortie	format des données de sortie
+doc technique	documentation technique
+doc utilisateur	documentation destinée aux utilisateurs
+docs existantes	documentation déjà existante
+∀ fichiers	tous les fichiers
+∅ changements	aucune modification	aucun changement
+∅ dépendances externes	aucune dépendance externe
+∅ nouvelle dépendance	aucune nouvelle dépendance
+∅ accès réseau	aucun accès au réseau
+si possible sans Δ	si possible sans rien modifier
+sans Δ comportement existant	sans changer le comportement existant
+¬ créer nouveaux fichiers	ne crée pas de nouveaux fichiers
+¬ demander de confirmation	ne demande pas de confirmation
+¬ toucher au reste	ne touche à rien d'autre
+seulement dans ce fichier	uniquement dans ce fichier
+vérifie ∀ tests passent	vérifie que tous les tests passent
+build local	compilation en local
+build échoue	la compilation échoue
+minimum de Δ	le moins de modifications possible
+code maintenable	code facile à maintenir
+correctif minimal	correctif de taille minimale
+résumé Δ	résumé des modifications
+explique cause du problème	explique la cause du problème
+préserve API publique	préserve l'interface publique de programmation
+¬ changement fonctionnel	sans changement fonctionnel
+tests unitarios	pruebas de unidad
+tests integración	pruebas de integración
+tests regresión	pruebas de regresión
+ejecuta ∀ tests	ejecuta todas las pruebas
+pasan ∀ tests	todas las pruebas pasan
+test falla	la prueba falla
+tests fallan	las pruebas fallan
+hacer pasar ∀ tests	hacer que todas las pruebas pasen
+repro bug	reproducción del error
+pasos repro	pasos para reproducir el error
+comport. esperado	comportamiento esperado
+comport. observado en práctica	comportamiento observado en la práctica
+causa raíz	causa subyacente del problema
+análisis causa	análisis de la causa del problema
+mensaje error	mensaje de error
+gestión errores	gestión de errores	manejo de errores
+pila llamadas	pila de llamadas
+casos límite	casos en los límites
+valor predet.	valor predeterminado	valor por defecto
+valores predet.	valores predeterminados	valores por defecto
+Δ API	cambio de la API
+Δ esquema	cambio en el esquema
+Δ config	cambio de configuración
+Δ código	cambio en el código
+Δ necesarios	cambios que son necesarios
+Δ previos	cambios realizados previamente
+Δ sin commit	cambios sin confirmar en el repositorio
+lista Δ	lista de cambios
+¬ modificar la API	no modifiques la API
+¬ modificar la config	no modifiques la configuración
+¬ tocar los archivos	no toques los archivos
+¬ añadir dependencias	no añadas dependencias	no agregues dependencias
+¬ usar dependencias externas	sin usar dependencias externas
+compat. versiones anteriores	compatibilidad con versiones anteriores
+compat. versiones futuras	compatibilidad con versiones futuras
+API pública	interfaz pública de programación
+código existente	base de código existente
+reusar código existente	reutilizar el código existente
+factorizar código	poner el código en común
+eliminar duplicados	eliminar el código duplicado
+función auxiliar	función de utilidad auxiliar
+dependencias sin uso	dependencias que no se utilizan
+código muerto	código que nunca se ejecuta
+variables sin uso	variables que no se utilizan
+comprobación tipos	comprobación de tipos
+análisis estático	análisis estático del código
+revisión código	revisión del código	revisión de código
+revisión PR	revisión de la solicitud de incorporación de cambios
+revisión Δ	revisión de los cambios
+archivos implicados en el bug	archivos implicados en el error de software
+raíz repo	directorio raíz del repositorio
+rama actual	rama activa actualmente
+rama destino	rama de destino
+rama origen	rama de origen
+commit anterior	confirmación anterior en el repositorio
+último commit	confirmación más reciente en el repositorio
+historial commits	historial de confirmaciones
+conflicto merge	conflicto de fusión
+resolver conflictos	resolver los conflictos de fusión
+repo remoto	repositorio remoto
+estado repo	estado actual del repositorio
+dir. trabajo	directorio de trabajo
+archivo config	archivo de configuración
+archivos config	archivos de configuración
+variables entorno	variables de entorno
+variable entorno	variable de entorno
+config local	configuración local
+config predet.	configuración predeterminada
+entorno prod	entorno de producción
+entorno dev	entorno de desarrollo
+entorno test	entorno de pruebas
+rendimiento ejecución	rendimiento durante la ejecución
+latencia alta	latencia elevada
+fuga memoria	fuga de memoria
+consumo memoria	consumo de memoria
+acceso concurrente	acceso en concurrencia
+bloqueo exclusivo	bloqueo de acceso exclusivo
+orden ejecución	orden de ejecución
+petición HTTP	petición mediante HTTP
+respuesta servidor	respuesta del servidor
+validar entrada	validar los datos de entrada
+formato salida	formato de los datos de salida
+doc técnica	documentación técnica
+doc usuario	documentación de usuario
+docs existentes	documentación que ya existe
+∀ archivos	todos los archivos
+∅ cambios	ningún cambio	ninguna modificación
+∅ deps externas	ninguna dependencia externa
+∅ nuevas deps	ninguna dependencia nueva
+∅ acceso red	ningún acceso a la red
+sin Δ comportamiento existente	sin cambiar el comportamiento existente
+¬ crear archivos nuevos	no crees archivos nuevos
+¬ pedir confirmación	no pidas confirmación
+¬ tocar nada más	no toques nada más
+solo en este archivo	solamente en este archivo
+verifica ∀ tests pasan	verifica que pasen todas las pruebas
+build local	compilación en el entorno local
+build falla	la compilación falla
+mínimo de Δ	la menor cantidad posible de cambios
+código mantenible	código fácil de mantener
+parche mínimo	parche de tamaño mínimo
+resumen Δ	resumen de los cambios
+explica causa del error	explica la causa del error
+preserva API pública	preserva la interfaz pública de programación
+¬ cambio funcional	sin cambio funcional
+Unit-Tests	Tests einzelner Codeeinheiten
+Integrationstests	Tests auf Integrationsebene
+Regressionstests	Tests auf Regressionen
+∀ Tests ausführen	führe alle Tests aus
+∀ Tests bestanden	alle Tests sind bestanden
+Test schlägt fehl	der Test schlägt fehl
+Tests schlagen fehl	die Tests schlagen fehl
+∀ Tests bestehen lassen	sämtliche Tests bestehen lassen
+Bug-Repro	Reproduktion des Fehlers
+Repro-Schritte	Schritte zur Reproduktion des Fehlers
+erwartetes Verhalten	Verhalten, das erwartet wird
+beobachtetes Verhalten	Verhalten, das tatsächlich beobachtet wurde
+Fehlerursache	Ursache des Fehlers
+Ursachenanalyse	Analyse der Fehlerursache
+Fehlermeldung	Meldung des Fehlers
+Fehlerbehandlung	Behandlung von Fehlern
+Aufrufstack	Stapel der Funktionsaufrufe
+Grenzfälle	Fälle an den Grenzen
+Standardwert	standardmäßig verwendeter Wert
+Standardwerte	standardmäßig verwendete Werte
+Δ API	Änderung der API
+Δ Schema	Änderung des Schemas
+Δ Konfig	Änderung der Konfiguration
+Δ Code	Änderung am Quellcode
+nötige Δ	notwendige Änderungen
+bisherige Δ	bereits vorgenommene Änderungen
+ungespeicherte Δ	nicht gespeicherte Änderungen
+Liste Δ	Liste der Änderungen
+API ¬ ändern	ändere die API nicht
+Konfig ¬ ändern	ändere die Konfiguration nicht
+die Dateien ¬ anfassen	fasse die Dateien nicht an
+¬ neue Abhängigkeiten	füge keine neuen Abhängigkeiten hinzu
+¬ externe Abhängigkeiten verwenden	ohne externe Abhängigkeiten zu verwenden
+Abwärtskompatibilität	Kompatibilität mit älteren Versionen
+Vorwärtskompatibilität	Kompatibilität mit zukünftigen Versionen
+öffentliche API	öffentlich zugängliche Programmierschnittstelle
+vorhandener Code	bereits vorhandener Quellcode
+vorh. Code wiederverwenden	vorhandenen Code wiederverwenden
+Duplikate entfernen	duplizierten Code entfernen
+Hilfsfunktion	unterstützende Hilfsfunktion
+ungenutzte Abhängigkeiten	Abhängigkeiten, die nicht verwendet werden
+toter Code	Code, der nie ausgeführt wird
+ungenutzte Variablen	Variablen, die nicht verwendet werden
+statische Typprüfung	statische Überprüfung der Typen
+statische Analyse	statische Analyse des Quellcodes
+Code-Review	Review des Quellcodes
+PR-Review	Überprüfung des Pull Requests
+Δ prüfen	Änderungen überprüfen
+betroffene Dateien	Dateien, die betroffen sind
+Repo-Wurzel	Stammverzeichnis des Repositorys	Stammverzeichnis des Repositories
+aktiver Branch	der momentan ausgecheckte Branch
+Zielbranch	Branch, in den gemergt wird
+Quellbranch	Branch, aus dem gemergt wird
+voriger Commit	vorheriger Commit
+letzter Commit	zuletzt erstellter Commit
+Commit-Verlauf	Verlauf der Commits
+Merge-Konflikt	Konflikt bei der Zusammenführung
+Merge-Konflikte lösen	Konflikte bei der Zusammenführung lösen
+Remote-Repo	entferntes Repository
+Repo-Status	aktueller Zustand des Repositorys
+Arbeitsverzeichnis	Verzeichnis, in dem gearbeitet wird
+Konfigdatei	Konfigurationsdatei
+Konfigdateien	Konfigurationsdateien
+Env-Variablen	Variablen der Umgebung
+Env-Variable	Variable der Umgebung
+lokale Konfig	lokale Konfiguration
+Standardkonfig	Standardkonfiguration
+Prod-Umgebung	Produktionsumgebung
+Dev-Umgebung	Entwicklungsumgebung
+Testumgebung	Umgebung für Tests
+Ausführungszeit	benötigte Ausführungszeit
+hohe Latenz	hohe Verzögerung bei der Antwort
+Speicherleck	Verlust von nicht freigegebenem Speicher
+Speicherbedarf	benötigte Menge an Speicher
+simultaner Zugriff	gleichzeitiger Zugriff
+Exklusivsperre	exklusive Sperre
+Ausführungsreihenfolge	Reihenfolge der Ausführung
+HTTP-Anfrage	Anfrage über HTTP
+Serverantwort	Antwort des Servers
+Eingaben validieren	die Eingabedaten validieren
+Ausgabeformat	Format der Ausgabedaten
+techn. Doku	technische Dokumentation
+Nutzerdoku	Benutzerdokumentation
+vorhandene Doku	bereits vorhandene Dokumentation
+∀ Dateien	alle Dateien
+∅ Änderungen	keine Änderungen
+∅ externe Abhängigkeiten	keine externen Abhängigkeiten
+∅ neue Abhängigkeiten	keine neuen Abhängigkeiten
+∅ Netzzugriff	kein Zugriff auf das Netzwerk
+ohne Δ bestehendes Verhalten	ohne das bestehende Verhalten zu ändern
+¬ neue Dateien erstellen	erstelle keine neuen Dateien
+¬ Bestätigung anfordern	fordere keine Bestätigung an
+Rest ¬ anfassen	fasse sonst nichts an
+nur in dieser Datei	ausschließlich in dieser Datei
+prüfe ∀ Tests bestanden	prüfe, ob alle Tests erfolgreich sind
+lokaler Build	Build in der lokalen Umgebung
+Build fehlgeschlagen	der Build ist fehlgeschlagen
+möglichst wenige Δ	so wenige Änderungen wie möglich
+wartbarer Code	Code, der sich leicht warten lässt
+minimaler Fix	Fehlerbehebung mit minimalem Umfang
+Δ-Zusammenfassung	Zusammenfassung der Änderungen
+Fehlerursache erklären	die Ursache des Fehlers erklären
+öffentliche API erhalten	öffentliche Programmierschnittstelle erhalten
+¬ funktionale Änderung	keine Änderung der Funktionalität

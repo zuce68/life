@@ -1,0 +1,5 @@
+Identifica la causa raíz del error en `parseDate`.
+No modifiques ningún archivo.
+No introduzcas nuevas dependencias.
+Ejecuta todas las pruebas unitarias.
+Devuelve la respuesta únicamente en formato JSON.

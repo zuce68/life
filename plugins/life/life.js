@@ -70,6 +70,7 @@ const LIFE = (() => {
   const exactCodec = typeof require==='function' ? require('./exact.js') : LifeExact;
   const en = typeof require==='function' ? require('./english.js') : english;
   const latin = typeof require==='function' ? require('./romance.js') : romance;
+  const denseCodec = typeof require==='function' ? require('./dense.js') : LIFE_DENSE;
 
   function shorten(line) {
     if (/^(?: {4}|\t)|\x60|https?:|[<>"“”]|\b(?:verbatim|literally|exact wording|mot pour mot|literalmente)\b/iu.test(line)) return line;
@@ -147,11 +148,13 @@ const LIFE = (() => {
     return size(value)<size(minified) ? value : minified;
   }
 
-  function convert(input, {universal=false, brief=false, exact=false, maxBytes=limit}={}) {
+  function convert(input, {universal=false, brief=false, exact=false, dense=false, maxBytes=limit}={}) {
     if (!Number.isInteger(maxBytes) || maxBytes<1 || maxBytes>limit)
       fail('Budget must be an integer from 1 to 2048 bytes.');
     if (typeof input !== 'string' || !input.trim()) fail('Provide a non-empty text message.');
     if (size(input) > 4 * 1024 * 1024) fail('Input exceeds 4 MiB. Filter at the source.');
+    if ([universal,brief,exact,dense].filter(Boolean).length>1)
+      fail('Choose a single compression mode.');
     if (exact) {
       if (brief || universal || /^(?:📦|≡ |(?:[∀∃¬Δ±§⊂]|data|données|include|exclude|require|inclure|exclure|exiger)\s*[:：])/imu.test(input))
         fail('Exact mode accepts plain text only. Do not mix with filters or other modes.');
@@ -217,7 +220,8 @@ const LIFE = (() => {
         filters[rules.get(name)].push(term);
       } else {
         readable.push(line);
-        prompt.push(universal ? line : brief ? shorten(line) : compact(line));
+        if (dense && /^(?: {4}|\t)/u.test(line)) literal.add(prompt.length);
+        prompt.push(universal ? line : dense ? denseCodec.compress(line) : brief ? shorten(line) : compact(line));
       }
     }
     if (!prompt.join('').trim()) fail('Missing task.');
@@ -319,15 +323,16 @@ if (typeof module !== 'undefined') {
   if (require.main === module) {
     try {
       const headers = process.argv.slice(2);
-      let universal=false, brief=false, exact=false, expand=false, report=false, maxBytes=LIFE.limit;
+      let universal=false, brief=false, exact=false, dense=false, expand=false, report=false, maxBytes=LIFE.limit;
       while (headers[0]?.startsWith('--')) {
         const flag = headers.shift();
         if (flag==='--') break;
         if (flag==='--help') {
-          console.log('life.js [--universal|--brief|--exact|--expand] [--report] [--max-bytes N] [task selector ...]\nRead UTF-8 stdin. Selectors: ∀: required, ∃: any, ¬: exclude, ±: radius, §: 1,3-5, Δ: diff term, ⊂: ["field"].');
+          console.log('life.js [--universal|--brief|--dense|--exact|--expand] [--report] [--max-bytes N] [task selector ...]\nRead UTF-8 stdin. Selectors: ∀: required, ∃: any, ¬: exclude, ±: radius, §: 1,3-5, Δ: diff term, ⊂: ["field"].');
           process.exit(0);
         }
         if (flag==='--brief') brief=true;
+        else if (flag==='--dense') dense=true;
         else if (flag==='--exact') exact=true;
         else if (flag==='--expand') expand=true;
         else if (flag==='--universal') universal=true;
@@ -337,11 +342,11 @@ if (typeof module !== 'undefined') {
       }
       const input = require('node:fs').readFileSync(0,'utf8');
       if (expand) {
-        if (headers.length || exact || brief || universal || report) throw Error('Use --expand alone.');
+        if (headers.length || exact || brief || dense || universal || report) throw Error('Use --expand alone.');
         process.stdout.write(LIFE.expand(input));
       } else {
         const prompt = headers.length ? [...headers, '📦', input].join('\n') : input;
-        const {message, readable, ...metrics} = LIFE.convert(prompt,{universal,brief,exact,maxBytes});
+        const {message, readable, ...metrics} = LIFE.convert(prompt,{universal,brief,exact,dense,maxBytes});
         if (report) console.error(JSON.stringify(metrics));
         process.stdout.write(message);
       }

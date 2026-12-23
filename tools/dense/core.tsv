@@ -1,0 +1,88 @@
+CM?	Query context manager for	Query the context manager for	Request context from the context manager about
+Goal:	Your task is to	The goal of this task is to	The objective of this task is to
+Constraints:	Mandatory constraints:	Constraints to respect:	The following constraints must be respected:
+Output:	Expected output:	Required output:	The expected result is:
+Review PR	Review this pull request	Review the following pull request
+Diff only	Return only the diff	Return only the code diff	Provide the diff only
+JSON only.	Return your answer in JSON format only.	Return your response in JSON format only.	Respond only in JSON format.
+¬ file edits	Do not edit any files	Do not modify any files	Do not make any changes to files	Make no changes to any files
+¬ edit	Do not make any changes to	Do not make modifications to
+¬ new deps	Do not introduce any new dependencies	Do not add any new dependencies
+¬ install new deps	Do not install any new dependencies
+¬ network	Do not use the network	Do not make any network requests
+¬ commits	Do not create any commits	Do not make any commits
+¬ push	Do not push any changes to the remote	Do not push any changes
+¬ force push	Do not perform a force push	Do not use force push
+¬ breaking changes	Do not introduce breaking changes	Avoid introducing breaking changes
+¬ API Δ	Do not change the public API	Do not modify the public API
+¬ behavior Δ	Do not change the existing behavior	Do not change the current behavior
+¬ schema Δ	Do not make changes to the database schema	Do not modify the database schema
+¬ data deletion	Do not delete any data
+¬ secrets in logs	Do not log any secrets	Do not write secrets to logs
+¬ credentials in logs	Do not log any credentials
+Keep exact wording	Keep the original wording exactly as written
+∀ existing tests pass	Ensure that all existing tests continue to pass	Make sure all existing tests still pass
+∀ tests pass	Ensure that all tests pass	Make sure that all tests pass
+Run tests pre/post Δ	Run the tests before and after the change	Run the test suite before and after the change
+Run existing tests first	Run the existing tests before making any changes
+Run unit tests	Run the unit test suite	Execute the unit test suite
+Run integration tests	Run the integration test suite
+Run E2E tests	Run the end-to-end test suite
+Add unit tests	Write a set of unit tests	Add appropriate unit tests
+Add regression test	Add a test to prevent the regression from recurring	Add a test that reproduces the regression
+Test edge cases	Test the following edge cases	Check the following edge cases
+Tests:	Tests to be executed:	Tests that need to be run:
+Find root cause	Identify the underlying root cause	Investigate and identify the root cause	Determine the root cause
+Find bottleneck	Identify the performance bottleneck
+Find unused code	Identify code that is no longer used
+Repro steps:	Steps to reproduce the issue:	Steps required to reproduce the bug:	Steps necessary to reproduce the problem:
+Actual:	Actual behavior:	Actual result:
+Expected:	Expected behavior:	Expected result:
+Fix bug	Implement a fix for the bug
+Fix crash	Implement a fix for the crash
+Fix race	Resolve the race condition
+Fix leak	Fix the memory leak	Resolve the memory leak
+Refactor	Perform a refactoring of	Refactor the following code
+Δ summary:	Summary of the changes:	Summary of the modifications:
+Git diff	Changes between the Git revisions
+Review Δ	Review the changes made to	Review the code changes in
+Check regressions	Check for any regressions	Look for possible regressions
+Flag API breaks	Identify breaking changes to the API	Flag breaking changes to the public API
+List findings	List the issues you have identified
+Include file:line	Include the file path and line number	Include the filename and line number
+Rank by severity	Order the findings by severity	Sort the findings by severity
+Check backward compat	Verify backward compatibility
+Ensure backward compat	Ensure backward compatibility
+Verify API contract	Verify that the API contract is respected
+Check errors	Verify that errors are handled correctly
+Check null handling	Verify that null values are handled correctly
+Check timeout handling	Verify that timeouts are handled correctly
+Check thread safety	Verify that the implementation is thread safe
+Check overflow	Check whether integer overflow can occur
+Check authz	Verify that authorization is enforced
+Check authn	Verify that authentication is enforced
+Check input validation	Verify that user input is validated
+SQL query:	Structured query language statement:
+DB migration:	Database migration to perform:
+Schema:	Database schema to use:
+API route:	Application programming interface route:
+CI status:	Continuous integration status:
+CI failure:	Continuous integration pipeline failure:
+Config:	Configuration settings to use:
+Env vars:	Environment variables to set:
+Build cmd:	Command to use for building:
+Install cmd:	Command to run for installation:
+Test cmd:	Command to run for testing:
+Version:	Version number to use:
+Runtime:	Runtime environment to use:
+Requirements:	Requirements to be satisfied:
+Dependencies:	Dependencies that need to be installed:
+Explain	Provide an explanation of the following
+Compare	Provide a comparison of the following
+Summarize	Provide a summary of the following
+List	Provide a list of the following
+Steps:	Provide step-by-step instructions:
+Act only if	Perform this action only if
+Ask if uncertain	Ask for clarification if you are uncertain
+Keep exact IDs	Preserve all identifiers exactly as written
+Keep exact numbers	Preserve all numerical values exactly

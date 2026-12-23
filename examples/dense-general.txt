@@ -1,0 +1,4 @@
+Your task is to compare the options.
+Mandatory constraints: Budget must be less than or equal to 500 EUR.
+Expected output: Provide a list of the following options with their trade-offs.
+Ask for clarification if you are uncertain.

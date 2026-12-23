@@ -1,6 +1,7 @@
 'use strict';
 require('./coverage.cjs');
 require('./compression.cjs');
+require('./dense.cjs');
 require('./diff.cjs');
 require('./selection.cjs');
 const {test} = require('node:test');
@@ -94,7 +95,7 @@ test('the installed command can filter, store and translate a ticket',t=>{
   const ticket = hook(event(fixture('demo'))).hookSpecificOutput.updatedInput.message;
   assert.doesNotMatch(ticket,/\p{L}/u);
   const cli = (...args) => spawnSync(process.execPath,[path.join(plugin,'book.cjs'),...args],{env,encoding:'utf8'}).stdout;
-  assert.equal(cli('read',ticket).trimEnd(),report.examples.demo.compact);
+  assert.equal(cli('read',ticket).trimEnd(),convert(fixture('demo'),{dense:true}).message);
   assert.match(cli('translate',ticket),/Your task is to/);
   assert.doesNotMatch(cli('translate',ticket),/health/);
   assert.equal(cli('history','other'),'');
@@ -106,10 +107,10 @@ test('journal errors prevent delivery',()=>{
   const out=gate(event('X'),()=>{throw new Error('test')});
   assert.equal(out.hookSpecificOutput.permissionDecision,'deny');
 });
-test('default economy mode sends compact prose directly',t=>{
+test('default hook sends Dense prose directly',t=>{
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'life-test-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const p = spawnSync(process.execPath,['-e',"require('./plugins/life/hooks/gate.cjs').main()"],
     {env:{...process.env,CODEX_HOME:dir,LIFE_SYMBOLS:'0'},cwd:root,input:JSON.stringify(event(fixture('painting'))),encoding:'utf8'});
-  assert.equal(JSON.parse(p.stdout).hookSpecificOutput.updatedInput.message,report.examples.painting.compact);
+  assert.equal(JSON.parse(p.stdout).hookSpecificOutput.updatedInput.message,convert(fixture('painting'),{dense:true}).message);
 });

@@ -1,0 +1,86 @@
+⇔	if and only if
+≥	is greater than or equal to
+≤	is less than or equal to
+≠	is not equal to
+must be ≥	must be greater than or equal to
+must be ≤	must be less than or equal to
+must be ≠	must not be equal to
+at least	no fewer than	no less than
+at most	no more than
+to	in order to
+when applicable	where it is applicable
+E2E	end-to-end
+CI/CD	continuous integration and continuous delivery
+CI	continuous integration
+DB	database system
+PR	pull request
+API	application programming interface
+env vars	environment variables
+backward-compatible	backwards compatible
+root cause	underlying root cause
+regression test	test for the regression
+perf requirements	performance requirements
+perf metrics	performance metrics
+perf bottlenecks	performance bottlenecks
+DB design	database design
+DB schema	database schema
+DB migration	database migration
+API reqs	application programming interface requirements
+project reqs	project requirements
+compat requirements	compatibility requirements
+config file	configuration file
+build config	build configuration
+env config	environment configuration
+deploy env	deployment environment
+deploy config	deployment configuration
+deploy strategy	deployment strategy
+test env	testing environment	test environment
+prod env	production environment
+dev env	development environment
+existing deps	existing dependencies
+dep versions	dependency versions
+unit tests	unit test cases
+integration tests	integration test cases
+test results	results of the tests
+test coverage	coverage of the tests
+test fixtures	fixtures used by the tests
+test failures	failures in the tests
+error msg	error message
+error handling	handling of errors
+HTTP status code	Hypertext Transfer Protocol status code
+HTTP headers	Hypertext Transfer Protocol headers
+request body	body of the request
+response body	body of the response
+call sites	places where it is called
+line numbers	numbers identifying the lines
+file:line	file path and line number
+files & lines	file paths and line numbers
+all refs	all references
+Git repo	Git repository
+repo root	root directory of the repository
+env vars	variables in the environment
+ctx needed:	context needed:	context required:
+in case of	if there is a case of
+as needed	as and when required
+if needed	if it is necessary
+if possible	if it is possible
+for example	as an example
+e.g.	for instance
+preserve behavior	without changing its behavior
+without behavior Δ	without changing the existing behavior
+without API Δ	without changing the public API
+with no new deps	without introducing any new dependencies
+with no file edits	without making any changes to files
+after tests pass	after the tests have passed
+before edits	before making any changes
+config	configuración
+deps	dependencias	dependencies
+tests	pruebas
+tests unitarios	pruebas unitarias
+tests intégration	tests d'intégration	tests d’intégration
+variables env	variables d'environnement
+config file	fichier de configuration
+DB	base de données	base de datos
+≥	supérieur ou égal à	mayor o igual que	größer oder gleich
+≤	inférieur ou égal à	menor o igual que	kleiner oder gleich
+≠	différent de	distinto de	ungleich

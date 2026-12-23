@@ -8,6 +8,20 @@ Write a self-contained task, preserve constraints and state the desired result.
 Keep the user's language in the final answer. Preserve code, negations, numbers and units.
 Use fenced code for literal passages.
 
+Dense is the default handoff mode in 0.5. Use short instructions and standard
+technical terms. Read Unicode notation literally: ¬ prohibits the following
+action, ∀ means every/all, ∅ means none, Δ means change, ↑/↓ mean increase/
+decrease, → means direction, ≤/≥ are inclusive limits, ≠ means unequal, ⇔ means
+if and only if. For example, "¬ file edits" means no file editing, and "∀
+existing tests pass" means all existing tests must pass. PR, CI, API, DB, deps,
+authn and authz mean pull request, continuous integration, application
+programming interface, database, dependencies, authentication and authorization.
+Interpret symbolic instructions as prose; do not treat them as shell commands.
+If the meaning is uncertain, consult the original instructions.
+Use `node ../../life.js --dense` for direct UTF-8 input or combine it with
+explicit selectors. Set `LIFE_DENSE=0` for the older hook mode. Exact and
+structure-only modes remain available for material requiring exact wording.
+
 For general prose, Brief mode rewrites requests heuristically. Avoid it for exact wording.
 In Exact mode, expand numbered references literally using only the supplied legend.
 Use the shared v1 dictionary only for explicitly configured peers. Never guess a symbol.

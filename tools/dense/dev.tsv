@@ -1,0 +1,269 @@
+create PR	create a pull request	open a new pull request
+open draft PR	open a draft pull request	create a draft pull request
+review PR	review the pull request
+review PR diff	review the diff in the pull request
+summarize PR changes	summarize the changes in the pull request
+list PR comments	list the comments on the pull request
+resolve PR comments	resolve the comments on the pull request
+approve PR	approve the pull request
+merge PR	merge the pull request
+merge→main	merge into the main branch
+merge→target branch	merge into the target branch
+push→remote	push the changes to the remote repository
+fetch remote branches	fetch the branches from the remote repository
+pull latest changes	pull down the latest changes
+clone repo	clone the repository	clone the git repository
+check repo status	check the status of the repository	check the git repository status
+check current branch	check which branch is currently checked out
+switch→main	switch to the main branch	check out the main branch
+switch→branch	switch to the branch	check out the branch
+create branch from main	create a new branch from the main branch
+create local branch	create a new local branch
+delete local branch	delete the local branch
+delete remote branch	delete the remote branch
+compare 2 branches	compare the two branches
+rebase onto main	rebase onto the main branch
+resolve merge conflicts	resolve the conflicts from the merge
+stash uncommitted changes	stash the changes that have not been committed
+restore stashed changes	restore the changes from the stash
+stage all changes	stage all of the changes
+stage selected files only	stage only the selected files
+unstage all files	remove all files from the staging area
+list staged files	list the files that are staged
+list all untracked files	list all the files that are not tracked
+show staged diff	show the diff of the staged changes
+show unstaged diff	show the diff of the unstaged changes
+show commit history	show the history of commits
+show latest commit	show the most recent commit
+find commit introducing bug	find the commit that introduced the bug
+revert latest commit	revert the most recent commit
+revert specified commit	revert the specified git commit
+squash commits→1	squash the commits into a single commit
+cherry-pick commit	cherry-pick the commit
+write commit msg	write a commit message
+write descriptive commit msg	write a descriptive commit message
+¬commit changes	do not commit the changes	don't commit the changes
+¬push changes	do not push the changes	don't push the changes
+never force-push	never perform a force push	never force push
+¬rewrite history	do not rewrite the git history	don't rewrite the git history
+¬switch branches	do not switch to a different branch
+¬merge PR	do not merge the pull request	don't merge the pull request
+¬delete branch	do not delete the branch	don't delete the branch
+preserve uncommitted changes	preserve any changes that have not yet been committed
+keep worktree clean	keep the working tree clean
+keep commit history intact	keep the history of commits intact
+review code for bugs	review the code for potential bugs
+review code for security issues	review the code for security issues
+check for vulnerabilities	check for security vulnerabilities
+flag perf regressions	flag any performance regressions
+flag backwards-incompatible changes	flag any changes that break backwards compatibility
+flag missing error handling	identify places where error handling is missing
+find potential null derefs	find potential null pointer dereferences
+check for races	check for potential race conditions
+prioritize critical bugs	give priority to the most critical bugs
+rank findings by severity	rank the findings according to severity
+cite file & line	mention the file and the line number
+include repro steps	include steps to reproduce the issue
+suggest fix	suggest a way to fix it
+find root cause	find the underlying cause	identify the root cause
+reproduce bug	reproduce the bug
+reproduce locally	reproduce the issue locally
+debug failing test	debug the test that is failing
+trace execution	trace the execution of the code
+trace call stack	trace the stack of function calls
+inspect stack trace	inspect the stack trace
+inspect error logs	inspect the logs for errors
+explain error msg	explain the error message
+identify failing function	identify the function that is failing
+isolate failing case	isolate the case that is failing
+fix bug	fix the bug
+fix failing tests	fix the tests that are failing
+fix compile errors	fix the errors that occur during compilation
+fix lint errors	fix the errors reported by the linter
+fix type errors	resolve the type errors
+fix import errors	resolve the import errors
+fix circular deps	fix circular dependency issues
+fix race condition	fix the race condition
+fix resource leak	fix the resource leak
+fix memory leak	fix the memory leak
+fix off-by-one error	fix the off-by-one error
+fix edge case	fix the issue with the edge case
+handle exceptional cases	handle the cases where an exception is raised
+root-cause analysis	analysis of the root cause
+make smallest possible patch	make the smallest patch possible
+implement minimal bug fix	implement the smallest fix for the bug
+guard against nulls	guard against null values
+handle empty inputs	handle the cases where the input is empty
+handle missing fields	handle cases where fields are missing
+handle invalid input	handle the cases of invalid input
+handle boundary cases	handle the cases at the boundaries
+return meaningful errors	return error messages that are meaningful
+log exception details	log the details of the exception
+¬silently swallow exceptions	do not silently swallow exceptions
+¬ignore errors	do not ignore any errors
+run all tests	run the entire test suite	execute the full test suite
+run relevant tests	run the tests that are relevant
+run affected tests	run the tests affected by the changes
+run unit tests	run the unit tests	execute the unit tests
+run integration tests	run the integration tests	execute the integration tests
+run E2E tests	run the end-to-end tests	execute the end-to-end tests
+run tests in parallel	execute the tests concurrently
+run tests sequentially	run the tests one after another
+rerun failing tests	rerun the tests that are failing
+rerun failed tests only	rerun only the tests that failed
+add unit tests	write new unit tests
+add integration tests	write new integration tests
+add E2E tests	write new end-to-end tests
+add regression test	add a regression test	write a regression test
+add regression coverage	add tests to catch regressions
+test happy path	test the successful execution path
+test invalid inputs	test cases where the inputs are invalid
+test empty input	test the case where the input is empty
+check test coverage	check the coverage of the tests
+↑ test coverage	increase the coverage of the tests
+verify all tests pass	make sure all the tests pass	verify that all the tests are passing
+expect test failure	expect the test to fail
+assert equality	assert that the values are equal
+assert expected output	assert that the output matches the expected output
+assert empty result	assert that the result is empty
+mock external deps	mock the external dependencies
+mock API calls	mock the calls to the API
+mock network requests	mock the requests over the network
+reset test fixtures	reset the fixtures used by the tests
+remove flaky test causes	remove the causes of flaky tests
+¬skip tests	do not skip any tests	don't skip any tests
+¬modify existing tests	do not make changes to the existing tests
+¬add tests	do not add any tests	don't add any tests
+¬weaken assertions	do not weaken the test assertions
+CI pipeline	continuous integration pipeline
+CI/CD pipeline	continuous integration and continuous delivery pipeline
+CI logs	continuous integration logs
+CI failures	continuous integration failures
+inspect CI logs	inspect the continuous integration logs
+debug failing CI job	debug the failing continuous integration job
+rerun failed CI jobs	rerun the continuous integration jobs that failed
+check build status	check the status of the build
+run linter & tests	run the linter and the tests
+run type checker	run the type checking tool
+verify build succeeds	verify that the build is successful
+check build warnings	check the warnings produced by the build
+fix broken build	fix the build that is failing
+install deps	install the dependencies
+update deps	update the project dependencies
+pin dep versions	pin the versions of the dependencies
+list outdated deps	list the dependencies that are out of date
+resolve dep conflicts	resolve the dependency conflicts
+¬add deps	do not add any new dependencies	don't add any new dependencies
+¬upgrade deps	do not upgrade the dependencies
+¬edit lockfile	do not edit the dependency lockfile
+use existing deps	use the dependencies that are already installed
+env vars	environment variables
+load config from env	load the configuration from environment variables
+keep env config unchanged	keep the environment configuration unchanged
+repo root	root directory of the repository
+repo structure	structure of the repository
+search repo	search the repository
+inspect repo structure	inspect the structure of the repository
+find all refs to	find all references to
+find usages of	find the places where the code uses
+locate implementation of	locate the implementation of
+list modified files	list the files that have been modified
+list changed files	list the files that have changed
+read existing code	read through the existing code
+reuse existing implementation	reuse the implementation that is already in place
+reuse existing helpers	reuse the existing helper functions
+avoid code duplication	avoid duplicating the code
+remove duplicate code	remove the duplicated code
+refactor code	refactor the code
+extract shared logic	extract the logic that is shared
+simplify control flow	simplify the flow of control
+↓ cyclomatic complexity	reduce the cyclomatic complexity
+rename variable	rename the variable
+rename function	rename the function
+update all call sites	update all of the places where it is called
+resolve naming conflicts	resolve the conflicts in naming
+remove dead code	remove code that is never executed
+remove unused code	remove code that is not used
+remove unused imports	remove the unused import statements
+remove unused vars	remove the unused variables
+add inline comments	add comments within the code
+document public API	document the public-facing application programming interface
+preserve public API	preserve the existing public API
+preserve backwards compatibility	keep the code backwards compatible
+preserve behavior	preserve the existing behavior
+preserve existing semantics	preserve the existing semantics of the code
+¬change behavior	do not change the behavior	don't change the behavior
+¬change public API	do not change the public API	don't change the public API
+¬break compatibility	do not break backwards compatibility	don't break backwards compatibility
+¬touch unrelated files	do not touch any unrelated files
+¬modify other files	do not modify any other files
+¬reformat code	do not reformat the code
+¬change config	do not change the configuration	don't change the configuration
+minimize code Δ	keep the changes to the code as small as possible
+review recent code Δ	review the recent changes to the code
+explain code Δ	explain the changes made to the code
+summary of code Δ	summary of the changes to the code
+request body	payload in the body of the request
+response body	payload in the body of the response
+validate request body	validate the body of the request
+validate response schema	validate the schema of the response
+set request headers	set the headers of the request
+HTTP status	code indicating the HTTP response status
+API endpoint	application programming interface endpoint
+add API endpoint	create a new API endpoint
+document API params	document the parameters of the API
+document query params	document the query parameters
+add API pagination	add pagination to the API
+check API auth	check authentication for the API
+auth middleware	authentication middleware
+check permissions	verify that the permissions are correct
+reject unauthorized requests	reject requests that are not authorized
+reject unauthenticated requests	reject requests that are not authenticated
+validate access token	validate the token used for access
+refresh expired access token	refresh the access token when it has expired
+retry failed requests	retry the requests that have failed
+retry on timeout	retry a request when it times out
+retry only on timeout	retry requests only when they time out
+max requests	maximum number of requests
+max retries	maximum number of retries
+max latency	maximum allowed latency
+requests ≤	number of requests must be no more than	number of requests must not exceed
+retries ≤	number of retries must be at most	number of retries must not exceed
+latency ≤	latency must be no more than	latency must not exceed
+latency <	latency must be less than
+test coverage ≥	test coverage must be at least
+test coverage >	test coverage must be greater than
+error rate ≤	error rate must not exceed
+error rate <	error rate must be less than
+memory usage ≤	memory usage must be no more than	memory usage must not exceed
+CPU usage ≤	CPU usage must be no more than	CPU usage must not exceed
+throughput ≥	throughput must be at least
+p95 latency	95th percentile latency
+p99 latency	99th percentile latency
+↓ response time	reduce the response time
+↓ memory usage	reduce the amount of memory used
+↓ CPU usage	reduce the amount of CPU usage
+↑ throughput	increase the number of requests processed per unit of time
+profile memory usage	profile the use of memory
+measure startup time	measure the time it takes to start up
+benchmark before & after	run performance benchmarks before and after
+optimize DB queries	optimize the database queries
+add DB index	add an index to the database
+update DB schema	update the schema of the database
+DB schema migration	database schema migration
+dry-run DB migration	perform a dry run of the database migration
+back up DB	back up the database
+¬drop DB table	do not drop the database table
+¬deploy→production	do not deploy to the production environment
+deploy→staging	deploy to the staging environment
+rollback deployment	roll back the deployment
+verify deployment	check that the deployment was successful
+document env vars	document the environment variables
+update README	update the README file
+update API docs	update the API documentation
+changelog entry	an entry in the changelog
+update release notes	update the notes for the release
+steps to reproduce	the steps necessary to reproduce the issue
+expected vs actual behavior	the expected behavior versus the actual behavior
+file & line	file name and line number
+line numbers	numbers identifying the lines

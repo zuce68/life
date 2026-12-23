@@ -83,3 +83,39 @@ These are payload costs. No agent response, tool call, history or task quality i
 [Prose results](prose.json) show 46,172 → 44,891 tokens with Brief on Dolly (2.77%, three messages grew), and 1,802 → 1,748 on VoltAgent (3.00%). English rule development used the first 5,000 Dolly rows. On test rows outside that range the result was 30,239 → 29,412. The [18 authored examples](test/prose.json) went from 228 to 187. Matching selected numbers and negative words is a regression check only. Brief is not lossless.
 
 The [repetition example](test/reuse.txt) went from 87 to 56 tokens including the local dictionary, ignoring its trailing newline. Exact mode verifies restoration before returning a compressed message. It can leave non-repetitive text untouched.
+
+## Dense Unicode
+
+Run after the classic catalog has been generated. The same pinned public inputs
+and split are used.
+
+```sh
+python tools/stats.py .cache/agents .cache/dolly.jsonl
+python tools/dense.py .cache/agents .cache/dolly.jsonl
+```
+
+The [source catalogs](tools/dense) and [measured rules](dense.json) include
+896 new eligible source phrases and 2,104 total Dense rules. A rule is eligible
+when the standalone cost decreases and no controlled context probe grows.
+Probes include punctuation, list marks, code-like suffixes and initial case
+variants. They are synthetic measurements. The matcher protects literal spans,
+selects nonoverlapping rules to maximize estimated savings and retains the
+selected original text in the readable journal view. Runtime tokenization is
+optional with `tools/dense.py --choose`.
+
+| Test group | Messages | Raw input | Classic | Dense | Dense saved |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| VoltAgent | 145 | 1,802 | 1,748 | 1,747 | 3.05% |
+| Dolly general | 3,031 | 46,172 | 45,201 | 45,325 | 1.83% |
+| Existing coding requests | 12 | 328 | 293 | 287 | 12.50% |
+| Authored multilingual coding requests | 24 | 618 | 611 | 524 | 15.21% |
+
+The 24 coding requests are an internal development set used to check new rules.
+The [four Dense examples](examples) demonstrate selected workloads. All
+reported groups had zero messages with increased token count in Dense mode.
+The general-purpose Dolly result is lower than Classic. The public sets do
+not measure downstream accuracy, live agent behavior or session-wide costs.
+Dense is heuristic. Code, quoted literals, identifiers and selected evidence
+are protected by the matcher; semantic equivalence requires judgment. The
+optional measured selector chooses the smaller of Dense and structural
+messages only when their readable input and evidence counts match.

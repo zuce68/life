@@ -91,6 +91,34 @@
       "preview": "🎯🔒📤🧪📎⚠️",
       "preview_tokens": 14
     },
+    "dense-code": {
+      "before": 53,
+      "after": 39,
+      "compact": "Identify the underlying root cause of failures in `parseDate`.\nNo file edits.\nNo new dependencies.\nRun existing tests first.\nInclude the file path and line number for each finding.\nJSON only.",
+      "preview": "🧪🔒📤",
+      "preview_tokens": 7
+    },
+    "dense-es": {
+      "before": 44,
+      "after": 44,
+      "compact": "Identifica la causa raíz del error en `parseDate`.\nNo modifiques ningún archivo.\nNo introduzcas nuevas dependencias.\nEjecuta todas las pruebas unitarias.\nDevuelve la respuesta únicamente en formato JSON.",
+      "preview": "⚠️",
+      "preview_tokens": 3
+    },
+    "dense-fr": {
+      "before": 47,
+      "after": 46,
+      "compact": "Identifie la cause racine de l'erreur dans `parseDate`.\nNe modifie aucun fichier.\nAucun commit.\nExécute tous les tests unitaires.\nIndique le chemin du fichier et le numéro de ligne.",
+      "preview": "🧪",
+      "preview_tokens": 3
+    },
+    "dense-general": {
+      "before": 46,
+      "after": 42,
+      "compact": "🎯 compare the options.\n🔒 Budget must be less than or equal to 500 EUR.\n📤 Provide a list of the following options with their trade-offs.\nAsk for clarification if you are uncertain.",
+      "preview": "🎯🔒📤",
+      "preview_tokens": 6
+    },
     "diff": {
       "before": 166,
       "after": 74,

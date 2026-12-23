@@ -1,0 +1,51 @@
+¬	Do not	Don't
+¬ file edits	Please do not modify any files
+¬ file writes	Do not write to any files
+¬ test skip	Do not skip any of the tests
+¬ regression	Do not introduce any regressions
+¬ prod deploy	Do not deploy to production
+¬ silent errors	Do not silently ignore failures
+¬ remove existing endpoint	Do not remove the existing endpoint
+¬ new deps	Please do not add any dependencies
+Find root cause of	Identify the root cause of	Investigate the root cause of
+Find why	Investigate why	Find out why
+Check regressions	Check for regressions
+Review PR	Please review this pull request
+Describe in detail	Provide a detailed description of
+Explain in detail	Provide a detailed explanation of
+JSON only.	Return your answer in JSON format only.	Return the response in JSON format only.
+Only JSON	Return only valid JSON
+Diff only.	Return only the diff.
+Warn if	Mention a warning if
+Report test results	Report the results of the tests
+Add working example	Include a working example
+¬ modifier API publique	Ne modifie pas l’API publique	Ne modifie pas l'API publique
+¬ modifier fichiers	Ne modifie aucun fichier	Ne modifie pas les fichiers
+¬ créer commit	Ne crée aucun commit	Ne fais aucun commit
+¬ supprimer données	Ne supprime aucune donnée
+¬ ajouter dépendances	N'ajoute aucune nouvelle dépendance	N’ajoute aucune nouvelle dépendance
+¬ modifier fichiers config	Ne modifie pas les fichiers de configuration
+¬ réseau	N’utilise pas le réseau	N'utilise pas le réseau
+Cause racine de	Identifie la cause racine de	Identifie la cause profonde de	Recherche la cause racine de
+Test régression pour	Ajoute un test de non-régression pour
+Ajoute tests intégration	Ajoute des tests d’intégration	Ajoute des tests d'intégration
+Lance ∀ tests unitaires	Exécute tous les tests unitaires
+Chemins + lignes	Donne les chemins de fichiers et les numéros de ligne
+Fichier:ligne	Indique le chemin du fichier et le numéro de ligne
+Vérifie compat ascendante	Vérifie la compatibilité ascendante
+¬ cambiar API pública	No cambies la API pública	No modifiques la API pública
+¬ modificar archivos	No modifiques ningún archivo	No cambies ningún archivo
+¬ nuevas deps	No introduzcas nuevas dependencias	No añadas nuevas dependencias
+¬ cambiar comportamiento	No cambies el comportamiento existente
+Causa raíz de	Identifica la causa raíz de
+Ejecuta ∀ tests unitarios	Ejecuta todas las pruebas unitarias
+Ejecuta tests existentes	Ejecuta las pruebas existentes
+Test regresión para	Añade una prueba de regresión para
+Solo JSON.	Devuelve la respuesta únicamente en formato JSON.
+Solo diff.	Devuelve únicamente el diff.
+PR prüfen	Überprüfe den Pull Request
+Fehlerursache finden	Finde die Ursache des Fehlers
+¬ Dateien ändern	Ändere keine Dateien
+¬ Daten löschen	Lösche keine Daten
+Dateipfade + Zeilennr.	Gib Dateipfade und Zeilennummern an
+Abwärtskompatibilität prüfen	Überprüfe die Abwärtskompatibilität

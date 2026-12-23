@@ -1,0 +1,5 @@
+Identifie la cause racine de l'erreur dans `parseDate`.
+Ne modifie aucun fichier.
+Ne crée aucun commit.
+Exécute tous les tests unitaires.
+Indique le chemin du fichier et le numéro de ligne.

@@ -4,7 +4,7 @@ const {convert} = require('../plugins/life/life.js');
 const {prefix,inline} = require('../plugins/life/library.js');
 const stats = require('../stats.json');
 
-for (const topic of ['dev','office','everyday']) {
+for (const topic of ['dev','office','everyday','coding','general']) {
   for (const [i,{input,keep}] of require('./'+topic+'.json').entries()) {
     test(topic+' preserves constraints '+(i+1),()=>{
       const packet=convert(input);

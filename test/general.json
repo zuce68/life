@@ -1,0 +1,26 @@
+[
+  {
+    "input": "Avant de répondre, vérifie les points suivants: 2,50 € × 4 = 10,00 € et TVA de 5,5 % incluse.",
+    "keep": "2,50 € × 4 = 10,00 € et TVA de 5,5 % incluse."
+  },
+  {
+    "input": "If the answer is unknown, write exactly the following: “N/A — pending review”",
+    "keep": "“N/A — pending review”"
+  },
+  {
+    "input": "Basa tu respuesta exclusivamente en las siguientes fuentes: acta nº 07/26, págs. 8–12 y anexo B (sin el borrador).",
+    "keep": "acta nº 07/26, págs. 8–12 y anexo B (sin el borrador)."
+  },
+  {
+    "input": "En cas d’égalité, donne la préférence à l’offre B si et seulement si le délai est ≤ 48 h.",
+    "keep": "l’offre B si et seulement si le délai est ≤ 48 h."
+  },
+  {
+    "input": "Use the following headings in the order shown: Findings / Unresolved (0–9) / Next steps",
+    "keep": "Findings / Unresolved (0–9) / Next steps"
+  },
+  {
+    "input": "Espera a que te dé permiso antes de modificar la copia de Ana. No borres el original de Óscar.",
+    "keep": "modificar la copia de Ana. No borres el original de Óscar."
+  }
+]

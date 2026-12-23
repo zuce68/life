@@ -1,0 +1,23 @@
+Review cache expiry only.
+Δ: expiresAt
+📦
+diff --git a/cache.js b/cache.js
+--- a/cache.js
++++ b/cache.js
+@@ -3,3 +3,3 @@ function expired(item) {
+   const now = Date.now();
+-  return item.expiresAt < now;
++  return item.expiresAt <= now;
+ }
+@@ -40,3 +40,3 @@ function status(cache) {
+   const size = cache.size;
+-  return { size };
++  return { size, version: 2 };
+ }
+diff --git a/docs.md b/docs.md
+--- a/docs.md
++++ b/docs.md
+@@ -1,2 +1,2 @@
+ # Local storage
+-The default directory is /tmp.
++The default directory is .cache.

@@ -4,7 +4,7 @@
 
 **[Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Translation](#translation) · [Stars](#stars)**
 
-`Codex plugin` · `Node.js 20+` · `Multilingual` · `Local` · `v0.2.0`
+`Codex plugin` · `Node.js 20+` · `Multilingual` · `Local` · `v0.3.0`
 
 </div>
 
@@ -12,7 +12,7 @@
 
 LIFE reduces input tokens before one agent hands work to another. It filters evidence, folds repeated lines and shortens familiar instructions. It runs locally without an API key, a model call or a runtime tokenizer.
 
-| 108 → 44 tokens | 732 active rules | 3,972 Unicode entries |
+| 108 → 44 tokens | 1,220 active rules | 3,972 Unicode entries |
 | :--- | :--- | :--- |
 | [Filtered example](examples/demo.txt) | [Costs and frequencies](stats.json) | [Emoji vocabulary](plugins/life/emoji.js) |
 
@@ -27,7 +27,20 @@ node plugins/life/life.js < examples/demo.txt
 
 On PowerShell 7, use `Get-Content -Raw -Encoding utf8 examples/demo.txt | node plugins/life/life.js` for the last command.
 
-**Open [index.html](index.html) from your local copy** to try 13 examples, inspect the rules and compare emoji costs offline.
+**Open [index.html](index.html) from your local copy** to try 18 examples, adjust the byte budget and explore the rules offline.
+
+### What changed in 0.3
+
+LIFE can now select whole Git hunks, show numbered excerpts around a failure and project JSON fields before an agent reads the input. It also recognizes instructions inside numbered lists and Markdown checklists.
+
+```sh
+git diff --no-color | node plugins/life/life.js --report "Review expiry" "Δ: expiresAt"
+node plugins/life/life.js "Trace failure" "∃: AssertionError" "±: 2" < test.log
+node plugins/life/life.js --max-bytes 900 "Review bounds" "§: 1,6-8" < src/clamp.js
+node plugins/life/life.js "Find failures" '⊂: ["job","status"]' "∀: failed" < jobs.jsonl
+```
+
+These POSIX shell examples read local files or standard input. Pass each directive as a separate argument after the task. The first example prints a review excerpt and reports counts to stderr. The [examples directory](examples) contains ready-to-run equivalents with embedded data.
 
 ### One handoff, two useful lines
 
@@ -85,15 +98,23 @@ Start a new session. Open `/hooks` and review both LIFE hooks. Codex skips untru
 
 **Before a handoff**, the [PreToolUse hook](https://developers.openai.com/codex/hooks/) processes text messages for `spawn_agent`, `send_input`, `send_message` and `followup_task`. New agents start without inherited turns. Existing agents keep their previous context. Include everything essential to the task. A hook cannot refund tokens already used by the parent.
 
-**Inside the message**, use one selector per line and put `📦` on a separate line before the data. Selection uses case-insensitive, NFC-normalized substring matches. Output keeps the first copy of each matching line. Use the original data when frequency matters.
+**Inside the message**, use one selector per line and put `📦` on a separate line before the data. Basic line selection uses case-insensitive, NFC-normalized substring matches and keeps the first copy of each matching line. Use numbered context when frequency matters.
 
 | Notation | Meaning |
 |---|---|
 | `∀: auth` | Require every specified term. |
 | `∃: ERROR` | Match at least one alternative. |
 | `¬: health` | Exclude any line containing this term. |
+| [`Δ: expiresAt`](examples/diff.txt) | Select whole unified diff hunks by case-sensitive literal OR matches in a path, hunk header or content. Review only. Omitted counts appear at the top. |
+| [`±: 2`](examples/window.txt) | Keep up to two lines on either side of each match. Radius 0–10. Overlaps merge. Excluded lines stay out. |
+| [`§: 1,6-8`](examples/lines.txt) | Select up to 16 one-based line ranges. May combine with a radius and exclusions. |
+| [`⊂: ["job","status"]`](examples/records.txt) | Select 1–32 top-level scalar fields from each JSON Lines record. Optional term filters see only selected values. Repeats and row order survive. |
 | `×5` | Five consecutive copies of one line. This is a count, never an instruction to act five times. |
 | `≡` | Pack a single-line JSON array of records into one header row followed by value rows. |
+
+Use diff mode alone. Binary, malformed and unsupported diffs fail. JSON mode requires keys present on each record and canonical JSON values. LIFE rejects values that cannot round-trip exactly, including lossy numbers. Filters do not remove secrets inside the fields or hunks you choose.
+
+**Budget.** Lower the default with `--max-bytes N` or `LIFE_MAX_BYTES=N` for the hook (1–2,048). Oversized messages fail without partial output. Use `--report` for JSON counts on stderr, including input and output bytes, rewrites and selected data lines. CLI input counts include task and selector headers. Standard output contains just the compact message.
 
 ### Across languages
 
@@ -112,7 +133,7 @@ Start a new session. Open `/hooks` and review both LIFE hooks. Codex skips untru
 
 LIFE keeps `東京 503 /api` and `თბილისი 503 /api`. No translation or language detector is needed.
 
-Set `LIFE_UNIVERSAL=1` in the Codex environment or pass `--universal` to the CLI to use only structural operations. This works on Unicode text in any language. It does not interpret arbitrary natural language. The default adds exact phrase rules, including logic expressions across 13 languages. Unrecognized phrases pass through. The emoji index uses English and French names.
+Set `LIFE_UNIVERSAL=1` in the Codex environment or pass `--universal` to the CLI to use only structural operations. This works on Unicode text in any language. The default adds curated prefixes, including English, French and Spanish commands and logic expressions across 13 languages. LIFE also tries lowercase initials and optional English “please” before recognized prefixes. The emoji index uses English and French names.
 
 The hook denies unsupported attachments, empty selections and messages over 2,048 UTF-8 bytes after compaction. This is a byte ceiling, not an exact token budget. Scope the task more narrowly if a request is denied. Fence code and literal excerpts to keep their contents out of the rewriting rules. LIFE cannot detect every secret, misleading instruction or change of meaning.
 
@@ -123,10 +144,11 @@ The hook denies unsupported attachments, empty selections and messages over 2,04
 | Evaluation set | Messages | Input tokens | Compact tokens | Reduction |
 |---|---:|---:|---:|---:|
 | VoltAgent subagent instructions | 145 | 1,802 | 1,748 | **3.00%** |
-| Dolly general instructions | 3,031 | 46,172 | 45,218 | **2.07%** |
+| Dolly general instructions | 3,031 | 46,172 | 45,201 | **2.10%** |
+| [In-house development requests](test/requests.json) | 24 | 551 | 480 | **12.89%** |
 | [Filtered log example](examples/demo.txt) | 1 | 108 | 44 | **59.26%** |
 
-The strongest gains here come from selecting relevant data. Short prompts have little room to shrink. For example, `cat` costs one token and 🐈 costs two with `o200k_base`.
+The 24 in-house prompts helped tune the rules. They illustrate coverage rather than predict typical savings. Selecting relevant data gave the strongest gains here. Short prompts have little room to shrink. For example, `cat` costs one token and 🐈 costs two with `o200k_base`.
 
 These counts cover the compact message body only. They exclude system instructions, tool calls, ticket resolution, responses and inherited history. Session costs and downstream task quality remain unmeasured.
 

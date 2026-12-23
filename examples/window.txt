@@ -1,0 +1,24 @@
+Explain the failing assertion.
+Do not modify any files.
+∃: AssertionError
+¬: TOKEN=
+±: 2
+📦
+PASS currency.spec.ts
+PASS user.spec.ts
+PASS health.spec.ts
+PASS locale.spec.ts
+PASS render.spec.ts
+PASS cart.spec.ts
+PASS tax.spec.ts
+PASS status.spec.ts
+PASS database.spec.ts
+FAIL expiry.spec.ts
+TOKEN=example-only
+AssertionError: expected true, got false
+    at expired (cache.ts:14)
+    at expiry.spec.ts:28
+PASS checkout.spec.ts
+PASS invoice.spec.ts
+PASS metadata.spec.ts
+PASS schema.spec.ts

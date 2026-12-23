@@ -6,7 +6,13 @@ const LIFE = (() => {
   const limit = 2048;
   const library = typeof require === 'function' ? require('./library.js') : LIFE_LIBRARY;
   const emoji = typeof require === 'function' ? require('./emoji.js') : EMOJI;
-  const prefix = Object.entries(library.prefix).sort(([a],[b]) => b.length-a.length);
+  // Only test prefixes sharing the first character. Longest match wins.
+  const prefix = new Map();
+  for (const [src,dst] of Object.entries(library.prefix).sort(([a],[b])=>b.length-a.length)) {
+    const first = src[0].toLowerCase();
+    if (!prefix.has(first)) prefix.set(first,[]);
+    prefix.get(first).push([src,dst]);
+  }
   const domains = [
     [/^(?:git |🚫 force push)/i, '🌿'], [/^(?:ci |pipeline|deployment)/i,'⚙️'],
     [/^(?:test |run .*tests|flaky tests|failed tests)/i, '🧪'],
@@ -62,9 +68,20 @@ const LIFE = (() => {
   }
 
   function compact(line) {
-    for (const [src,dst] of prefix) {
-      if (line === src || line.startsWith(src+' ')) return dst + line.slice(src.length);
-      if (src.endsWith('：') && line.startsWith(src)) return dst+' '+line.slice(src.length);
+    // Keep quotes, code, Markdown markers and checklist state out of the match.
+    const mark = line.match(/^ {0,3}(?:(?:[-*+]|\d{1,9}[.)]) +(?:\[[ xX]\] +)?)?/)[0];
+    const body = line.slice(mark.length);
+    if (!body || /^[\s>`'"]/.test(body)) return line;
+    const polite = body.replace(/^please +(?=[a-z])/i,'');
+    for (const command of (polite===body ? [body] : [body,polite])) {
+      for (const [src,dst] of prefix.get(command[0].toLowerCase()) || []) {
+        if (!command.startsWith(src) &&
+            !(src[0]!==src[0].toLowerCase() && command.startsWith(src[0].toLowerCase()+src.slice(1)))) continue;
+        const suffix = command.slice(src.length);
+        if (!suffix || suffix.startsWith(' ')) return mark+dst+suffix;
+        if (src.endsWith('：')) return mark+dst+' '+suffix;
+        if (/^[.?!]$/u.test(suffix) && !/[.:?!]$/.test(src)) return mark+dst+suffix;
+      }
     }
     if (!/[`"'<>]/.test(line)) {
       for (const [src,dst] of Object.entries(library.inline)) {
@@ -93,26 +110,34 @@ const LIFE = (() => {
 
   // Explicit matrix notation. Reject lossy number coercion, duplicate keys,
   // heterogeneous columns and nested records instead of guessing at a schema.
-  function matrix(source) {
+  function parseRecord(source) {
     let rows;
-    try { rows = JSON.parse(source); } catch { fail('≡ requires a JSON array.'); }
+    try { rows = JSON.parse(source); } catch { fail('Invalid JSON input.'); }
     const minified = source.replace(/"(?:[^"\\]|\\.)*"|\s+/gu, m => m[0]==='"' ? m : '');
-    if (!Array.isArray(rows) || rows.length<2 || JSON.stringify(rows)!==minified)
-      fail('≡ requires at least two lossless JSON rows.');
+    if (JSON.stringify(rows)!==minified) fail('Use canonical JSON to prevent loss of precision or duplicate keys.');
+    return rows;
+  }
+  function matrix(source) {
+    const rows = parseRecord(source);
+    if (!Array.isArray(rows) || rows.length<2) fail('≡ requires at least two lossless JSON rows.');
     const keys = Object.keys(rows[0] ?? {});
     if (!keys.length || rows.some(r=>!r || typeof r!=='object' || Array.isArray(r) ||
         JSON.stringify(Object.keys(r))!==JSON.stringify(keys) ||
         Object.values(r).some(v=>v!==null && typeof v==='object')))
       fail('≡ requires scalar values and matching ordered columns.');
     const value = '≡'+JSON.stringify([keys,...rows.map(r=>Object.values(r))]);
+    const minified=JSON.stringify(rows);
     return size(value)<size(minified) ? value : minified;
   }
 
-  function convert(input, {universal=false}={}) {
+  function convert(input, {universal=false, maxBytes=limit}={}) {
+    if (!Number.isInteger(maxBytes) || maxBytes<1 || maxBytes>limit)
+      fail('Budget must be an integer from 1 to 2048 bytes.');
     if (typeof input !== 'string' || !input.trim()) fail('Provide a non-empty text message.');
     if (size(input) > 4 * 1024 * 1024) fail('Input exceeds 4 MiB. Filter at the source.');
     const lines = input.split(/\r?\n/);
-    const filters = {all: [], any: [], none: []};
+    const filters = {all: [], any: [], none: [], diff: []};
+    let radius = null, ranges = null, columns = null;
     const prompt = [], readable = [], literal = new Set();
     let data = null, fence = null;
     for (const [i, line] of lines.entries()) {
@@ -141,7 +166,28 @@ const LIFE = (() => {
       }
       const field = line.match(/^([^:：\n]{1,24}?)\s*[:：]\s*(.*)$/u);
       const name = field && key(field[1]);
-      if (rules.has(name) && (!universal || ['∀','∃','¬'].includes(name))) {
+      const termText = field?.[2].trim();
+      if (field?.[1]==='Δ') {
+        if (!termText || termText.length>128) fail('Provide a short literal diff term.');
+        filters.diff.push(termText);
+      } else if (name==='⊂') {
+        if (columns) fail('Use a single JSON field selection.');
+        columns=parseRecord(termText);
+        if (!Array.isArray(columns) || !columns.length || columns.length>32 ||
+            columns.some(k=>typeof k!=='string' || !k) || new Set(columns).size!==columns.length)
+          fail('Select 1–32 distinct JSON field names.');
+      } else if (name==='±') {
+        if (radius!==null || !/^(?:[0-9]|10)$/.test(termText)) fail('Set one context radius from 0 to 10.');
+        radius=Number(termText);
+      } else if (name==='§') {
+        if (ranges!==null) fail('Use a single line selection.');
+        ranges=termText.split(',').map(part=>{
+          const m=part.trim().match(/^([1-9]\d{0,6})(?:-([1-9]\d{0,6}))?$/);
+          if (!m || +m[2]<+m[1]) fail('Expected one-based line numbers or ascending ranges.');
+          return [+m[1],+(m[2]||m[1])];
+        });
+        if (ranges.length>16) fail('Maximum 16 ranges.');
+      } else if (rules.has(name) && (!universal || ['∀','∃','¬'].includes(name))) {
         const term = key(field[2].trim());
         if (!term || term.length > 128) fail('Empty filter or term longer than 128 characters.');
         filters[rules.get(name)].push(term);
@@ -151,12 +197,77 @@ const LIFE = (() => {
       }
     }
     if (!prompt.join('').trim()) fail('Missing task.');
-    const {all, any, none} = filters;
-    if (all.length + any.length + none.length > 16) fail('Maximum 16 filters.');
-    if (data === null && (all.length || any.length || none.length)) fail('Missing Data: block.');
+    const {all, any, none, diff} = filters;
+    const terms = all.length + any.length + none.length;
+    if (terms + diff.length > 16) fail('Maximum 16 filters.');
+    if (data === null && (terms || diff.length || radius!==null || ranges || columns)) fail('Missing Data: block.');
+    if (columns && (ranges || radius!==null || diff.length)) fail('Keep JSON projection separate from line and diff selection.');
+    if (diff.length && (terms || radius!==null || ranges)) fail('Do not mix diff and line filters.');
+    if (ranges && (all.length || any.length)) fail('Choose either line ranges or positive terms.');
     let message = fold(prompt, literal, readable);
     let kept = 0;
-    if (data !== null) {
+    if (data?.at(-1)==='') data.pop(); // A final newline does not create another line.
+    if (columns) {
+      const selected=[columns];
+      let total=size(JSON.stringify(columns));
+      for (const row of data) {
+        if (!row.trim()) continue;
+        const record=parseRecord(row);
+        if (!record || typeof record!=='object' || Array.isArray(record))
+          fail('Expected one JSON object per line.');
+        const values=columns.map(k=>{
+          if (!Object.hasOwn(record,k) || (record[k]!==null && typeof record[k]==='object'))
+            fail('Each selected field must exist and contain a scalar.');
+          return record[k];
+        });
+        const encoded=JSON.stringify(values);
+        const normalized=key(encoded);
+        const includes=t=>normalized.includes(t);
+        if (none.some(includes) || !all.every(includes) || (any.length && !any.some(includes))) continue;
+        selected.push(values);
+        total+=size(encoded)+1;
+        if (total>maxBytes) fail('Selected JSON exceeds the budget. Choose fewer fields or records.');
+        readable.push(JSON.stringify(Object.fromEntries(columns.map((name,i)=>[name,values[i]]))));
+      }
+      if (selected.length===1) fail('No matching records.');
+      kept=selected.length-1;
+      message+='\n≡'+JSON.stringify(selected);
+    } else if (diff.length) {
+      const picker = typeof require==='function' ? require('./diff.js') : LIFE_DIFF;
+      const selected = picker.select(data.join('\n'),diff);
+      // Quote the selected patch as a literal, even if it includes nested fences.
+      let width=3;
+      for (const m of selected.matchAll(/^[ \t]*(~+)/gm)) width=Math.max(width,m[1].length+1);
+      const border = '~'.repeat(width);
+      const block = border+'diff\n'+selected+'\n'+border;
+      message += '\n'+block;
+      readable.push(block);
+      kept = selected.split('\n').length-1;
+    } else if (data && (ranges || radius!==null)) {
+      if (!ranges && !all.length && !any.length) fail('Context needs a positive term or line range.');
+      if (ranges?.some(([,end])=>end>data.length)) fail('Line range exceeds the source.');
+      const mask = new Uint8Array(data.length);
+      for (let i=0; i<data.length; i++) {
+        const value = key(data[i]);
+        const has = term => value.includes(term);
+        if (none.some(has)) { mask[i]=2; continue; }
+        const match = ranges ? ranges.some(([a,b])=>i>=a-1 && i<b)
+          : all.every(has) && (!any.length || any.some(has));
+        if (!match) continue;
+        const r = radius ?? 0;
+        for (let j=Math.max(i-r,0);j<=Math.min(i+r,data.length-1);j++) {
+          if (!mask[j]) mask[j]=1;
+        }
+      }
+      for (let i=0;i<mask.length;i++) if (mask[i]===1) {
+        const excerpt = (i+1)+'│'+data[i];
+        message+='\n'+excerpt;
+        readable.push(excerpt);
+        kept++;
+        if (size(message)>maxBytes) break;
+      }
+      if (!kept) fail('No matching lines.');
+    } else if (data !== null) {
       if (!all.length && !any.length) fail('Add Include: or Require: before Data:');
       const seen = new Set();
       for (const row of data) {
@@ -166,13 +277,15 @@ const LIFE = (() => {
         seen.add(row);
         message += '\n📎 ' + JSON.stringify(row);
         readable.push('Selected fact: ' + JSON.stringify(row));
-        if (size(message) > limit) break;
+        if (size(message) > maxBytes) break;
       }
       kept = seen.size;
       if (!kept) fail('No matching facts. Check the selection.');
     }
-    if (size(message) > limit) fail('Over 2048 bytes. Narrow the task and retain all constraints.');
-    return {message, readable:readable.join('\n'), kept, rows: data?.length ?? 0, bytes: size(message)};
+    if (size(message) > maxBytes) fail('Over '+maxBytes+' bytes. Narrow the task and retain all constraints.');
+    return {message, readable:readable.join('\n'), kept, rows: data?.length ?? 0,
+      bytes:size(message), inputBytes:size(input), maxBytes,
+      rewrites:prompt.filter((line,i)=>line!==readable[i]).length};
   }
   return {convert, limit, symbols, emoji};
 })();
@@ -181,12 +294,25 @@ if (typeof module !== 'undefined') {
   module.exports = LIFE;
   if (require.main === module) {
     try {
-      const input = require('node:fs').readFileSync(0, 'utf8');
       const headers = process.argv.slice(2);
-      const universal = headers[0] === '--universal';
-      if (universal) headers.shift();
+      let universal=false, report=false, maxBytes=LIFE.limit;
+      while (headers[0]?.startsWith('--')) {
+        const flag = headers.shift();
+        if (flag==='--') break;
+        if (flag==='--help') {
+          console.log('life.js [--universal] [--report] [--max-bytes N] [task selector ...]\nRead UTF-8 stdin. Selectors: ∀: required, ∃: any, ¬: exclude, ±: radius, §: 1,3-5, Δ: diff term, ⊂: ["field"].');
+          process.exit(0);
+        }
+        if (flag==='--universal') universal=true;
+        else if (flag==='--report') report=true;
+        else if (flag==='--max-bytes') maxBytes=Number(headers.shift());
+        else throw new Error('Unsupported option. Use --help.');
+      }
+      const input = require('node:fs').readFileSync(0,'utf8');
       const prompt = headers.length ? [...headers, '📦', input].join('\n') : input;
-      process.stdout.write(LIFE.convert(prompt,{universal}).message);
+      const {message, readable, ...metrics} = LIFE.convert(prompt,{universal,maxBytes});
+      if (report) console.error(JSON.stringify(metrics));
+      process.stdout.write(message);
     } catch (error) {
       console.error('LIFE:', error.message);
       process.exitCode = 2;

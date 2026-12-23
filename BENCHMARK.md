@@ -26,10 +26,22 @@ The scripts refresh the vocabulary, rules, report and offline demo. The first ru
 ## Method
 
 1. Hold out records where SHA-256 modulo 5 equals zero. The split key is the relative template file path for VoltAgent and instruction text for Dolly. Two held-out Dolly records fall outside the nonempty 2,048-byte input scope.
-2. Count recurring trigrams and candidate occurrences in 12,491 calibration examples. The [core rules](tools/labels.tsv) and [extension tables](tools/themes) are curated. Each candidate must reduce the isolated token count. Prefix probes test actual matches plus five controlled suffixes, with additional tests for full-width colons. Plain ASCII prefixes without a trailing period or colon require three observations. Internal rules require at least five matches and a positive total gain.
-3. The extension rules expand coverage on structured requests. They had zero exact hits in this calibration split. Tests with constructed prompts cannot establish real-world frequency. See the per-rule counts in [stats.json](stats.json). The 750 controlled trials are reported separately from the external evaluation.
+2. Count recurring trigrams and exact candidate occurrences in 12,491 calibration examples. The [core rules](tools/labels.tsv) and [extension tables](tools/themes) are curated. Each candidate must reduce its isolated token count. Prefix probes test actual matches plus five controlled suffixes, with extra tests for full-width colons. Plain ASCII prefixes without a trailing period or colon need three observations unless they come from the curated coding, general or requests tables. Internal rules require at least five matches and a positive total gain.
+3. The new tables target specific instructions. Only one of their 490 candidate prefixes had a direct hit on the calibration split. The 1,240 controlled trials and 24 in-house prompts are separate from the public evaluations. See the per-rule counts in [stats.json](stats.json). Raw frequency counts do not include case variants or Markdown list handling.
 4. Each emoji row records the glyph, French and English names, group, three isolated token costs and English label frequency over one to five words in Dolly’s calibration split. A name can be ambiguous. Token costs depend on context.
-5. The JavaScript converter processes every evaluation message. Reduction equals `100 × (1 − total after / total before)`. 54 of 145 VoltAgent instructions and 402 of 3,031 Dolly instructions became shorter. The remainder cost the same. The 13 demonstration files are illustrative. Their counts exclude final line breaks.
+5. The JavaScript converter processes every evaluation message. Reduction equals `100 × (1 − total after / total before)`. 54 of 145 VoltAgent instructions and 409 of 3,031 Dolly instructions became shorter. The remainder cost the same. The 18 demonstration files are illustrative. Their counts exclude final line breaks.
+
+## Development checks
+
+[The full prompts](test/requests.json) include 12 coding tasks followed by 12 general tasks. We used them when selecting rules. These results describe that set only.
+
+| Input set | Original | [0.2.0](https://github.com/zuce68/life/tree/ded58515fd8cffec88155fb8334031ccf572cdd0) | 0.3.0 | Reduction from original |
+|---|---:|---:|---:|---:|
+| Coding | 328 | 323 | 293 | 10.67% |
+| General | 223 | 209 | 187 | 16.14% |
+| Combined | 551 | 532 | 480 | 12.89% |
+
+Eighteen prompts got shorter and six stayed at their original token count. The tests also check that the readable version restores all 24 original prompts. This check covers those prompts without data filters. Filtered input cannot restore excluded lines.
 
 The public datasets informed candidate design before splitting. This is an internal evaluation, not independent validation. We have not measured answer quality, total cost or semantic fidelity on live sessions. The default converter can mix compact English labels with the source language. Use structural mode when wording must stay unchanged.
 

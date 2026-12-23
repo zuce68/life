@@ -1,5 +1,7 @@
 'use strict';
 require('./coverage.cjs');
+require('./diff.cjs');
+require('./selection.cjs');
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

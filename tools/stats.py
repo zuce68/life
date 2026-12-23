@@ -77,7 +77,8 @@ def main():
         delta = [count(s)-count(dst+s[len(src):]) for s in trials]
         if src.endswith('：'):
             delta.extend(count(src+s)-count(dst+' '+s) for s in ('10','東京','한글','条件'))
-        eligible = len(real)+len(local) >= 3 or src.endswith((':', '.')) or not dst.isascii() or not src.isascii()
+        eligible = (themes[src] in {'coding','general','requests'} or len(real)+len(local) >= 3
+                    or src.endswith((':', '.')) or not dst.isascii() or not src.isascii())
         active = eligible and min(delta) >= 0 and sum(delta) > 0 and count(src) > count(dst)
         if active:
             rules[src] = dst
@@ -119,7 +120,9 @@ def main():
         rows = [r for r in stats if r['theme']==theme]
         by_theme[theme] = dict(candidates=len(rows), active=sum(r['active'] for r in rows),
                                observed=sum(r['train']>0 for r in rows))
-    report = dict(themes=by_theme, examples=measurements,daily=measure(short), daily_excluded=len(everyday)-len(short), agent_total=len(dataset), daily_total=len(daily), encoding=enc.name, training=len(train), held_out=measure(test),
+    tasks = json.loads((root/'test/requests.json').read_text(encoding='utf8'))
+    report = dict(requests=dict(coding=measure(tasks[:12]),general=measure(tasks[12:])),
+                  themes=by_theme, examples=measurements,daily=measure(short), daily_excluded=len(everyday)-len(short), agent_total=len(dataset), daily_total=len(daily), encoding=enc.name, training=len(train), held_out=measure(test),
                   controlled=measure(controlled), demo=measure([demo]),
                   active=len(rules)+len(inline), candidates=len(stats),
                   top_trigrams=freq.most_common(15), rules=stats)

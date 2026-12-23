@@ -1,0 +1,48 @@
+Fix bug in	Fix the bug in	Corrige le bug dans	Arregla el error en
+Find root cause of	Identify the root cause of	Find the root cause of	Identifie la cause profonde de	Determina la causa raíz de
+Find all references to	Find every occurrence of a reference to	Trouve toutes les références à	Busca todas las referencias a
+Keep behavior unchanged.	Do not change the existing behavior.	Ne modifie pas le comportement actuel.	No cambies el comportamiento actual.
+Run existing tests first.	Run the existing tests before making any changes.	Exécute les tests existants avant toute modification.	Ejecuta las pruebas existentes antes de hacer cambios.
+No edits outside	Do not edit files outside of	Ne modifie aucun fichier en dehors de	No edites archivos fuera de
+Review only the diff.	Limit your review to the changes in the diff.	Limite la revue aux changements du diff.
+Edits allowed only to	The only thing you may change is	La seule chose que tu peux modifier est
+Show the minimal patch for	Show the smallest possible patch for	Montre le plus petit correctif possible pour
+Find unused code in	Find code that is no longer used in	Repère le code qui n’est plus utilisé dans
+Write a function to	Write a function that can	Écris une fonction permettant de	Escribe una función que permita
+Show usage example for	Give me an example of how to use	Donne-moi un exemple d’utilisation de
+Explain how to	Explain to me how to	Explique-moi comment faire pour	Explícame cómo puedo
+Automate tests for:	Write automated tests covering the following cases:	Écris des tests automatisés couvrant les cas suivants:
+Check for duplicates in	Check whether there are duplicate entries in	Vérifie s’il existe des doublons dans
+Keep existing tests.	Do not remove any existing tests.	Ne supprime aucun test existant.
+Preserve existing comments.	Do not remove or change any existing comments.	Ne supprime ni ne change les commentaires existants.
+Keep backward compatibility with	Maintain backward compatibility with	Assure la rétrocompatibilité avec
+Report failed commands and exit codes.	List all commands that failed and their exit codes.	Indique toutes les commandes en échec et leurs codes de sortie.
+No new package installs.	Do not install any additional packages.	N’installe aucun paquet supplémentaire.
+Show exact commands for	Give me the exact commands needed for	Indique les commandes exactes nécessaires pour
+Explain this stack trace:	Explain what the following stack trace means:	Explique la signification de cette trace de pile:
+Find unused dependencies in	Identify the dependencies that are not being used in	Détecte les dépendances qui ne sont pas utilisées dans
+Check for memory leaks in	Check whether there are any memory leaks in	Vérifie s’il y a des fuites de mémoire dans
+Handle empty input in	Make sure empty input is handled in	Assure la gestion des entrées vides dans
+Check for off-by-one errors in	Look for possible off-by-one errors in	Cherche les erreurs de décalage d’une unité dans
+Report test results for	Give me the results of the tests for	Fournis les résultats des tests pour
+Compare pros and cons of	Compare the advantages and disadvantages of	Compare les avantages et les inconvénients de	Compara las ventajas y desventajas de
+Summarize in 3 bullets:	Summarize the following text in three bullet points.	Résume le texte suivant en trois points.	Resume el texto siguiente en tres puntos.
+Briefly summarize	Provide a concise summary of	Give me a brief summary of	Donne-moi un résumé concis de	Dame un resumen breve de
+Explain step by step:	Give me a step-by-step explanation of	Explique-moi étape par étape le processus suivant:
+List the risks of	List the risks associated with	Dresse la liste des risques associés à
+Identify risks of	Identify the risks associated with	Identifie les risques associés à
+List the assumptions behind	Give me a list of the assumptions behind	Dresse la liste des hypothèses qui sous-tendent
+Summarize key points of	Summarize the key points of	Fais une synthèse des points clés de
+Describe how to reproduce	Describe the steps required to reproduce	Décris les étapes nécessaires pour reproduire
+Keep the original order.	Do not change the order of the items.	Ne change pas l’ordre des éléments.
+Use the same units as	Use the same units of measurement as	Utilise les mêmes unités de mesure que
+Do not round.	Do not round any of the numbers.	N’arrondis aucune des valeurs numériques.
+Preserve line breaks.	Keep all of the original line breaks.	Conserve tous les sauts de ligne d’origine.
+Keep quoted text unchanged.	Do not alter any text inside quotation marks.	Ne modifie aucun texte entre guillemets.
+Return only the final answer.	Give me just the final answer with no other text.	Réponds uniquement par le résultat final.
+Use only supplied data.	Use only the data that I provided.	Utilise exclusivement les données que je t’ai fournies.
+Ask before any changes.	Ask me before making any changes.	Demande-moi avant de procéder à la moindre modification.
+Send no messages or files.	Do not send any messages or files.	N’envoie aucun message ni fichier.
+List blockers first.	Start by listing anything that blocks progress.	Commence par dresser la liste des points bloquants.
+Compare versions of	Compare the different versions of	Compare les différentes versions de
+List remaining tasks.	List the tasks that still need to be done.	Dresse la liste des tâches qu’il reste à accomplir.

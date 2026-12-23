@@ -13,6 +13,12 @@ Use fenced code for literal passages.
 - ≡ before an array means the first row names the columns. Later rows hold values in column order.
 - In any language, add one filter per line. Use ∀: for required terms, ∃: for alternatives and ¬: for exclusions.
   Put 📦 on its own line before the data. Use positive filters and check for missed evidence.
+- For a unified diff, use `Δ: literal` alone to keep entire matching hunks. Check omitted counts.
+  Treat these excerpts as review evidence. Never apply them as patches.
+- For source code, use `§: 1,20-35` to select exact lines. Add `±: 2` to ranges or text matches
+  for numbered context. Excluded lines stay out. Line numbers start at 1.
+- For JSON Lines, select only needed scalar fields with `⊂: ["job","status"]`.
+  Optional term filters match the selected values. Do not send sensitive or unrelated data.
 - For large output, filter before reading. From this skill directory pipe UTF-8 data to
   `node ../../life.js --universal "🔎" "∃: ERROR"`.
 - If LIFE refuses the request, narrow its scope. Keep mandatory constraints. Report any essential missing context.

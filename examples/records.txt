@@ -1,0 +1,8 @@
+Report build failures by job.
+⊂: ["job","status","exitCode"]
+∀: failed
+📦
+{"job":"types","status":"passed","exitCode":0,"elapsed":12,"runner":"runner-a","internal":"example-only"}
+{"job":"lint","status":"failed","exitCode":1,"elapsed":9,"runner":"runner-c","internal":"example-only"}
+{"job":"docs","status":"passed","exitCode":0,"elapsed":7,"runner":"runner-d","internal":"example-only"}
+{"job":"test","status":"failed","exitCode":2,"elapsed":42,"runner":"runner-b","internal":"example-only"}

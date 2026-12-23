@@ -1,0 +1,62 @@
+Repro bug in	Reproduis le bug dans	Reproduce the bug in	Reproduce el error en
+Find why	Cherche pourquoi	Figure out why	Averigua por qué
+Explain this error from	Explique-moi cette erreur renvoyée par	Explain this error returned by	Explícame este error devuelto por
+Find root cause of	Trouve la cause profonde de	Identify the underlying cause of	Identifica la causa raíz de
+Trace call order for	Trace l’ordre des appels à	Trace the order of calls to	Rastrea el orden de las llamadas a
+Find first commit breaking	Trouve le premier commit qui a cassé	Find the first commit that broke	Encuentra el primer commit que rompió
+Fix crash in	Corrige le plantage dans	Fix the crash in	Corrige el fallo que hace que se cierre
+Fix memory leak in	Corrige la fuite de mémoire dans	Fix the memory leak in	Corrige la fuga de memoria en
+Add unit tests for	Ajoute des tests unitaires pour	Write unit tests to cover	Añade pruebas unitarias para
+Add a regression test for	Ajoute un test de non-régression pour	Write a regression test that covers	Añade una prueba de regresión para
+Run all tests in	Exécute tous les tests dans	Run the entire test suite in	Ejecuta todas las pruebas de
+Rerun only failed tests in	Relance uniquement les tests qui ont échoué dans	Rerun only the tests that failed in	Vuelve a ejecutar solo las pruebas que fallaron en
+Test edge cases for	Teste les cas limites de	Check the edge cases for	Prueba los casos límite de
+Mock calls to	Utilise un mock pour les appels à	Use a mock for calls to	Utiliza un mock para las llamadas a
+Explain why this test fails	Explique pourquoi ce test échoue	Explain to me why this test is failing	Explícame por qué falla esta prueba
+Don't skip tests in	Ne saute aucun test dans	Do not skip any tests in	No te saltes ninguna prueba de
+Refactor function	Refactorise la fonction	Refactor the function	Refactoriza la función
+Extract a helper from	Extrais une fonction auxiliaire de	Extract a helper function from	Extrae una función auxiliar de
+Remove duplicate code in	Supprime le code dupliqué dans	Remove the duplicated code in	Elimina el código duplicado en
+Simplify logic in	Simplifie la logique dans	Simplify the logic in	Simplifica la lógica de
+Rename all references to	Renomme toutes les références à	Rename every single reference to	Cambia el nombre de todas las referencias a
+Keep behavior unchanged in	Ne change pas le comportement dans	Do not change the behavior in	No cambies el comportamiento de
+Remove all unused imports from	Supprime tous les imports inutilisés dans	Remove all unused import statements from	Elimina todas las importaciones que no se usan en
+Review PR	Relis la pull request	Review pull request	Revisa la pull request
+Check for regressions in	Vérifie s’il y a des régressions dans	Check whether there are any regressions in	Comprueba si hay regresiones en
+Flag breaking changes in	Signale les changements incompatibles dans	Flag any breaking changes in	Señala los cambios incompatibles en
+Check for races in	Cherche les conditions de concurrence dans	Look for race conditions in	Busca condiciones de carrera en
+Explain the diff between	Explique les différences de code entre	Explain the code differences between	Explica las diferencias de código entre
+List missing tests for	Liste les tests manquants pour	Tell me which tests are missing for	Enumera las pruebas que faltan para
+Upgrade dependency	Mets à niveau la dépendance	Upgrade the dependency	Actualiza la dependencia
+Pin the version of	Épingle la version de	Pin the exact version of	Fija la versión de
+Check compatibility with	Vérifie la compatibilité avec	Check for compatibility with	Comprueba la compatibilidad con
+List outdated dependencies in	Liste les dépendances à mettre à jour dans	Show me the list of outdated dependencies in	Enumera las dependencias desactualizadas de
+Resolve version conflicts in	Résous les conflits de versions dans	Resolve the version conflicts in	Resuelve los conflictos de versiones en
+Don't update the lockfile	Ne mets pas à jour le fichier de verrouillage	Do not update the lockfile	No actualices el archivo de bloqueo
+Add API endpoint for	Ajoute un point de terminaison d’API pour	Add an API endpoint for	Añade un endpoint de API para
+Validate request bodies for	Valide le corps des requêtes pour	Validate the request bodies for	Valida el cuerpo de las solicitudes para
+Check HTTP status for	Vérifie le code de statut HTTP pour	Check the HTTP status code for	Comprueba el código de estado HTTP de
+Document response fields for	Documente les champs de la réponse pour	Document the fields in the response for	Documenta los campos de la respuesta de
+Add pagination to	Ajoute la pagination à	Implement pagination support for	Añade paginación a
+Retry only on	Ne réessaie qu’en cas de	Only retry in the event of	Reintenta solo en caso de
+Keep API compatibility with	Maintiens la compatibilité de l’API avec	Keep the API compatible with	Mantén la compatibilidad de la API con
+Profile CPU usage in	Analyse le profil de consommation CPU dans	Profile the CPU usage in	Analiza el perfil de uso de CPU en
+Measure peak RAM for	Mesure le pic de consommation de mémoire vive pour	Measure peak RAM usage for	Mide el consumo máximo de RAM de
+Benchmark before and after	Mesure les performances avant et après	Run benchmarks before and after	Mide el rendimiento antes y después de
+Measure p95 latency for	Mesure le 95e centile de la latence pour	Measure the 95th percentile latency for	Mide el percentil 95 de la latencia de
+Find slow DB queries in	Identifie les requêtes lentes en base de données dans	Find the slow database queries in	Identifica las consultas lentas a la base de datos en
+Reduce load time for	Réduis le temps de chargement de	Reduce the loading time for	Reduce el tiempo de carga de
+Write DB migration for	Écris une migration de base de données pour	Write a database migration for	Escribe una migración de base de datos para
+Dry-run migration on	Fais une simulation de la migration sur	Do a dry run of the migration on	Simula la migración en
+Back up DB before	Sauvegarde la base de données avant de	Back up the database before	Haz una copia de seguridad de la base de datos antes de
+Compare row counts in	Compare le nombre de lignes dans	Compare the number of rows in	Compara el número de filas en
+Check for nulls in	Vérifie la présence de valeurs NULL dans	Check whether there are null values in	Comprueba si hay valores nulos en
+Add DB index on	Crée un index de base de données sur	Create a database index on	Crea un índice de base de datos en
+Don't drop the table	Ne supprime pas la table	Do not drop the table	No elimines la tabla
+Fix layout on	Corrige la mise en page sur	Fix the layout on	Corrige la disposición de los elementos en
+Make the component responsive	Rends le composant adaptable aux différentes tailles d’écran	Make the component adapt to different screen sizes	Haz que el componente se adapte a distintos tamaños de pantalla
+Check keyboard navigation in	Vérifie la navigation au clavier dans	Check that keyboard navigation works in	Comprueba la navegación por teclado en
+Add accessible names to	Ajoute des noms accessibles à	Give accessible names to the following elements	Añade nombres accesibles a
+Show a spinner while	Affiche une roue de chargement pendant que	Display a loading spinner while	Muestra un indicador giratorio de carga mientras
+Keep button disabled until	Garde le bouton désactivé jusqu’à ce que	Keep the button disabled until	Mantén el botón desactivado hasta que
+Preserve keyboard focus when	Conserve le focus clavier lorsque	Keep the keyboard focus unchanged when	Mantén el foco del teclado cuando

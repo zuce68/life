@@ -1,5 +1,26 @@
 {
+  "requests": {
+    "coding": {
+      "n": 12,
+      "before": 328,
+      "after": 293,
+      "smaller": 8,
+      "larger": 0
+    },
+    "general": {
+      "n": 12,
+      "before": 223,
+      "after": 187,
+      "smaller": 10,
+      "larger": 0
+    }
+  },
   "themes": {
+    "coding": {
+      "candidates": 186,
+      "active": 186,
+      "observed": 0
+    },
     "dev": {
       "candidates": 128,
       "active": 128,
@@ -8,6 +29,11 @@
     "everyday": {
       "candidates": 120,
       "active": 120,
+      "observed": 0
+    },
+    "general": {
+      "candidates": 195,
+      "active": 195,
       "observed": 0
     },
     "labels": {
@@ -24,6 +50,11 @@
       "candidates": 120,
       "active": 120,
       "observed": 0
+    },
+    "requests": {
+      "candidates": 109,
+      "active": 107,
+      "observed": 1
     },
     "unicode": {
       "candidates": 86,
@@ -46,12 +77,33 @@
       "preview": "🎯🐈🐕📤",
       "preview_tokens": 8
     },
+    "checklist": {
+      "before": 44,
+      "after": 37,
+      "compact": "Review the patch.\n- [ ] No file edits.\n- [ ] 🔒 Keep the public API.\n- [ ] 📤 one finding per line.\n- [ ] No commits.",
+      "preview": "🔒📤",
+      "preview_tokens": 4
+    },
     "demo": {
       "before": 108,
       "after": 44,
       "compact": "🎯 explain why login failed.\n🔒 Do not edit auth.ts.\n📤 One cause and one test.\n📎 \"ERROR auth 401 token expired\"\n📎 \"ERROR auth clock skew 72s\"",
       "preview": "🎯🔒📤🧪📎⚠️",
       "preview_tokens": 14
+    },
+    "diff": {
+      "before": 166,
+      "after": 74,
+      "compact": "Review cache expiry only.\n~~~diff\n[omitted 1 file, 2 hunks]\n--- a/cache.js\n+++ b/cache.js\n@@ -3,3 +3,3 @@ function expired(item) {\n   const now = Date.now();\n-  return item.expiresAt < now;\n+  return item.expiresAt <= now;\n }\n~~~",
+      "preview": "💬",
+      "preview_tokens": 2
+    },
+    "lines": {
+      "before": 80,
+      "after": 47,
+      "compact": "Review the boundary conditions.\n1│export function clamp(value, min, max) {\n6│  if (value < min) return min;\n7│  if (value > max) return max;\n8│  return value;",
+      "preview": "🗜️",
+      "preview_tokens": 4
     },
     "logic": {
       "before": 37,
@@ -80,6 +132,13 @@
       "compact": "🎯 plan a meal for four.\nOven temperature: 175 °C\nCooking time: 20 min\n🔒 No peanuts.",
       "preview": "🌡️🎯🍳🔒🥜",
       "preview_tokens": 11
+    },
+    "records": {
+      "before": 136,
+      "after": 31,
+      "compact": "Report build failures by job.\n≡[[\"job\",\"status\",\"exitCode\"],[\"lint\",\"failed\",1],[\"test\",\"failed\",2]]",
+      "preview": "≡🧪",
+      "preview_tokens": 5
     },
     "repetition": {
       "before": 45,
@@ -122,13 +181,20 @@
       "compact": "🔎\n📎 \"東京 503 /api\"\n📎 \"თბილისი 503 /api\"",
       "preview": "🔎📎",
       "preview_tokens": 4
+    },
+    "window": {
+      "before": 129,
+      "after": 47,
+      "compact": "Explain the failing assertion.\nNo file edits.\n10│FAIL expiry.spec.ts\n12│AssertionError: expected true, got false\n13│    at expired (cache.ts:14)\n14│    at expiry.spec.ts:28",
+      "preview": "🔒",
+      "preview_tokens": 2
     }
   },
   "daily": {
     "n": 3031,
     "before": 46172,
-    "after": 45218,
-    "smaller": 402,
+    "after": 45201,
+    "smaller": 409,
     "larger": 0
   },
   "daily_excluded": 2,
@@ -144,10 +210,10 @@
     "larger": 0
   },
   "controlled": {
-    "n": 750,
-    "before": 16888,
-    "after": 14213,
-    "smaller": 737,
+    "n": 1240,
+    "before": 28786,
+    "after": 24452,
+    "smaller": 1225,
     "larger": 0
   },
   "demo": {
@@ -157,8 +223,8 @@
     "smaller": 1,
     "larger": 0
   },
-  "active": 732,
-  "candidates": 755,
+  "active": 1220,
+  "candidates": 1245,
   "top_trigrams": [
     [
       "What is the",
@@ -1490,6 +1556,1866 @@
       "local": 0,
       "tokens": 5,
       "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Reproduis le bug dans",
+      "life": "Repro bug in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Reproduce the bug in",
+      "life": "Repro bug in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Reproduce el error en",
+      "life": "Repro bug in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Cherche pourquoi",
+      "life": "Find why",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Figure out why",
+      "life": "Find why",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Averigua por qué",
+      "life": "Find why",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Explique-moi cette erreur renvoyée par",
+      "life": "Explain this error from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explain this error returned by",
+      "life": "Explain this error from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explícame este error devuelto por",
+      "life": "Explain this error from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Trouve la cause profonde de",
+      "life": "Find root cause of",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Identify the underlying cause of",
+      "life": "Find root cause of",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Identifica la causa raíz de",
+      "life": "Find root cause of",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Trace l’ordre des appels à",
+      "life": "Trace call order for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Trace the order of calls to",
+      "life": "Trace call order for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Rastrea el orden de las llamadas a",
+      "life": "Trace call order for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Trouve le premier commit qui a cassé",
+      "life": "Find first commit breaking",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Find the first commit that broke",
+      "life": "Find first commit breaking",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Encuentra el primer commit que rompió",
+      "life": "Find first commit breaking",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Corrige le plantage dans",
+      "life": "Fix crash in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Fix the crash in",
+      "life": "Fix crash in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Corrige el fallo que hace que se cierre",
+      "life": "Fix crash in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Corrige la fuite de mémoire dans",
+      "life": "Fix memory leak in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Fix the memory leak in",
+      "life": "Fix memory leak in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Corrige la fuga de memoria en",
+      "life": "Fix memory leak in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ajoute des tests unitaires pour",
+      "life": "Add unit tests for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Write unit tests to cover",
+      "life": "Add unit tests for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Añade pruebas unitarias para",
+      "life": "Add unit tests for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ajoute un test de non-régression pour",
+      "life": "Add a regression test for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Write a regression test that covers",
+      "life": "Add a regression test for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Añade una prueba de regresión para",
+      "life": "Add a regression test for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Exécute tous les tests dans",
+      "life": "Run all tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Run the entire test suite in",
+      "life": "Run all tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ejecuta todas las pruebas de",
+      "life": "Run all tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Relance uniquement les tests qui ont échoué dans",
+      "life": "Rerun only failed tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Rerun only the tests that failed in",
+      "life": "Rerun only failed tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Vuelve a ejecutar solo las pruebas que fallaron en",
+      "life": "Rerun only failed tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Teste les cas limites de",
+      "life": "Test edge cases for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Check the edge cases for",
+      "life": "Test edge cases for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Prueba los casos límite de",
+      "life": "Test edge cases for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Utilise un mock pour les appels à",
+      "life": "Mock calls to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Use a mock for calls to",
+      "life": "Mock calls to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Utiliza un mock para las llamadas a",
+      "life": "Mock calls to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Explique pourquoi ce test échoue",
+      "life": "Explain why this test fails",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Explain to me why this test is failing",
+      "life": "Explain why this test fails",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Explícame por qué falla esta prueba",
+      "life": "Explain why this test fails",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ne saute aucun test dans",
+      "life": "Don't skip tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not skip any tests in",
+      "life": "Don't skip tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "No te saltes ninguna prueba de",
+      "life": "Don't skip tests in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Refactorise la fonction",
+      "life": "Refactor function",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Refactor the function",
+      "life": "Refactor function",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Refactoriza la función",
+      "life": "Refactor function",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Extrais une fonction auxiliaire de",
+      "life": "Extract a helper from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Extract a helper function from",
+      "life": "Extract a helper from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Extrae una función auxiliar de",
+      "life": "Extract a helper from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Supprime le code dupliqué dans",
+      "life": "Remove duplicate code in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Remove the duplicated code in",
+      "life": "Remove duplicate code in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Elimina el código duplicado en",
+      "life": "Remove duplicate code in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Simplifie la logique dans",
+      "life": "Simplify logic in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Simplify the logic in",
+      "life": "Simplify logic in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Simplifica la lógica de",
+      "life": "Simplify logic in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Renomme toutes les références à",
+      "life": "Rename all references to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Rename every single reference to",
+      "life": "Rename all references to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Cambia el nombre de todas las referencias a",
+      "life": "Rename all references to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ne change pas le comportement dans",
+      "life": "Keep behavior unchanged in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not change the behavior in",
+      "life": "Keep behavior unchanged in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "No cambies el comportamiento de",
+      "life": "Keep behavior unchanged in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Supprime tous les imports inutilisés dans",
+      "life": "Remove all unused imports from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Remove all unused import statements from",
+      "life": "Remove all unused imports from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Elimina todas las importaciones que no se usan en",
+      "life": "Remove all unused imports from",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Relis la pull request",
+      "life": "Review PR",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Review pull request",
+      "life": "Review PR",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Revisa la pull request",
+      "life": "Review PR",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Vérifie s’il y a des régressions dans",
+      "life": "Check for regressions in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Check whether there are any regressions in",
+      "life": "Check for regressions in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Comprueba si hay regresiones en",
+      "life": "Check for regressions in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Signale les changements incompatibles dans",
+      "life": "Flag breaking changes in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Flag any breaking changes in",
+      "life": "Flag breaking changes in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Señala los cambios incompatibles en",
+      "life": "Flag breaking changes in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Cherche les conditions de concurrence dans",
+      "life": "Check for races in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Look for race conditions in",
+      "life": "Check for races in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Busca condiciones de carrera en",
+      "life": "Check for races in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explique les différences de code entre",
+      "life": "Explain the diff between",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explain the code differences between",
+      "life": "Explain the diff between",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explica las diferencias de código entre",
+      "life": "Explain the diff between",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Liste les tests manquants pour",
+      "life": "List missing tests for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Tell me which tests are missing for",
+      "life": "List missing tests for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Enumera las pruebas que faltan para",
+      "life": "List missing tests for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mets à niveau la dépendance",
+      "life": "Upgrade dependency",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Upgrade the dependency",
+      "life": "Upgrade dependency",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Actualiza la dependencia",
+      "life": "Upgrade dependency",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Épingle la version de",
+      "life": "Pin the version of",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Pin the exact version of",
+      "life": "Pin the version of",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Fija la versión de",
+      "life": "Pin the version of",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Vérifie la compatibilité avec",
+      "life": "Check compatibility with",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Check for compatibility with",
+      "life": "Check compatibility with",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Comprueba la compatibilidad con",
+      "life": "Check compatibility with",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Liste les dépendances à mettre à jour dans",
+      "life": "List outdated dependencies in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Show me the list of outdated dependencies in",
+      "life": "List outdated dependencies in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Enumera las dependencias desactualizadas de",
+      "life": "List outdated dependencies in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Résous les conflits de versions dans",
+      "life": "Resolve version conflicts in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Resolve the version conflicts in",
+      "life": "Resolve version conflicts in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Resuelve los conflictos de versiones en",
+      "life": "Resolve version conflicts in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ne mets pas à jour le fichier de verrouillage",
+      "life": "Don't update the lockfile",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Do not update the lockfile",
+      "life": "Don't update the lockfile",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "No actualices el archivo de bloqueo",
+      "life": "Don't update the lockfile",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ajoute un point de terminaison d’API pour",
+      "life": "Add API endpoint for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Add an API endpoint for",
+      "life": "Add API endpoint for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Añade un endpoint de API para",
+      "life": "Add API endpoint for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Valide le corps des requêtes pour",
+      "life": "Validate request bodies for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Validate the request bodies for",
+      "life": "Validate request bodies for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Valida el cuerpo de las solicitudes para",
+      "life": "Validate request bodies for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Vérifie le code de statut HTTP pour",
+      "life": "Check HTTP status for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Check the HTTP status code for",
+      "life": "Check HTTP status for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Comprueba el código de estado HTTP de",
+      "life": "Check HTTP status for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Documente les champs de la réponse pour",
+      "life": "Document response fields for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Document the fields in the response for",
+      "life": "Document response fields for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Documenta los campos de la respuesta de",
+      "life": "Document response fields for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ajoute la pagination à",
+      "life": "Add pagination to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Implement pagination support for",
+      "life": "Add pagination to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Añade paginación a",
+      "life": "Add pagination to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Ne réessaie qu’en cas de",
+      "life": "Retry only on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Only retry in the event of",
+      "life": "Retry only on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Reintenta solo en caso de",
+      "life": "Retry only on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Maintiens la compatibilité de l’API avec",
+      "life": "Keep API compatibility with",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Keep the API compatible with",
+      "life": "Keep API compatibility with",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mantén la compatibilidad de la API con",
+      "life": "Keep API compatibility with",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Analyse le profil de consommation CPU dans",
+      "life": "Profile CPU usage in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Profile the CPU usage in",
+      "life": "Profile CPU usage in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Analiza el perfil de uso de CPU en",
+      "life": "Profile CPU usage in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mesure le pic de consommation de mémoire vive pour",
+      "life": "Measure peak RAM for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Measure peak RAM usage for",
+      "life": "Measure peak RAM for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mide el consumo máximo de RAM de",
+      "life": "Measure peak RAM for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mesure les performances avant et après",
+      "life": "Benchmark before and after",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Run benchmarks before and after",
+      "life": "Benchmark before and after",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mide el rendimiento antes y después de",
+      "life": "Benchmark before and after",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mesure le 95e centile de la latence pour",
+      "life": "Measure p95 latency for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 13,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Measure the 95th percentile latency for",
+      "life": "Measure p95 latency for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Mide el percentil 95 de la latencia de",
+      "life": "Measure p95 latency for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Identifie les requêtes lentes en base de données dans",
+      "life": "Find slow DB queries in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Find the slow database queries in",
+      "life": "Find slow DB queries in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Identifica las consultas lentas a la base de datos en",
+      "life": "Find slow DB queries in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Réduis le temps de chargement de",
+      "life": "Reduce load time for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Reduce the loading time for",
+      "life": "Reduce load time for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Reduce el tiempo de carga de",
+      "life": "Reduce load time for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Écris une migration de base de données pour",
+      "life": "Write DB migration for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Write a database migration for",
+      "life": "Write DB migration for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Escribe una migración de base de datos para",
+      "life": "Write DB migration for",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Fais une simulation de la migration sur",
+      "life": "Dry-run migration on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do a dry run of the migration on",
+      "life": "Dry-run migration on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Simula la migración en",
+      "life": "Dry-run migration on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Sauvegarde la base de données avant de",
+      "life": "Back up DB before",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Back up the database before",
+      "life": "Back up DB before",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Haz una copia de seguridad de la base de datos antes de",
+      "life": "Back up DB before",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Compare le nombre de lignes dans",
+      "life": "Compare row counts in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Compare the number of rows in",
+      "life": "Compare row counts in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Compara el número de filas en",
+      "life": "Compare row counts in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Vérifie la présence de valeurs NULL dans",
+      "life": "Check for nulls in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Check whether there are null values in",
+      "life": "Check for nulls in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Comprueba si hay valores nulos en",
+      "life": "Check for nulls in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Crée un index de base de données sur",
+      "life": "Add DB index on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Create a database index on",
+      "life": "Add DB index on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Crea un índice de base de datos en",
+      "life": "Add DB index on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ne supprime pas la table",
+      "life": "Don't drop the table",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not drop the table",
+      "life": "Don't drop the table",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "No elimines la tabla",
+      "life": "Don't drop the table",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Corrige la mise en page sur",
+      "life": "Fix layout on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Fix the layout on",
+      "life": "Fix layout on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Corrige la disposición de los elementos en",
+      "life": "Fix layout on",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Rends le composant adaptable aux différentes tailles d’écran",
+      "life": "Make the component responsive",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Make the component adapt to different screen sizes",
+      "life": "Make the component responsive",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Haz que el componente se adapte a distintos tamaños de pantalla",
+      "life": "Make the component responsive",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Vérifie la navigation au clavier dans",
+      "life": "Check keyboard navigation in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Check that keyboard navigation works in",
+      "life": "Check keyboard navigation in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Comprueba la navegación por teclado en",
+      "life": "Check keyboard navigation in",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ajoute des noms accessibles à",
+      "life": "Add accessible names to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Give accessible names to the following elements",
+      "life": "Add accessible names to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Añade nombres accesibles a",
+      "life": "Add accessible names to",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Affiche une roue de chargement pendant que",
+      "life": "Show a spinner while",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Display a loading spinner while",
+      "life": "Show a spinner while",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Muestra un indicador giratorio de carga mientras",
+      "life": "Show a spinner while",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Garde le bouton désactivé jusqu’à ce que",
+      "life": "Keep button disabled until",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Keep the button disabled until",
+      "life": "Keep button disabled until",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Mantén el botón desactivado hasta que",
+      "life": "Keep button disabled until",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Conserve le focus clavier lorsque",
+      "life": "Preserve keyboard focus when",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Keep the keyboard focus unchanged when",
+      "life": "Preserve keyboard focus when",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Mantén el foco del teclado cuando",
+      "life": "Preserve keyboard focus when",
+      "theme": "coding",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
       "active": true
     },
     {
@@ -3970,6 +5896,1956 @@
       "local": 0,
       "tokens": 7,
       "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Avant de répondre, vérifie les points suivants:",
+      "life": "Before answering, check:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Before answering, check the following points:",
+      "life": "Before answering, check:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Antes de responder, comprueba los siguientes puntos:",
+      "life": "Before answering, check:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Pour chaque affirmation, vérifie sa concordance avec",
+      "life": "Verify each claim against",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Check each claim for consistency with",
+      "life": "Verify each claim against",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Comprueba que cada afirmación concuerde con",
+      "life": "Verify each claim against",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Refais le calcul des totaux suivants:",
+      "life": "Recalculate these totals:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Calculate the following totals again:",
+      "life": "Recalculate these totals:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Vuelve a calcular los siguientes totales:",
+      "life": "Recalculate these totals:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Vérifie si les dates suivantes sont incompatibles entre elles:",
+      "life": "Check these dates for conflicts:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 13,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Check whether any of the following dates conflict with each other:",
+      "life": "Check these dates for conflicts:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Comprueba si hay conflictos entre las siguientes fechas:",
+      "life": "Check these dates for conflicts:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Signale toute différence constatée entre",
+      "life": "Flag discrepancies between",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Report any discrepancies you find between",
+      "life": "Flag discrepancies between",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Señala cualquier discrepancia que encuentres entre",
+      "life": "Flag discrepancies between",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Vérifie pour chaque entrée si elle apparaît plusieurs fois.",
+      "life": "Check every entry for duplicates.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Check whether each entry appears more than once.",
+      "life": "Check every entry for duplicates.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Comprueba si cada entrada aparece más de una vez.",
+      "life": "Check every entry for duplicates.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Dresse la liste des affirmations non vérifiées.",
+      "life": "List unverified claims.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "List the claims that have not been verified.",
+      "life": "List unverified claims.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Enumera las afirmaciones que no se han verificado.",
+      "life": "List unverified claims.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "En cas de doute, demande-moi des précisions sur",
+      "life": "If unclear, ask me about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "If anything is unclear, ask me for clarification about",
+      "life": "If unclear, ask me about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "En caso de duda, pídeme aclaraciones sobre",
+      "life": "If unclear, ask me about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "En cas d’ambiguïté, énumère les interprétations possibles.",
+      "life": "If ambiguous, list possible readings.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 17,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "If there is any ambiguity, list the possible interpretations.",
+      "life": "If ambiguous, list possible readings.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "En caso de ambigüedad, enumera las interpretaciones posibles.",
+      "life": "If ambiguous, list possible readings.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 15,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Demande des précisions avant de faire des suppositions sur",
+      "life": "Ask before assuming anything about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ask for clarification before making any assumptions about",
+      "life": "Ask before assuming anything about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Pide aclaraciones antes de hacer suposiciones sobre",
+      "life": "Ask before assuming anything about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Indique les hypothèses que tu as faites concernant",
+      "life": "State your assumptions about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Specify the assumptions you have made about",
+      "life": "State your assumptions about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explica qué supuestos has hecho sobre",
+      "life": "State your assumptions about",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Si la réponse est inconnue, écris exactement ce qui suit:",
+      "life": "If answer unknown, write exactly:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 14,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "If the answer is unknown, write exactly the following:",
+      "life": "If answer unknown, write exactly:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Si se desconoce la respuesta, escribe exactamente lo siguiente:",
+      "life": "If answer unknown, write exactly:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Ne devine jamais les valeurs manquantes.",
+      "life": "Never guess missing values.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Never try to guess the values that are missing.",
+      "life": "Never guess missing values.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Nunca intentes adivinar los valores que faltan.",
+      "life": "Never guess missing values.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Fais clairement la distinction entre faits et hypothèses.",
+      "life": "Distinguish facts from assumptions.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Make a clear distinction between facts and assumptions.",
+      "life": "Distinguish facts from assumptions.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Distingue claramente entre hechos y suposiciones.",
+      "life": "Distinguish facts from assumptions.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Appuie-toi exclusivement sur les sources suivantes:",
+      "life": "Use only these sources:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Base your answer exclusively on the following sources:",
+      "life": "Use only these sources:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Basa tu respuesta exclusivamente en las siguientes fuentes:",
+      "life": "Use only these sources:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Privilégie les sources primaires pour",
+      "life": "Prefer primary sources for",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Give preference to primary sources for",
+      "life": "Prefer primary sources for",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Da preferencia a las fuentes primarias para",
+      "life": "Prefer primary sources for",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Indique la source de chaque donnée chiffrée.",
+      "life": "Cite each figure’s source.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Cite the source of each numerical figure.",
+      "life": "Cite each figure’s source.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Cita la fuente de cada dato numérico.",
+      "life": "Cite each figure’s source.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Ajoute pour chaque affirmation un lien vers sa source.",
+      "life": "Link each claim to its source.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Provide a link to the source of each claim.",
+      "life": "Link each claim to its source.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Añade un enlace a la fuente de cada afirmación.",
+      "life": "Link each claim to its source.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Indique les numéros de page correspondant à",
+      "life": "Give page numbers for",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Provide the page numbers corresponding to",
+      "life": "Give page numbers for",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Indica los números de página correspondientes a",
+      "life": "Give page numbers for",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Cite mot pour mot le passage qui étaye",
+      "life": "Quote the passage supporting",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Quote the passage that provides support for",
+      "life": "Quote the passage supporting",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Cita textualmente el pasaje que respalda",
+      "life": "Quote the passage supporting",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Si les sources divergent, explique en quoi elles divergent.",
+      "life": "If sources disagree, explain how.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "If the sources disagree, explain how they differ.",
+      "life": "If sources disagree, explain how.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Si las fuentes discrepan, explica en qué difieren.",
+      "life": "If sources disagree, explain how.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Rédige ta réponse exclusivement en",
+      "life": "Reply only in",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Write your entire response exclusively in",
+      "life": "Reply only in",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Redacta tu respuesta exclusivamente en",
+      "life": "Reply only in",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Commence ta réponse par les mots suivants:",
+      "life": "Start your answer with",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Begin your answer with the following words:",
+      "life": "Start your answer with",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Empieza tu respuesta con las siguientes palabras:",
+      "life": "Start your answer with",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Termine ta réponse par les mots suivants:",
+      "life": "End your answer with",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "End your answer with the following words:",
+      "life": "End your answer with",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Termina tu respuesta con las siguientes palabras:",
+      "life": "End your answer with",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Utilise les titres suivants dans cet ordre:",
+      "life": "Use these headings in order:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Use the following headings in the order shown:",
+      "life": "Use these headings in order:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Usa los siguientes títulos en este orden:",
+      "life": "Use these headings in order:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Présente les résultats dans un tableau avec les colonnes suivantes:",
+      "life": "Tabulate results with columns:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 13,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Present the results in a table with the following columns:",
+      "life": "Tabulate results with columns:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Presenta los resultados en una tabla con las siguientes columnas:",
+      "life": "Tabulate results with columns:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Présente les dates au format suivant:",
+      "life": "Use this date format:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Use the following format for dates:",
+      "life": "Use this date format:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Usa el siguiente formato para las fechas:",
+      "life": "Use this date format:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Place chaque élément sur une ligne distincte.",
+      "life": "Give one item per line.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Put each item on a separate line.",
+      "life": "Give one item per line.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Escribe cada elemento en una línea distinta.",
+      "life": "Give one item per line.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Conserve toutes les décimales de chaque nombre.",
+      "life": "Keep all decimal places.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Retain all decimal places of every number.",
+      "life": "Keep all decimal places.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Conserva todos los decimales de cada número.",
+      "life": "Keep all decimal places.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Fais une comparaison des options suivantes:",
+      "life": "Compare these options:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Make a comparison of the following options:",
+      "life": "Compare these options:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Haz una comparación de las siguientes opciones:",
+      "life": "Compare these options:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Compare les options en fonction de",
+      "life": "Compare options by",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Compare the options on the basis of",
+      "life": "Compare options by",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Compara las opciones en función de",
+      "life": "Compare options by",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Applique les mêmes critères à toutes les options.",
+      "life": "Use identical criteria for all options.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Apply the same criteria to every option.",
+      "life": "Use identical criteria for all options.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Aplica los mismos criterios a todas las opciones.",
+      "life": "Use identical criteria for all options.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Énumère les avantages et les inconvénients de chaque option.",
+      "life": "List pros and cons for each option.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 14,
+      "converted": 8,
+      "active": true
+    },
+    {
+      "source": "List the advantages and disadvantages of each option.",
+      "life": "List pros and cons for each option.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 8,
+      "active": true
+    },
+    {
+      "source": "Enumera las ventajas y desventajas de cada opción.",
+      "life": "List pros and cons for each option.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 8,
+      "active": true
+    },
+    {
+      "source": "Classe les options de la moins chère à la plus chère.",
+      "life": "Rank options from cheapest to priciest.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 9,
+      "active": true
+    },
+    {
+      "source": "Rank the options from the least expensive to the most expensive.",
+      "life": "Rank options from cheapest to priciest.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 9,
+      "active": true
+    },
+    {
+      "source": "Ordena las opciones de la más barata a la más cara.",
+      "life": "Rank options from cheapest to priciest.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 13,
+      "converted": 9,
+      "active": true
+    },
+    {
+      "source": "En cas d’égalité, donne la préférence à",
+      "life": "If tied, favor",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "In the event of a tie, give preference to",
+      "life": "If tied, favor",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "En caso de empate, da preferencia a",
+      "life": "If tied, favor",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Justifie ta recommandation en t’appuyant sur",
+      "life": "Justify your recommendation using",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Give reasons for your recommendation based on",
+      "life": "Justify your recommendation using",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Justifica tu recomendación basándote en",
+      "life": "Justify your recommendation using",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Résume en une seule phrase le texte suivant:",
+      "life": "Summarize in one sentence:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Summarize the following text in a single sentence:",
+      "life": "Summarize in one sentence:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Resume el siguiente texto en una sola frase:",
+      "life": "Summarize in one sentence:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Rédige un résumé distinct pour chaque section.",
+      "life": "Summarize each section separately.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Write a separate summary for each section.",
+      "life": "Summarize each section separately.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Escribe un resumen independiente para cada sección.",
+      "life": "Summarize each section separately.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Résume les modifications apportées depuis",
+      "life": "Summarize changes since",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Provide a summary of the changes made since",
+      "life": "Summarize changes since",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Haz un resumen de los cambios realizados desde",
+      "life": "Summarize changes since",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Limite ton résumé aux points suivants:",
+      "life": "Summarize only these points:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Limit your summary to the following points:",
+      "life": "Summarize only these points:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Limita tu resumen a los siguientes puntos:",
+      "life": "Summarize only these points:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Conserve toutes les exceptions dans le résumé.",
+      "life": "Keep all exceptions in the summary.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Include every exception in the summary without omission.",
+      "life": "Keep all exceptions in the summary.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Conserva todas las excepciones en el resumen.",
+      "life": "Keep all exceptions in the summary.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Termine par un bref récapitulatif de",
+      "life": "End with a recap of",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Finish with a brief summary of",
+      "life": "End with a recap of",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Termina con un breve resumen de",
+      "life": "End with a recap of",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Commence par identifier",
+      "life": "First identify",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Begin by identifying",
+      "life": "First identify",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Empieza por identificar",
+      "life": "First identify",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Exécute les étapes suivantes dans l’ordre indiqué:",
+      "life": "Follow these steps in order:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Carry out the following steps in the order given:",
+      "life": "Follow these steps in order:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Realiza los siguientes pasos en el orden indicado:",
+      "life": "Follow these steps in order:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Avant de passer à la suite, assure-toi que",
+      "life": "Before proceeding, verify that",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Before moving on to the next step, make sure that",
+      "life": "Before proceeding, verify that",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Antes de continuar, asegúrate de que",
+      "life": "Before proceeding, verify that",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ne passe à la suite que si",
+      "life": "Proceed only if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Move on to the next step only if",
+      "life": "Proceed only if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Pasa al siguiente paso solo si",
+      "life": "Proceed only if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Arrête-toi immédiatement dans le cas où",
+      "life": "Stop immediately if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Stop immediately in the event that",
+      "life": "Stop immediately if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Detente de inmediato en caso de que",
+      "life": "Stop immediately if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "À la fin de chaque étape, indique",
+      "life": "After each step, report",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "At the end of each step, report",
+      "life": "After each step, report",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Al terminar cada paso, indica",
+      "life": "After each step, report",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Répète l’opération jusqu’à ce que",
+      "life": "Repeat until",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Repeat this operation until",
+      "life": "Repeat until",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Repite la operación hasta que",
+      "life": "Repeat until",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Demande-moi de confirmer",
+      "life": "Ask me to confirm",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ask me for confirmation of",
+      "life": "Ask me to confirm",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Pídeme que confirme",
+      "life": "Ask me to confirm",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Attends mon autorisation avant de",
+      "life": "Wait for my approval before",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Wait until I give you permission before",
+      "life": "Wait for my approval before",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Espera a que te dé permiso antes de",
+      "life": "Wait for my approval before",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Obtiens l’autorisation de",
+      "life": "Get approval from",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Obtain permission from",
+      "life": "Get approval from",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Obtén la autorización de",
+      "life": "Get approval from",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Consulte d’abord les personnes suivantes:",
+      "life": "Consult these people first:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Consult the following people first:",
+      "life": "Consult these people first:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Consulta primero a las siguientes personas:",
+      "life": "Consult these people first:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Confie chacune des tâches à",
+      "life": "Assign each task to",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Assign each of the tasks to",
+      "life": "Assign each task to",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Asigna cada una de las tareas a",
+      "life": "Assign each task to",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Préviens-moi immédiatement dans le cas où",
+      "life": "Notify me immediately if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Let me know immediately in the event that",
+      "life": "Notify me immediately if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Avísame de inmediato en caso de que",
+      "life": "Notify me immediately if",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ne contacte personne sans mon autorisation préalable.",
+      "life": "Don't contact anyone without my approval.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Do not contact anyone unless I have given you permission.",
+      "life": "Don't contact anyone without my approval.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "No contactes con nadie sin mi permiso.",
+      "life": "Don't contact anyone without my approval.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Examine uniquement",
+      "life": "Review only",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Limit your review to",
+      "life": "Review only",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Revisa únicamente",
+      "life": "Review only",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 3,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Limite tes modifications à",
+      "life": "Edit only",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Restrict your edits to",
+      "life": "Edit only",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Limita tus modificaciones a",
+      "life": "Edit only",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 2,
+      "active": true
+    },
+    {
+      "source": "Laisse les éléments suivants en l’état:",
+      "life": "Leave unchanged:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Leave the following items unchanged:",
+      "life": "Leave unchanged:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Deja los siguientes elementos sin cambios:",
+      "life": "Leave unchanged:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Éléments à exclure de l’examen:",
+      "life": "Exclude from review:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Items to exclude from the review:",
+      "life": "Exclude from review:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Elementos que debes excluir de la revisión:",
+      "life": "Exclude from review:",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Travaille uniquement sur une copie.",
+      "life": "Work only on a copy.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Do all your work on a copy only.",
+      "life": "Work only on a copy.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Trabaja únicamente sobre una copia.",
+      "life": "Work only on a copy.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Fais une sauvegarde avant toute modification.",
+      "life": "Back up before any changes.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Make a backup before making any changes.",
+      "life": "Back up before any changes.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Haz una copia de seguridad antes de realizar cualquier cambio.",
+      "life": "Back up before any changes.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Propose des modifications sans les appliquer.",
+      "life": "Suggest changes without applying them.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Suggest changes without putting them into effect.",
+      "life": "Suggest changes without applying them.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Propón cambios sin llevarlos a cabo.",
+      "life": "Suggest changes without applying them.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Ne supprime jamais l’original.",
+      "life": "Never delete the original.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Never delete the original version.",
+      "life": "Never delete the original.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Nunca elimines la versión original.",
+      "life": "Never delete the original.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ne publie rien sans mon autorisation.",
+      "life": "Don't publish without my approval.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Do not publish anything unless I have given my approval.",
+      "life": "Don't publish without my approval.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "No publiques nada sin mi autorización.",
+      "life": "Don't publish without my approval.",
+      "theme": "general",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 6,
       "active": true
     },
     {
@@ -6860,6 +10736,1096 @@
       "local": 0,
       "tokens": 7,
       "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Fix the bug in",
+      "life": "Fix bug in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Corrige le bug dans",
+      "life": "Fix bug in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Arregla el error en",
+      "life": "Fix bug in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Identify the root cause of",
+      "life": "Find root cause of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Find the root cause of",
+      "life": "Find root cause of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Identifie la cause profonde de",
+      "life": "Find root cause of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Determina la causa raíz de",
+      "life": "Find root cause of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Find every occurrence of a reference to",
+      "life": "Find all references to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Trouve toutes les références à",
+      "life": "Find all references to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Busca todas las referencias a",
+      "life": "Find all references to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not change the existing behavior.",
+      "life": "Keep behavior unchanged.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ne modifie pas le comportement actuel.",
+      "life": "Keep behavior unchanged.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "No cambies el comportamiento actual.",
+      "life": "Keep behavior unchanged.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Run the existing tests before making any changes.",
+      "life": "Run existing tests first.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Exécute les tests existants avant toute modification.",
+      "life": "Run existing tests first.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ejecuta las pruebas existentes antes de hacer cambios.",
+      "life": "Run existing tests first.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Do not edit files outside of",
+      "life": "No edits outside",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Ne modifie aucun fichier en dehors de",
+      "life": "No edits outside",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "No edites archivos fuera de",
+      "life": "No edits outside",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Limit your review to the changes in the diff.",
+      "life": "Review only the diff.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Limite la revue aux changements du diff.",
+      "life": "Review only the diff.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "The only thing you may change is",
+      "life": "Edits allowed only to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "La seule chose que tu peux modifier est",
+      "life": "Edits allowed only to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Show the smallest possible patch for",
+      "life": "Show the minimal patch for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Montre le plus petit correctif possible pour",
+      "life": "Show the minimal patch for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Find code that is no longer used in",
+      "life": "Find unused code in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Repère le code qui n’est plus utilisé dans",
+      "life": "Find unused code in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Write a function that can",
+      "life": "Write a function to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Écris une fonction permettant de",
+      "life": "Write a function to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Escribe una función que permita",
+      "life": "Write a function to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Give me an example of how to use",
+      "life": "Show usage example for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Donne-moi un exemple d’utilisation de",
+      "life": "Show usage example for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explain to me how to",
+      "life": "Explain how to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Explique-moi comment faire pour",
+      "life": "Explain how to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Explícame cómo puedo",
+      "life": "Explain how to",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Write automated tests covering the following cases:",
+      "life": "Automate tests for:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Écris des tests automatisés couvrant les cas suivants:",
+      "life": "Automate tests for:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Check whether there are duplicate entries in",
+      "life": "Check for duplicates in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Vérifie s’il existe des doublons dans",
+      "life": "Check for duplicates in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not remove any existing tests.",
+      "life": "Keep existing tests.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Ne supprime aucun test existant.",
+      "life": "Keep existing tests.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not remove or change any existing comments.",
+      "life": "Preserve existing comments.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ne supprime ni ne change les commentaires existants.",
+      "life": "Preserve existing comments.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Maintain backward compatibility with",
+      "life": "Keep backward compatibility with",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 4,
+      "converted": 4,
+      "active": false
+    },
+    {
+      "source": "Assure la rétrocompatibilité avec",
+      "life": "Keep backward compatibility with",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "List all commands that failed and their exit codes.",
+      "life": "Report failed commands and exit codes.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Indique toutes les commandes en échec et leurs codes de sortie.",
+      "life": "Report failed commands and exit codes.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 14,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Do not install any additional packages.",
+      "life": "No new package installs.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "N’installe aucun paquet supplémentaire.",
+      "life": "No new package installs.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Give me the exact commands needed for",
+      "life": "Show exact commands for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Indique les commandes exactes nécessaires pour",
+      "life": "Show exact commands for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Explain what the following stack trace means:",
+      "life": "Explain this stack trace:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Explique la signification de cette trace de pile:",
+      "life": "Explain this stack trace:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Identify the dependencies that are not being used in",
+      "life": "Find unused dependencies in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Détecte les dépendances qui ne sont pas utilisées dans",
+      "life": "Find unused dependencies in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Check whether there are any memory leaks in",
+      "life": "Check for memory leaks in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Vérifie s’il y a des fuites de mémoire dans",
+      "life": "Check for memory leaks in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 13,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Make sure empty input is handled in",
+      "life": "Handle empty input in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Assure la gestion des entrées vides dans",
+      "life": "Handle empty input in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Look for possible off-by-one errors in",
+      "life": "Check for off-by-one errors in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Cherche les erreurs de décalage d’une unité dans",
+      "life": "Check for off-by-one errors in",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 7,
+      "active": true
+    },
+    {
+      "source": "Give me the results of the tests for",
+      "life": "Report test results for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Fournis les résultats des tests pour",
+      "life": "Report test results for",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Compare the advantages and disadvantages of",
+      "life": "Compare pros and cons of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Compare les avantages et les inconvénients de",
+      "life": "Compare pros and cons of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Compara las ventajas y desventajas de",
+      "life": "Compare pros and cons of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Summarize the following text in three bullet points.",
+      "life": "Summarize in 3 bullets:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 8,
+      "active": true
+    },
+    {
+      "source": "Résume le texte suivant en trois points.",
+      "life": "Summarize in 3 bullets:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 8,
+      "active": true
+    },
+    {
+      "source": "Resume el texto siguiente en tres puntos.",
+      "life": "Summarize in 3 bullets:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 8,
+      "active": false
+    },
+    {
+      "source": "Provide a concise summary of",
+      "life": "Briefly summarize",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Give me a brief summary of",
+      "life": "Briefly summarize",
+      "theme": "requests",
+      "train": 1,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Donne-moi un résumé concis de",
+      "life": "Briefly summarize",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Dame un resumen breve de",
+      "life": "Briefly summarize",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Give me a step-by-step explanation of",
+      "life": "Explain step by step:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Explique-moi étape par étape le processus suivant:",
+      "life": "Explain step by step:",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "List the risks associated with",
+      "life": "List the risks of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Dresse la liste des risques associés à",
+      "life": "List the risks of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Identify the risks associated with",
+      "life": "Identify risks of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Identifie les risques associés à",
+      "life": "Identify risks of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Give me a list of the assumptions behind",
+      "life": "List the assumptions behind",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Dresse la liste des hypothèses qui sous-tendent",
+      "life": "List the assumptions behind",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Summarize the key points of",
+      "life": "Summarize key points of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Fais une synthèse des points clés de",
+      "life": "Summarize key points of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Describe the steps required to reproduce",
+      "life": "Describe how to reproduce",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 6,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Décris les étapes nécessaires pour reproduire",
+      "life": "Describe how to reproduce",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Do not change the order of the items.",
+      "life": "Keep the original order.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ne change pas l’ordre des éléments.",
+      "life": "Keep the original order.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Use the same units of measurement as",
+      "life": "Use the same units as",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Utilise les mêmes unités de mesure que",
+      "life": "Use the same units as",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Do not round any of the numbers.",
+      "life": "Do not round.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "N’arrondis aucune des valeurs numériques.",
+      "life": "Do not round.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Keep all of the original line breaks.",
+      "life": "Preserve line breaks.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Conserve tous les sauts de ligne d’origine.",
+      "life": "Preserve line breaks.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Do not alter any text inside quotation marks.",
+      "life": "Keep quoted text unchanged.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ne modifie aucun texte entre guillemets.",
+      "life": "Keep quoted text unchanged.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Give me just the final answer with no other text.",
+      "life": "Return only the final answer.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Réponds uniquement par le résultat final.",
+      "life": "Return only the final answer.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 9,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Use only the data that I provided.",
+      "life": "Use only supplied data.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Utilise exclusivement les données que je t’ai fournies.",
+      "life": "Use only supplied data.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Ask me before making any changes.",
+      "life": "Ask before any changes.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 7,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Demande-moi avant de procéder à la moindre modification.",
+      "life": "Ask before any changes.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 11,
+      "converted": 5,
+      "active": true
+    },
+    {
+      "source": "Do not send any messages or files.",
+      "life": "Send no messages or files.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "N’envoie aucun message ni fichier.",
+      "life": "Send no messages or files.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 6,
+      "active": true
+    },
+    {
+      "source": "Start by listing anything that blocks progress.",
+      "life": "List blockers first.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 8,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Commence par dresser la liste des points bloquants.",
+      "life": "List blockers first.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 12,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Compare the different versions of",
+      "life": "Compare versions of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "Compare les différentes versions de",
+      "life": "Compare versions of",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 5,
+      "converted": 3,
+      "active": true
+    },
+    {
+      "source": "List the tasks that still need to be done.",
+      "life": "List remaining tasks.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 10,
+      "converted": 4,
+      "active": true
+    },
+    {
+      "source": "Dresse la liste des tâches qu’il reste à accomplir.",
+      "life": "List remaining tasks.",
+      "theme": "requests",
+      "train": 0,
+      "local": 0,
+      "tokens": 13,
+      "converted": 4,
       "active": true
     },
     {

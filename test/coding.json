@@ -1,0 +1,8 @@
+[
+  {"input":"Relance uniquement les tests qui ont échoué dans `tests/auth` si RUN_DB=1, sans relancer les autres.","keep":"`tests/auth` si RUN_DB=1, sans relancer les autres."},
+  {"input":"Do not update the lockfile `pnpm-lock.yaml` even if the upgrade to v3.0.0-rc.2 fails.","keep":"`pnpm-lock.yaml` even if the upgrade to v3.0.0-rc.2 fails."},
+  {"input":"Reintenta solo en caso de HTTP 503 en `GET /items?limit=0`, nunca en HTTP 429.","keep":"HTTP 503 en `GET /items?limit=0`, nunca en HTTP 429."},
+  {"input":"Measure the 95th percentile latency for `POST /v2/search` at 1,250 req/s with a 99.50 ms budget.","keep":"`POST /v2/search` at 1,250 req/s with a 99.50 ms budget."},
+  {"input":"Fais une simulation de la migration sur `staging_02` uniquement après validation par Léa. Ne touche jamais à la production.","keep":"`staging_02` uniquement après validation par Léa. Ne touche jamais à la production."},
+  {"input":"Mantén el botón desactivado hasta que el usuario acepte las condiciones y `isReady === true`.","keep":"el usuario acepte las condiciones y `isReady === true`."}
+]

@@ -1,0 +1,12 @@
+Review the boundary conditions.
+§: 1,6-8
+📦
+export function clamp(value, min, max) {
+  if (!Number.isFinite(value)) {
+    throw new TypeError("Expected a finite value");
+  }
+  // Apply inclusive bounds.
+  if (value < min) return min;
+  if (value > max) return max;
+  return value;
+}

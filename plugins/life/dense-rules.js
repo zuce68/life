@@ -613,6 +613,12 @@ const LIFE_DENSE_RULES = [
     "cost": 5
   },
   {
+    "source": "Identify any issues that prevent further progress",
+    "target": "Identify blockers",
+    "position": "prefix",
+    "cost": 5
+  },
+  {
     "source": "If the sources disagree, explain how they differ.",
     "target": "If sources disagree, explain how.",
     "position": "whole",
@@ -691,10 +697,22 @@ const LIFE_DENSE_RULES = [
     "cost": 7
   },
   {
+    "source": "Indique les éléments qui empêchent de poursuivre",
+    "target": "Signale les blocages",
+    "position": "prefix",
+    "cost": 4
+  },
+  {
     "source": "Muestra un indicador giratorio de carga mientras",
     "target": "Show a spinner while",
     "position": "prefix",
     "cost": 5
+  },
+  {
+    "source": "Proporciona un resumen de los cambios realizados",
+    "target": "Resume los cambios",
+    "position": "prefix",
+    "cost": 6
   },
   {
     "source": "Relance uniquement les tests qui ont échoué dans",
@@ -793,6 +811,12 @@ const LIFE_DENSE_RULES = [
     "cost": 7
   },
   {
+    "source": "Only report issues that block further progress.",
+    "target": "Report blockers only.",
+    "position": "whole",
+    "cost": 4
+  },
+  {
     "source": "Résultats des tests de performance comparatifs:",
     "target": "Benchmark results:",
     "position": "prefix",
@@ -853,10 +877,22 @@ const LIFE_DENSE_RULES = [
     "cost": 7
   },
   {
+    "source": "Fournis un résumé des modifications effectuées",
+    "target": "Résume les changements",
+    "position": "prefix",
+    "cost": 5
+  },
+  {
     "source": "Haz un resumen de los cambios realizados desde",
     "target": "Summarize changes since",
     "position": "prefix",
     "cost": 3
+  },
+  {
+    "source": "Identify any issues that are blocking progress",
+    "target": "Identify blockers",
+    "position": "prefix",
+    "cost": 5
   },
   {
     "source": "Identify which animal is domesticated or wild:",
@@ -1063,6 +1099,12 @@ const LIFE_DENSE_RULES = [
     "cost": 7
   },
   {
+    "source": "Effectue une vérification pour déterminer si",
+    "target": "Vérifie si",
+    "position": "prefix",
+    "cost": 4
+  },
+  {
     "source": "Escribe cada elemento en una línea distinta.",
     "target": "Give one item per line.",
     "position": "whole",
@@ -1135,6 +1177,12 @@ const LIFE_DENSE_RULES = [
     "cost": 5
   },
   {
+    "source": "Verzichte auf eine einleitende Vorbemerkung.",
+    "target": "Ohne Einleitung.",
+    "position": "whole",
+    "cost": 8
+  },
+  {
     "source": "debug the failing continuous integration job",
     "target": "debug failing CI job",
     "position": "prefix",
@@ -1165,6 +1213,18 @@ const LIFE_DENSE_RULES = [
     "cost": 4
   },
   {
+    "source": "Avoid filler words and unnecessary phrases.",
+    "target": "Skip filler.",
+    "position": "whole",
+    "cost": 4
+  },
+  {
+    "source": "Avoid unnecessary filler words and phrases.",
+    "target": "Skip filler.",
+    "position": "whole",
+    "cost": 4
+  },
+  {
     "source": "Begin your answer with the following words:",
     "target": "Start your answer with",
     "position": "prefix",
@@ -1181,6 +1241,12 @@ const LIFE_DENSE_RULES = [
     "target": "Check for memory leaks in",
     "position": "prefix",
     "cost": 3
+  },
+  {
+    "source": "Clearly state any assumptions that you make",
+    "target": "State assumptions",
+    "position": "prefix",
+    "cost": 5
   },
   {
     "source": "Compare the advantages and disadvantages of",
@@ -1213,6 +1279,12 @@ const LIFE_DENSE_RULES = [
     "cost": 5
   },
   {
+    "source": "Do not provide intermediate status updates.",
+    "target": "No intermediate updates.",
+    "position": "whole",
+    "cost": 3
+  },
+  {
     "source": "Elementos que debes excluir de la revisión:",
     "target": "Exclude from review:",
     "position": "prefix",
@@ -1235,6 +1307,24 @@ const LIFE_DENSE_RULES = [
     "target": "Compare these options:",
     "position": "prefix",
     "cost": 4
+  },
+  {
+    "source": "Fasse die vorgenommenen Änderungen zusammen",
+    "target": "Fasse Änderungen zusammen",
+    "position": "prefix",
+    "cost": 3
+  },
+  {
+    "source": "Fournis une seule et unique réponse finale.",
+    "target": "Une seule réponse finale.",
+    "position": "whole",
+    "cost": 5
+  },
+  {
+    "source": "Gib nur eine einzige abschließende Antwort.",
+    "target": "Eine finale Antwort.",
+    "position": "whole",
+    "cost": 6
   },
   {
     "source": "Indique les numéros de page correspondant à",
@@ -1267,6 +1357,12 @@ const LIFE_DENSE_RULES = [
     "cost": 8
   },
   {
+    "source": "No incluyas ningún preámbulo introductorio.",
+    "target": "Sin preámbulo.",
+    "position": "whole",
+    "cost": 6
+  },
+  {
     "source": "Preserve all identifiers exactly as written",
     "target": "Keep exact IDs",
     "position": "prefix",
@@ -1289,6 +1385,12 @@ const LIFE_DENSE_RULES = [
     "target": "Quote the passage supporting",
     "position": "prefix",
     "cost": 3
+  },
+  {
+    "source": "Realiza una comprobación para determinar si",
+    "target": "Verifica si",
+    "position": "prefix",
+    "cost": 5
   },
   {
     "source": "Specify the assumptions you have made about",
@@ -1435,6 +1537,12 @@ const LIFE_DENSE_RULES = [
     "cost": 5
   },
   {
+    "source": "Do not send intermediate progress updates.",
+    "target": "No intermediate updates.",
+    "position": "whole",
+    "cost": 3
+  },
+  {
     "source": "En caso de duda, pídeme aclaraciones sobre",
     "target": "If unclear, ask me about",
     "position": "prefix",
@@ -1571,6 +1679,12 @@ const LIFE_DENSE_RULES = [
     "target": "End your answer with",
     "position": "prefix",
     "cost": 4
+  },
+  {
+    "source": "Explicitly state any assumptions you made",
+    "target": "State assumptions",
+    "position": "prefix",
+    "cost": 5
   },
   {
     "source": "In the event of a tie, give preference to",
@@ -1771,6 +1885,18 @@ const LIFE_DENSE_RULES = [
     "cost": 2
   },
   {
+    "source": "Do not include an introductory preamble.",
+    "target": "Skip preamble.",
+    "position": "whole",
+    "cost": 4
+  },
+  {
+    "source": "Do not repeat information unnecessarily.",
+    "target": "Avoid unnecessary repetition.",
+    "position": "whole",
+    "cost": 2
+  },
+  {
     "source": "Garde le bouton désactivé jusqu’à ce que",
     "target": "Keep button disabled until",
     "position": "prefix",
@@ -1945,6 +2071,12 @@ const LIFE_DENSE_RULES = [
     "cost": 1
   },
   {
+    "source": "Évite de répéter les mêmes informations.",
+    "target": "Évite les répétitions.",
+    "position": "whole",
+    "cost": 3
+  },
+  {
     "source": "Arrête-toi immédiatement dans le cas où",
     "target": "Stop immediately if",
     "position": "prefix",
@@ -2083,6 +2215,12 @@ const LIFE_DENSE_RULES = [
     "cost": 3
   },
   {
+    "source": "Ne fournis qu'une seule réponse finale.",
+    "target": "Une seule réponse finale.",
+    "position": "whole",
+    "cost": 4
+  },
+  {
     "source": "Nombre de promenades du chien par jour:",
     "target": "🐕 walks/day",
     "position": "prefix",
@@ -2105,6 +2243,12 @@ const LIFE_DENSE_RULES = [
     "target": "No new package installs.",
     "position": "whole",
     "cost": 2
+  },
+  {
+    "source": "Only report the changes that were made.",
+    "target": "Report changes only.",
+    "position": "whole",
+    "cost": 4
   },
   {
     "source": "Provide an explanation of the following",
@@ -2251,6 +2395,12 @@ const LIFE_DENSE_RULES = [
     "cost": 4
   },
   {
+    "source": "Carry out a check to determine whether",
+    "target": "Check whether",
+    "position": "prefix",
+    "cost": 5
+  },
+  {
     "source": "Check whether there are null values in",
     "target": "Check for nulls in",
     "position": "prefix",
@@ -2389,6 +2539,12 @@ const LIFE_DENSE_RULES = [
     "cost": 4
   },
   {
+    "source": "N'inclus pas de préambule introductif.",
+    "target": "Sans préambule.",
+    "position": "whole",
+    "cost": 6
+  },
+  {
     "source": "Ne modifie pas le comportement actuel.",
     "target": "Keep behavior unchanged.",
     "position": "whole",
@@ -2411,6 +2567,12 @@ const LIFE_DENSE_RULES = [
     "target": "Don't publish without my approval.",
     "position": "whole",
     "cost": 1
+  },
+  {
+    "source": "Proporciona una única respuesta final.",
+    "target": "Una respuesta final.",
+    "position": "whole",
+    "cost": 4
   },
   {
     "source": "Redacta tu respuesta exclusivamente en",
@@ -2503,6 +2665,12 @@ const LIFE_DENSE_RULES = [
     "cost": 6
   },
   {
+    "source": "Avoid repeating the same information.",
+    "target": "Avoid repetition.",
+    "position": "whole",
+    "cost": 3
+  },
+  {
     "source": "Calculate the following totals again:",
     "target": "Recalculate these totals:",
     "position": "prefix",
@@ -2549,6 +2717,12 @@ const LIFE_DENSE_RULES = [
     "target": "Keep the original order.",
     "position": "whole",
     "cost": 4
+  },
+  {
+    "source": "Do not include any introductory text.",
+    "target": "Skip preamble.",
+    "position": "whole",
+    "cost": 3
   },
   {
     "source": "Do not introduce any new dependencies",
@@ -2605,6 +2779,12 @@ const LIFE_DENSE_RULES = [
     "cost": 3
   },
   {
+    "source": "Keep your wording concise and direct.",
+    "target": "Use concise wording.",
+    "position": "whole",
+    "cost": 3
+  },
+  {
     "source": "Mantén el botón desactivado hasta que",
     "target": "Keep button disabled until",
     "position": "prefix",
@@ -2639,6 +2819,12 @@ const LIFE_DENSE_RULES = [
     "target": "Compare",
     "position": "prefix",
     "cost": 5
+  },
+  {
+    "source": "Provide a summary of the changes made",
+    "target": "Summarize changes",
+    "position": "prefix",
+    "cost": 3
   },
   {
     "source": "Présente les dates au format suivant:",
@@ -2941,6 +3127,12 @@ const LIFE_DENSE_RULES = [
     "cost": 3
   },
   {
+    "source": "Perform a check to determine whether",
+    "target": "Check whether",
+    "position": "prefix",
+    "cost": 4
+  },
+  {
     "source": "Propón cambios sin llevarlos a cabo.",
     "target": "Suggest changes without applying them.",
     "position": "whole",
@@ -2951,6 +3143,12 @@ const LIFE_DENSE_RULES = [
     "target": "Search query:",
     "position": "prefix",
     "cost": 5
+  },
+  {
+    "source": "Respond with one final message only.",
+    "target": "One final reply.",
+    "position": "whole",
+    "cost": 3
   },
   {
     "source": "Résous les conflits de versions dans",
@@ -2975,6 +3173,12 @@ const LIFE_DENSE_RULES = [
     "target": "SQL query:",
     "position": "prefix",
     "cost": 2
+  },
+  {
+    "source": "Summarize the changes that were made",
+    "target": "Summarize changes",
+    "position": "prefix",
+    "cost": 4
   },
   {
     "source": "Temperature for washing the laundry:",
@@ -3169,6 +3373,12 @@ const LIFE_DENSE_RULES = [
     "cost": 4
   },
   {
+    "source": "Evita repetir la misma información.",
+    "target": "Evita repeticiones.",
+    "position": "whole",
+    "cost": 1
+  },
+  {
     "source": "Expected HTTP response status code:",
     "target": "Expected HTTP status:",
     "position": "prefix",
@@ -3293,6 +3503,12 @@ const LIFE_DENSE_RULES = [
     "target": "Rerun only failed tests in",
     "position": "prefix",
     "cost": 2
+  },
+  {
+    "source": "Réponds avec un seul message final.",
+    "target": "Une seule réponse finale.",
+    "position": "whole",
+    "cost": 4
   },
   {
     "source": "Señala los cambios incompatibles en",
@@ -3685,10 +3901,22 @@ const LIFE_DENSE_RULES = [
     "cost": 3
   },
   {
+    "source": "Produce a summary of your findings",
+    "target": "Summarize findings",
+    "position": "prefix",
+    "cost": 2
+  },
+  {
     "source": "Provide a summary of the following",
     "target": "Summarize",
     "position": "prefix",
     "cost": 3
+  },
+  {
+    "source": "Provide a summary of your findings",
+    "target": "Summarize findings",
+    "position": "prefix",
+    "cost": 2
   },
   {
     "source": "Provide step-by-step instructions:",
@@ -3925,6 +4153,12 @@ const LIFE_DENSE_RULES = [
     "cost": 2
   },
   {
+    "source": "Determine the underlying cause of",
+    "target": "Find the cause of",
+    "position": "prefix",
+    "cost": 1
+  },
+  {
     "source": "Dimensions de la toile à peindre:",
     "target": "Canvas size",
     "position": "prefix",
@@ -3951,6 +4185,12 @@ const LIFE_DENSE_RULES = [
   {
     "source": "Do not remove any existing tests.",
     "target": "Keep existing tests.",
+    "position": "whole",
+    "cost": 3
+  },
+  {
+    "source": "Do not send any progress updates.",
+    "target": "No progress updates.",
     "position": "whole",
     "cost": 3
   },
@@ -4103,6 +4343,12 @@ const LIFE_DENSE_RULES = [
     "target": "Validate request bodies for",
     "position": "prefix",
     "cost": 4
+  },
+  {
+    "source": "Vermeide unnötige Wiederholungen.",
+    "target": "Keine unnötigen Wiederholungen.",
+    "position": "whole",
+    "cost": 2
   },
   {
     "source": "aktueller Zustand des Repositorys",
@@ -4340,7 +4586,7 @@ const LIFE_DENSE_RULES = [
   },
   {
     "source": "Identify the underlying cause of",
-    "target": "Find root cause of",
+    "target": "Find the cause of",
     "position": "prefix",
     "cost": 1
   },
@@ -4453,6 +4699,12 @@ const LIFE_DENSE_RULES = [
     "cost": 7
   },
   {
+    "source": "Provide only one final response.",
+    "target": "One final reply.",
+    "position": "whole",
+    "cost": 2
+  },
+  {
     "source": "Rename every single reference to",
     "target": "Rename all references to",
     "position": "prefix",
@@ -4499,6 +4751,12 @@ const LIFE_DENSE_RULES = [
     "target": "Tone:",
     "position": "prefix",
     "cost": 5
+  },
+  {
+    "source": "Use concise and direct language.",
+    "target": "Use concise wording.",
+    "position": "whole",
+    "cost": 2
   },
   {
     "source": "Vitesse en kilomètres par heure:",
@@ -4987,6 +5245,12 @@ const LIFE_DENSE_RULES = [
     "cost": 2
   },
   {
+    "source": "Return only one final response.",
+    "target": "One final reply.",
+    "position": "whole",
+    "cost": 2
+  },
+  {
     "source": "Run benchmarks before and after",
     "target": "Benchmark before and after",
     "position": "prefix",
@@ -5235,6 +5499,12 @@ const LIFE_DENSE_RULES = [
   {
     "source": "CPU usage must be no more than",
     "target": "CPU usage ≤",
+    "position": "prefix",
+    "cost": 4
+  },
+  {
+    "source": "Carry out a review of the code",
+    "target": "Review the code",
     "position": "prefix",
     "cost": 4
   },
@@ -5971,6 +6241,12 @@ const LIFE_DENSE_RULES = [
     "cost": 4
   },
   {
+    "source": "Report only what has changed.",
+    "target": "Report changes only.",
+    "position": "whole",
+    "cost": 2
+  },
+  {
     "source": "Requirements to be satisfied:",
     "target": "Requirements:",
     "position": "prefix",
@@ -5987,6 +6263,12 @@ const LIFE_DENSE_RULES = [
     "target": "DB schema:",
     "position": "prefix",
     "cost": 5
+  },
+  {
+    "source": "Send a single final response.",
+    "target": "One final reply.",
+    "position": "whole",
+    "cost": 2
   },
   {
     "source": "Sort the findings by severity",
@@ -6451,6 +6733,12 @@ const LIFE_DENSE_RULES = [
     "cost": 6
   },
   {
+    "source": "Perform a review of the code",
+    "target": "Review the code",
+    "position": "prefix",
+    "cost": 3
+  },
+  {
     "source": "Plage de cellules à traiter:",
     "target": "Range:",
     "position": "prefix",
@@ -6485,6 +6773,12 @@ const LIFE_DENSE_RULES = [
     "target": "Reduce load time for",
     "position": "prefix",
     "cost": 2
+  },
+  {
+    "source": "Report only blocking issues.",
+    "target": "Report blockers only.",
+    "position": "whole",
+    "cost": 1
   },
   {
     "source": "Respond only in JSON format.",
@@ -6797,6 +7091,12 @@ const LIFE_DENSE_RULES = [
     "target": "💶",
     "position": "prefix",
     "cost": 3
+  },
+  {
+    "source": "Carry out a verification of",
+    "target": "Verify",
+    "position": "prefix",
+    "cost": 4
   },
   {
     "source": "Command to run for testing:",
@@ -8155,6 +8455,12 @@ const LIFE_DENSE_RULES = [
     "cost": 3
   },
   {
+    "source": "Perform a verification of",
+    "target": "Verify",
+    "position": "prefix",
+    "cost": 3
+  },
+  {
     "source": "Public visé par le texte:",
     "target": "Audience:",
     "position": "prefix",
@@ -9232,6 +9538,12 @@ const LIFE_DENSE_RULES = [
     "source": "Pivot table row fields:",
     "target": "Pivot rows:",
     "position": "prefix",
+    "cost": 2
+  },
+  {
+    "source": "Please reply only once.",
+    "target": "Reply once.",
+    "position": "whole",
     "cost": 2
   },
   {
@@ -10543,6 +10855,12 @@ const LIFE_DENSE_RULES = [
     "cost": 2
   },
   {
+    "source": "Send only one reply.",
+    "target": "Reply once.",
+    "position": "whole",
+    "cost": 2
+  },
+  {
     "source": "Set of real numbers:",
     "target": "ℝ",
     "position": "prefix",
@@ -11117,6 +11435,12 @@ const LIFE_DENSE_RULES = [
     "target": "🔎",
     "position": "prefix",
     "cost": 2
+  },
+  {
+    "source": "Respond only once.",
+    "target": "Reply once.",
+    "position": "whole",
+    "cost": 1
   },
   {
     "source": "Risks to consider:",

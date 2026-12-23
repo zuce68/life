@@ -126,7 +126,7 @@ python tools/dense.py .cache/agents .cache/dolly.jsonl
 ```
 
 The [source catalogs](tools/dense) and [measured rules](dense.json) include
-896 new eligible source phrases and 2,104 total Dense rules. A rule is eligible
+950 new eligible source phrases and 2,158 total Dense rules. A rule is eligible
 when the standalone cost decreases and no controlled context probe grows.
 Probes include punctuation, list marks, code-like suffixes and initial case
 variants. They are synthetic measurements. The matcher protects literal spans,

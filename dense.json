@@ -1,7 +1,7 @@
 {
   "encoding": "o200k_base",
-  "active": 2104,
-  "new": 896,
+  "active": 2158,
+  "new": 950,
   "rejected": 109,
   "rules": [
     {
@@ -821,6 +821,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Identify any issues that prevent further progress",
+      "target": "Identify blockers",
+      "position": "prefix",
+      "cost": 5,
+      "minimum": 5,
+      "theme": "anti-slop"
+    },
+    {
       "source": "If the sources disagree, explain how they differ.",
       "target": "If sources disagree, explain how.",
       "position": "whole",
@@ -925,12 +933,28 @@
       "theme": "legacy"
     },
     {
+      "source": "Indique les éléments qui empêchent de poursuivre",
+      "target": "Signale les blocages",
+      "position": "prefix",
+      "cost": 4,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Muestra un indicador giratorio de carga mientras",
       "target": "Show a spinner while",
       "position": "prefix",
       "cost": 5,
       "minimum": 4,
       "theme": "legacy"
+    },
+    {
+      "source": "Proporciona un resumen de los cambios realizados",
+      "target": "Resume los cambios",
+      "position": "prefix",
+      "cost": 6,
+      "minimum": 4,
+      "theme": "anti-slop"
     },
     {
       "source": "Relance uniquement les tests qui ont échoué dans",
@@ -1061,6 +1085,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Only report issues that block further progress.",
+      "target": "Report blockers only.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Résultats des tests de performance comparatifs:",
       "target": "Benchmark results:",
       "position": "prefix",
@@ -1141,12 +1173,28 @@
       "theme": "legacy"
     },
     {
+      "source": "Fournis un résumé des modifications effectuées",
+      "target": "Résume les changements",
+      "position": "prefix",
+      "cost": 5,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Haz un resumen de los cambios realizados desde",
       "target": "Summarize changes since",
       "position": "prefix",
       "cost": 3,
       "minimum": 3,
       "theme": "legacy"
+    },
+    {
+      "source": "Identify any issues that are blocking progress",
+      "target": "Identify blockers",
+      "position": "prefix",
+      "cost": 5,
+      "minimum": 5,
+      "theme": "anti-slop"
     },
     {
       "source": "Identify which animal is domesticated or wild:",
@@ -1421,6 +1469,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Effectue une vérification pour déterminer si",
+      "target": "Vérifie si",
+      "position": "prefix",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Escribe cada elemento en una línea distinta.",
       "target": "Give one item per line.",
       "position": "whole",
@@ -1517,6 +1573,14 @@
       "theme": "core"
     },
     {
+      "source": "Verzichte auf eine einleitende Vorbemerkung.",
+      "target": "Ohne Einleitung.",
+      "position": "whole",
+      "cost": 8,
+      "minimum": 8,
+      "theme": "anti-slop"
+    },
+    {
       "source": "debug the failing continuous integration job",
       "target": "debug failing CI job",
       "position": "prefix",
@@ -1557,6 +1621,22 @@
       "theme": "dev"
     },
     {
+      "source": "Avoid filler words and unnecessary phrases.",
+      "target": "Skip filler.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
+      "source": "Avoid unnecessary filler words and phrases.",
+      "target": "Skip filler.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Begin your answer with the following words:",
       "target": "Start your answer with",
       "position": "prefix",
@@ -1579,6 +1659,14 @@
       "cost": 3,
       "minimum": 3,
       "theme": "legacy"
+    },
+    {
+      "source": "Clearly state any assumptions that you make",
+      "target": "State assumptions",
+      "position": "prefix",
+      "cost": 5,
+      "minimum": 5,
+      "theme": "anti-slop"
     },
     {
       "source": "Compare the advantages and disadvantages of",
@@ -1621,6 +1709,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Do not provide intermediate status updates.",
+      "target": "No intermediate updates.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Elementos que debes excluir de la revisión:",
       "target": "Exclude from review:",
       "position": "prefix",
@@ -1651,6 +1747,30 @@
       "cost": 4,
       "minimum": 3,
       "theme": "legacy"
+    },
+    {
+      "source": "Fasse die vorgenommenen Änderungen zusammen",
+      "target": "Fasse Änderungen zusammen",
+      "position": "prefix",
+      "cost": 3,
+      "minimum": 2,
+      "theme": "anti-slop"
+    },
+    {
+      "source": "Fournis une seule et unique réponse finale.",
+      "target": "Une seule réponse finale.",
+      "position": "whole",
+      "cost": 5,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
+      "source": "Gib nur eine einzige abschließende Antwort.",
+      "target": "Eine finale Antwort.",
+      "position": "whole",
+      "cost": 6,
+      "minimum": 5,
+      "theme": "anti-slop"
     },
     {
       "source": "Indique les numéros de page correspondant à",
@@ -1693,6 +1813,14 @@
       "theme": "legacy"
     },
     {
+      "source": "No incluyas ningún preámbulo introductorio.",
+      "target": "Sin preámbulo.",
+      "position": "whole",
+      "cost": 6,
+      "minimum": 6,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Preserve all identifiers exactly as written",
       "target": "Keep exact IDs",
       "position": "prefix",
@@ -1723,6 +1851,14 @@
       "cost": 3,
       "minimum": 3,
       "theme": "legacy"
+    },
+    {
+      "source": "Realiza una comprobación para determinar si",
+      "target": "Verifica si",
+      "position": "prefix",
+      "cost": 5,
+      "minimum": 4,
+      "theme": "anti-slop"
     },
     {
       "source": "Specify the assumptions you have made about",
@@ -1917,6 +2053,14 @@
       "theme": "core"
     },
     {
+      "source": "Do not send intermediate progress updates.",
+      "target": "No intermediate updates.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "En caso de duda, pídeme aclaraciones sobre",
       "target": "If unclear, ask me about",
       "position": "prefix",
@@ -2099,6 +2243,14 @@
       "cost": 4,
       "minimum": 3,
       "theme": "legacy"
+    },
+    {
+      "source": "Explicitly state any assumptions you made",
+      "target": "State assumptions",
+      "position": "prefix",
+      "cost": 5,
+      "minimum": 4,
+      "theme": "anti-slop"
     },
     {
       "source": "In the event of a tie, give preference to",
@@ -2365,6 +2517,22 @@
       "theme": "legacy"
     },
     {
+      "source": "Do not include an introductory preamble.",
+      "target": "Skip preamble.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
+      "source": "Do not repeat information unnecessarily.",
+      "target": "Avoid unnecessary repetition.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Garde le bouton désactivé jusqu’à ce que",
       "target": "Keep button disabled until",
       "position": "prefix",
@@ -2597,6 +2765,14 @@
       "theme": "phrases"
     },
     {
+      "source": "Évite de répéter les mêmes informations.",
+      "target": "Évite les répétitions.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Arrête-toi immédiatement dans le cas où",
       "target": "Stop immediately if",
       "position": "prefix",
@@ -2781,6 +2957,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Ne fournis qu'une seule réponse finale.",
+      "target": "Une seule réponse finale.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Nombre de promenades du chien par jour:",
       "target": "🐕 walks/day",
       "position": "prefix",
@@ -2811,6 +2995,14 @@
       "cost": 2,
       "minimum": 2,
       "theme": "legacy"
+    },
+    {
+      "source": "Only report the changes that were made.",
+      "target": "Report changes only.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
     },
     {
       "source": "Provide an explanation of the following",
@@ -3005,6 +3197,14 @@
       "theme": "dev"
     },
     {
+      "source": "Carry out a check to determine whether",
+      "target": "Check whether",
+      "position": "prefix",
+      "cost": 5,
+      "minimum": 5,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Check whether there are null values in",
       "target": "Check for nulls in",
       "position": "prefix",
@@ -3189,6 +3389,14 @@
       "theme": "legacy"
     },
     {
+      "source": "N'inclus pas de préambule introductif.",
+      "target": "Sans préambule.",
+      "position": "whole",
+      "cost": 6,
+      "minimum": 6,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Ne modifie pas le comportement actuel.",
       "target": "Keep behavior unchanged.",
       "position": "whole",
@@ -3219,6 +3427,14 @@
       "cost": 1,
       "minimum": 1,
       "theme": "legacy"
+    },
+    {
+      "source": "Proporciona una única respuesta final.",
+      "target": "Una respuesta final.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 2,
+      "theme": "anti-slop"
     },
     {
       "source": "Redacta tu respuesta exclusivamente en",
@@ -3341,6 +3557,14 @@
       "theme": "commands"
     },
     {
+      "source": "Avoid repeating the same information.",
+      "target": "Avoid repetition.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Calculate the following totals again:",
       "target": "Recalculate these totals:",
       "position": "prefix",
@@ -3403,6 +3627,14 @@
       "cost": 4,
       "minimum": 4,
       "theme": "legacy"
+    },
+    {
+      "source": "Do not include any introductory text.",
+      "target": "Skip preamble.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
     },
     {
       "source": "Do not introduce any new dependencies",
@@ -3477,6 +3709,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Keep your wording concise and direct.",
+      "target": "Use concise wording.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Mantén el botón desactivado hasta que",
       "target": "Keep button disabled until",
       "position": "prefix",
@@ -3523,6 +3763,14 @@
       "cost": 5,
       "minimum": 5,
       "theme": "core"
+    },
+    {
+      "source": "Provide a summary of the changes made",
+      "target": "Summarize changes",
+      "position": "prefix",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
     },
     {
       "source": "Présente les dates au format suivant:",
@@ -3925,6 +4173,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Perform a check to determine whether",
+      "target": "Check whether",
+      "position": "prefix",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Propón cambios sin llevarlos a cabo.",
       "target": "Suggest changes without applying them.",
       "position": "whole",
@@ -3939,6 +4195,14 @@
       "cost": 5,
       "minimum": 5,
       "theme": "legacy"
+    },
+    {
+      "source": "Respond with one final message only.",
+      "target": "One final reply.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
     },
     {
       "source": "Résous les conflits de versions dans",
@@ -3971,6 +4235,14 @@
       "cost": 2,
       "minimum": 2,
       "theme": "core"
+    },
+    {
+      "source": "Summarize the changes that were made",
+      "target": "Summarize changes",
+      "position": "prefix",
+      "cost": 4,
+      "minimum": 2,
+      "theme": "anti-slop"
     },
     {
       "source": "Temperature for washing the laundry:",
@@ -4229,6 +4501,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Evita repetir la misma información.",
+      "target": "Evita repeticiones.",
+      "position": "whole",
+      "cost": 1,
+      "minimum": 0,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Expected HTTP response status code:",
       "target": "Expected HTTP status:",
       "position": "prefix",
@@ -4395,6 +4675,14 @@
       "cost": 2,
       "minimum": 1,
       "theme": "legacy"
+    },
+    {
+      "source": "Réponds avec un seul message final.",
+      "target": "Une seule réponse finale.",
+      "position": "whole",
+      "cost": 4,
+      "minimum": 3,
+      "theme": "anti-slop"
     },
     {
       "source": "Señala los cambios incompatibles en",
@@ -4917,12 +5205,28 @@
       "theme": "commands"
     },
     {
+      "source": "Produce a summary of your findings",
+      "target": "Summarize findings",
+      "position": "prefix",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Provide a summary of the following",
       "target": "Summarize",
       "position": "prefix",
       "cost": 3,
       "minimum": 3,
       "theme": "core"
+    },
+    {
+      "source": "Provide a summary of your findings",
+      "target": "Summarize findings",
+      "position": "prefix",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
     },
     {
       "source": "Provide step-by-step instructions:",
@@ -5237,6 +5541,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Determine the underlying cause of",
+      "target": "Find the cause of",
+      "position": "prefix",
+      "cost": 1,
+      "minimum": 1,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Dimensions de la toile à peindre:",
       "target": "Canvas size",
       "position": "prefix",
@@ -5275,6 +5587,14 @@
       "cost": 3,
       "minimum": 3,
       "theme": "legacy"
+    },
+    {
+      "source": "Do not send any progress updates.",
+      "target": "No progress updates.",
+      "position": "whole",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
     },
     {
       "source": "Explícame este error devuelto por",
@@ -5475,6 +5795,14 @@
       "cost": 4,
       "minimum": 3,
       "theme": "legacy"
+    },
+    {
+      "source": "Vermeide unnötige Wiederholungen.",
+      "target": "Keine unnötigen Wiederholungen.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 1,
+      "theme": "anti-slop"
     },
     {
       "source": "aktueller Zustand des Repositorys",
@@ -5790,11 +6118,11 @@
     },
     {
       "source": "Identify the underlying cause of",
-      "target": "Find root cause of",
+      "target": "Find the cause of",
       "position": "prefix",
       "cost": 1,
       "minimum": 1,
-      "theme": "legacy"
+      "theme": "anti-slop"
     },
     {
       "source": "Implement pagination support for",
@@ -5941,6 +6269,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Provide only one final response.",
+      "target": "One final reply.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Rename every single reference to",
       "target": "Rename all references to",
       "position": "prefix",
@@ -6003,6 +6339,14 @@
       "cost": 5,
       "minimum": 5,
       "theme": "legacy"
+    },
+    {
+      "source": "Use concise and direct language.",
+      "target": "Use concise wording.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
     },
     {
       "source": "Vitesse en kilomètres par heure:",
@@ -6653,6 +6997,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Return only one final response.",
+      "target": "One final reply.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Run benchmarks before and after",
       "target": "Benchmark before and after",
       "position": "prefix",
@@ -6987,6 +7339,14 @@
       "cost": 4,
       "minimum": 4,
       "theme": "dev"
+    },
+    {
+      "source": "Carry out a review of the code",
+      "target": "Review the code",
+      "position": "prefix",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
     },
     {
       "source": "Check the HTTP status code for",
@@ -7965,6 +8325,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Report only what has changed.",
+      "target": "Report changes only.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Requirements to be satisfied:",
       "target": "Requirements:",
       "position": "prefix",
@@ -7987,6 +8355,14 @@
       "cost": 5,
       "minimum": 5,
       "theme": "legacy"
+    },
+    {
+      "source": "Send a single final response.",
+      "target": "One final reply.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
     },
     {
       "source": "Sort the findings by severity",
@@ -8605,6 +8981,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Perform a review of the code",
+      "target": "Review the code",
+      "position": "prefix",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Plage de cellules à traiter:",
       "target": "Range:",
       "position": "prefix",
@@ -8651,6 +9035,14 @@
       "cost": 2,
       "minimum": 2,
       "theme": "legacy"
+    },
+    {
+      "source": "Report only blocking issues.",
+      "target": "Report blockers only.",
+      "position": "whole",
+      "cost": 1,
+      "minimum": 1,
+      "theme": "anti-slop"
     },
     {
       "source": "Respond only in JSON format.",
@@ -9067,6 +9459,14 @@
       "cost": 3,
       "minimum": 2,
       "theme": "legacy"
+    },
+    {
+      "source": "Carry out a verification of",
+      "target": "Verify",
+      "position": "prefix",
+      "cost": 4,
+      "minimum": 4,
+      "theme": "anti-slop"
     },
     {
       "source": "Command to run for testing:",
@@ -10877,6 +11277,14 @@
       "theme": "legacy"
     },
     {
+      "source": "Perform a verification of",
+      "target": "Verify",
+      "position": "prefix",
+      "cost": 3,
+      "minimum": 3,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Public visé par le texte:",
       "target": "Audience:",
       "position": "prefix",
@@ -12315,6 +12723,14 @@
       "cost": 2,
       "minimum": 2,
       "theme": "legacy"
+    },
+    {
+      "source": "Please reply only once.",
+      "target": "Reply once.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
     },
     {
       "source": "Refactorise la fonction",
@@ -14061,6 +14477,14 @@
       "theme": "core"
     },
     {
+      "source": "Send only one reply.",
+      "target": "Reply once.",
+      "position": "whole",
+      "cost": 2,
+      "minimum": 2,
+      "theme": "anti-slop"
+    },
+    {
       "source": "Set of real numbers:",
       "target": "ℝ",
       "position": "prefix",
@@ -14827,6 +15251,14 @@
       "cost": 2,
       "minimum": 1,
       "theme": "legacy"
+    },
+    {
+      "source": "Respond only once.",
+      "target": "Reply once.",
+      "position": "whole",
+      "cost": 1,
+      "minimum": 1,
+      "theme": "anti-slop"
     },
     {
       "source": "Risks to consider:",

@@ -1,0 +1,32 @@
+[
+  {
+    "input": "Provide only one final response.\nDo not send intermediate progress updates.\nAvoid repeating the same information.\nDo not include any introductory text.",
+    "expected": "One final reply.\nNo intermediate updates.\nAvoid repetition.\nSkip preamble.",
+    "before": 26,
+    "after": 15
+  },
+  {
+    "input": "Fournis une seule et unique réponse finale.\nÉvite de répéter les mêmes informations.\nFournis un résumé des modifications effectuées.",
+    "expected": "Une seule réponse finale.\nÉvite les répétitions.\nRésume les changements.",
+    "before": 29,
+    "after": 16
+  },
+  {
+    "input": "Proporciona una única respuesta final.\nEvita repetir la misma información.\nProporciona un resumen de los cambios realizados.",
+    "expected": "Una respuesta final.\nEvita repeticiones.\nResume los cambios.",
+    "before": 25,
+    "after": 14
+  },
+  {
+    "input": "Gib nur eine einzige abschließende Antwort.\nVermeide unnötige Wiederholungen.",
+    "expected": "Eine finale Antwort.\nKeine unnötigen Wiederholungen.",
+    "before": 20,
+    "after": 12
+  },
+  {
+    "input": "Check whether the migration may delete files.\nReport only blocking issues.\nDo not include any introductory text.\nDo not run commands.",
+    "expected": "Check whether the migration may delete files.\nReport blockers only.\nSkip preamble.\n¬ run commands.",
+    "before": 25,
+    "after": 20
+  }
+]

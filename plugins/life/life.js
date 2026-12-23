@@ -148,6 +148,27 @@ const LIFE = (() => {
     return size(value)<size(minified) ? value : minified;
   }
 
+  function isDataMarker(line, universal) {
+    return line.trimEnd()==='📦' || (!universal && /^(?:données|data)\s*:\s*$/iu.test(line));
+  }
+
+  function hasDataMarker(lines, universal) {
+    let fence = null;
+    for (const line of lines) {
+      if (fence) {
+        if (line.trim() === fence) fence = null;
+        continue;
+      }
+      const code = line.match(/^\s*(`{3,}|~{3,})/);
+      if (code) {
+        fence = code[1];
+        continue;
+      }
+      if (isDataMarker(line, universal)) return true;
+    }
+    return false;
+  }
+
   function convert(input, {universal=false, brief=false, exact=false, dense=false, maxBytes=limit}={}) {
     if (!Number.isInteger(maxBytes) || maxBytes<1 || maxBytes>limit)
       fail('Budget must be an integer from 1 to 2048 bytes.');
@@ -163,6 +184,7 @@ const LIFE = (() => {
       return {message,readable:input,kept:0,rows:0,bytes:size(message),inputBytes:size(input),maxBytes,rewrites:0};
     }
     const lines = input.split(/\r?\n/);
+    const denseWithoutData = dense && !hasDataMarker(lines, universal);
     const filters = {all: [], any: [], none: [], diff: []};
     let radius = null, ranges = null, columns = null;
     const prompt = [], readable = [], literal = new Set();
@@ -182,7 +204,7 @@ const LIFE = (() => {
         prompt.push(line); readable.push(line);
         continue;
       }
-      if (line.trimEnd()==='📦' || (!universal && /^(?:données|data)\s*:\s*$/iu.test(line))) {
+      if (isDataMarker(line, universal)) {
         data = lines.slice(i + 1);
         break;
       }
@@ -214,7 +236,8 @@ const LIFE = (() => {
           return [+m[1],+(m[2]||m[1])];
         });
         if (ranges.length>16) fail('Maximum 16 ranges.');
-      } else if (rules.has(name) && (!universal || ['∀','∃','¬'].includes(name))) {
+      } else if (rules.has(name) && (!universal || ['∀','∃','¬'].includes(name)) &&
+          !(denseWithoutData && name === 'include')) {
         const term = key(field[2].trim());
         if (!term || term.length > 128) fail('Empty filter or term longer than 128 characters.');
         filters[rules.get(name)].push(term);

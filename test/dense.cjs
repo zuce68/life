@@ -58,3 +58,25 @@ test('Dense examples retain the selected instructions and stay in budget',()=>{
     assert.ok(packet.bytes<=2048);
   }
 });
+
+test('Dense accepts ordinary Include instructions without consuming selectors',()=>{
+  const text='Review\nInclude: file paths and line numbers.';
+  assert.equal(convert(text,{dense:true}).readable,text);
+  for(const marker of ['Data:','📦','Données:']){
+    const selected=convert('Review\nInclude: ERROR\n'+marker+'\nINFO ok\nERROR failure',{dense:true});
+    assert.equal(selected.kept,1);
+    assert.doesNotMatch(selected.message,/INFO ok/);
+    const literal=text+'\n~~~\n'+marker+'\n~~~';
+    assert.equal(convert(literal,{dense:true}).readable,literal);
+  }
+  assert.throws(()=>convert('Review\n∃: ERROR',{dense:true}),/Missing Data/);
+  assert.throws(()=>convert(text),/Missing Data/);
+});
+
+test('Concise coordination examples preserve the original instructions',()=>{
+  for(const row of require('./anti-slop.json')){
+    const packet=convert(row.input,{dense:true});
+    assert.equal(packet.message,row.expected);
+    assert.equal(packet.readable,row.input);
+  }
+});
